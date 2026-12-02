@@ -52,7 +52,7 @@ Báo cáo 30–80 trang theo mẫu UEH (5 chương + tài liệu tham khảo + p
 - [x] Kế hoạch QA/QC
 - [x] 45 test case, mẫu bug report, dashboard, bảng đánh giá chất lượng
 - [x] Repo GitHub, mẫu issue, issue phân việc
-- [x] Script dữ liệu mẫu, Selenium (3 kịch bản), Postman (M8), JMeter: đã chạy thử trên bản cài tạm của Claude, CHƯA phải kết quả chính thức
+- [x] Script dữ liệu mẫu, Selenium (3 kịch bản), Postman (M8): đã chạy thử trên bản cài tạm của Claude (chỉ để kiểm tra script, CHƯA phải kết quả chính thức). JMeter: chưa chạy thử
 - [ ] Môi trường Docker chạy được trên máy nhóm (lần đầu bản dev của repo gốc báo `ERR_CONNECTION_REFUSED`; đã chuyển sang `env/` dùng bản phát hành, chờ xác nhận)
 - [ ] Nhập dữ liệu mẫu, smoke test
 - [ ] Hỏi giảng viên về JMeter / Postman
