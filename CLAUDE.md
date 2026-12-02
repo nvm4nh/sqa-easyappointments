@@ -1,0 +1,60 @@
+# Bối cảnh dự án cho Claude
+
+## Dự án là gì
+
+Đồ án cuối kỳ môn Đảm bảo và Kiểm soát Chất lượng Phần mềm (SQA/QC) tại UEH, nhóm 3 sinh viên, hạn nộp 10/12/2026.
+Đề tài 12: kiểm thử và đánh giá chất lượng hệ thống đặt lịch khám bệnh trực tuyến.
+Hệ thống được kiểm thử là Easy!Appointments 1.6.1 (PHP/CodeIgniter, MySQL), tự cài bằng Docker, đóng vai hệ thống đặt lịch của một phòng khám.
+Nhóm KHÔNG viết phần mềm mới và KHÔNG sửa mã nguồn Easy!Appointments: chỉ kiểm thử, phân tích lỗi, đánh giá chất lượng và đề xuất cải tiến.
+
+Yêu cầu đầy đủ của giảng viên: `docs/00-de-bai.md`. Kế hoạch: `docs/01-ke-hoach-qaqc.md`.
+
+## Nhóm
+
+- Khiếu Hoàng Nam Anh (trưởng nhóm, người dùng chính): M1 Đặt lịch online, M2 Đổi/hủy lịch, M9 Cài đặt đặt lịch; thử nghiệm khả dụng; bảng đánh giá chất lượng; tổng hợp báo cáo.
+- Phan Tấn Nhật Hoàn: M3 Quản lý lịch hẹn, M4 Loại khám, M5 Bác sĩ và giờ làm việc; Selenium IDE; dashboard.
+- Trần Yến Phượng: M6 Bệnh nhân, M7 Tài khoản và phân quyền, M8 REST API; JMeter, Lighthouse; slide.
+
+## Quy ước bắt buộc
+
+- Trả lời và viết tài liệu bằng tiếng Việt.
+- Mô hình chất lượng: ISO 9126 như bài giảng (Tính chức năng, Tính tin cậy, Tính khả dụng, Tính hiệu quả); có thể ghi tên ISO/IEC 25010 tương ứng trong ngoặc.
+- Không bịa kết quả kiểm thử. Cột "Kết quả thực tế", "Trạng thái", bug report và số đo chỉ lấy từ việc chạy thật trên hệ thống; nếu chưa có thì để trống hoặc ghi "Chưa chạy".
+- Khi nêu quy tắc nghiệp vụ, dẫn file và dòng trong `src/easyappointments` (tag 1.6.1). Đánh dấu rõ điều gì là "dự đoán từ code" và điều gì đã xác nhận bằng chạy thử.
+- Công cụ có trong bài giảng: Excel/Word (test case), Bugzilla/Mantis/Jira (quản lý lỗi), Selenium (tự động). JMeter, Postman, Lighthouse, PHPStan KHÔNG có trong bài giảng: phải ghi chú "cần giảng viên đồng ý".
+- Mã test case: `TC-M<module>-<số>` (ví dụ TC-M1-07). Mã lỗi: `BUG-<số>`.
+- Chỉ kiểm thử trên môi trường Docker cục bộ (`env/`), không trên demo công khai của nhà phát triển.
+
+## Sản phẩm phải nộp
+
+Báo cáo 30–80 trang theo mẫu UEH (5 chương + tài liệu tham khảo + phụ lục); slide 15–25 trang; bộ test case (≥ 30, đang có 45); bug report; bảng đánh giá chất lượng (≥ 4 đặc tính); dashboard kết quả; hình ảnh minh chứng; ≥ 5 giải pháp cải tiến. Kiểm thử tự động là điểm cộng.
+
+## Nguồn sự thật
+
+| Nội dung | Ở đâu |
+| --- | --- |
+| Kế hoạch QA/QC (bản sống) | https://claude.ai/artifact/Kympg2yFpGUUNSSEXrbMUX |
+| Test case, bug report, dashboard, đánh giá chất lượng (bản sống) | https://claude.ai/artifact/PXTDJ41iEjA6k6mPuCvhHs |
+| Danh sách 45 test case (bản tóm tắt) | `docs/04-danh-sach-test-case.md` |
+| Quy tắc nghiệp vụ và điểm nghi lỗi đọc từ code | `docs/02-ghi-chu-ma-nguon.md` |
+| Các quyết định đã chốt và lý do | `docs/03-nhat-ky-quyet-dinh.md` |
+| Môi trường Docker | `env/` (cổng 8888; Mailpit 8025; phpMyAdmin 8080); dữ liệu mẫu `env/seed.bat` |
+| Selenium / Postman / JMeter | `testing/selenium/smoke.side`, `testing/postman/`, `testing/jmeter/` |
+| Repo GitHub (riêng tư) | https://github.com/nvm4nh/sqa-easyappointments ; việc của nhóm theo dõi bằng Issues |
+
+## Lịch trình
+
+2–3/12 cài môi trường, dữ liệu mẫu · 3/12 rà soát chéo test case · 4–5/12 chạy test chức năng, ghi lỗi · 6/12 hiệu năng, bảo mật, Selenium · 7/12 kiểm thử lại, đánh giá · 7–8/12 báo cáo, giải pháp cải tiến · 9/12 slide, rà soát tổng · 10/12 nộp.
+
+## Trạng thái hiện tại (cập nhật khi thay đổi)
+
+- [x] Chọn đề tài và hệ thống
+- [x] Kế hoạch QA/QC
+- [x] 45 test case, mẫu bug report, dashboard, bảng đánh giá chất lượng
+- [x] Repo GitHub, mẫu issue, issue phân việc
+- [x] Script dữ liệu mẫu, Selenium (3 kịch bản), Postman (M8), JMeter: đã chạy thử trên bản cài tạm của Claude, CHƯA phải kết quả chính thức
+- [ ] Môi trường Docker chạy được trên máy nhóm (lần đầu bản dev của repo gốc báo `ERR_CONNECTION_REFUSED`; đã chuyển sang `env/` dùng bản phát hành, chờ xác nhận)
+- [ ] Nhập dữ liệu mẫu, smoke test
+- [ ] Hỏi giảng viên về JMeter / Postman
+- [ ] Chạy test, ghi lỗi
+- [ ] Báo cáo, slide

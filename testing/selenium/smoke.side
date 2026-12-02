@@ -1,0 +1,444 @@
+{
+  "id": "eff829b3-e9e8-43e1-9def-5180d46e4b5c",
+  "version": "2.0",
+  "name": "SQA EasyAppointments",
+  "url": "http://localhost:8888",
+  "tests": [
+    {
+      "id": "fe48bf60-8ddc-4360-babf-4606663ed847",
+      "name": "TC-M1-01 Dat lich hop le",
+      "commands": [
+        {
+          "id": "b09261be-ade3-43b5-806c-998916f4c5e0",
+          "comment": "TC-M1-01 (tự động): đặt lịch hợp lệ, đi hết luồng",
+          "command": "open",
+          "target": "/index.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "df778cdd-4f51-4b94-ba13-ee9bfa26d50e",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1280x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ecb2b150-edd2-4fd1-b53c-a3a7572a7b43",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=select-service",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "3d224b6f-a982-45c0-8828-700347d9ca2f",
+          "comment": "",
+          "command": "select",
+          "target": "id=select-service",
+          "targets": [],
+          "value": "label=Khám tổng quát"
+        },
+        {
+          "id": "075e93d9-55cf-4d14-b4ee-ceb9c93934b0",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=select-provider",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "55c9755c-8847-4b83-926d-0173f8a2ea92",
+          "comment": "Trang đặt lịch hiển thị Tên + Họ",
+          "command": "select",
+          "target": "id=select-provider",
+          "targets": [],
+          "value": "label=An Nguyễn Văn"
+        },
+        {
+          "id": "ede290a0-606a-4f9a-ae37-11b15ca557d8",
+          "comment": "",
+          "command": "click",
+          "target": "id=button-next-1",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ab3d184b-b605-4886-b4bd-5b6e65fdd809",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.flatpickr-day:not(.flatpickr-disabled):not(.prevMonthDay)",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e77e90c7-78e4-4f67-8817-db971bcd0152",
+          "comment": "Chọn ngày còn trống đầu tiên",
+          "command": "click",
+          "target": "css=.flatpickr-day:not(.flatpickr-disabled):not(.prevMonthDay)",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d6a0595c-c7b3-48e1-ba04-d591f49e41b3",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=#available-hours .available-hour",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "22519ec8-d79e-45f3-bf11-6c53276d8c83",
+          "comment": "Chọn khung giờ đầu tiên",
+          "command": "click",
+          "target": "css=#available-hours .available-hour",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1330f679-28dc-41ae-8101-886da2bebbc1",
+          "comment": "",
+          "command": "click",
+          "target": "id=button-next-2",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1a9ddad6-5798-45e7-8513-87c5d7ec326d",
+          "comment": "Email mới mỗi lần chạy để không ghi đè hồ sơ cũ",
+          "command": "executeScript",
+          "target": "return 'selenium' + Date.now() + '@test.local'",
+          "targets": [],
+          "value": "email"
+        },
+        {
+          "id": "cd01ad51-e8c5-4fd2-bdb1-aa76c474e56e",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=last-name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "bf9b3fcf-74f9-4b8d-878d-d6f8e9b6b591",
+          "comment": "",
+          "command": "type",
+          "target": "id=last-name",
+          "targets": [],
+          "value": "Selenium"
+        },
+        {
+          "id": "2912c5fd-c1d3-4b14-b21f-362102701086",
+          "comment": "",
+          "command": "type",
+          "target": "id=first-name",
+          "targets": [],
+          "value": "Tự Động"
+        },
+        {
+          "id": "4c144c93-88af-471d-89a5-321f35e4fba7",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "${email}"
+        },
+        {
+          "id": "08e13322-733b-4ce0-88db-ff75b7d55675",
+          "comment": "",
+          "command": "type",
+          "target": "id=phone-number",
+          "targets": [],
+          "value": "0909000000"
+        },
+        {
+          "id": "2a7624ae-4242-4af5-b3be-e39f75780f5f",
+          "comment": "",
+          "command": "click",
+          "target": "id=button-next-3",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f6803283-7570-44a5-ac3d-08d8cb4b402f",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=book-appointment-submit",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "24ba35d6-a717-462e-8a15-454972081a38",
+          "comment": "",
+          "command": "click",
+          "target": "id=book-appointment-submit",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "08e4f06a-b39a-4f4d-9110-585cbe95bd80",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=h3.text-success",
+          "targets": [],
+          "value": "20000"
+        },
+        {
+          "id": "fd6ad9ff-46ec-49aa-97dd-236743e43d77",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=h3.text-success",
+          "targets": [],
+          "value": "Your appointment has been successfully registered!"
+        }
+      ]
+    },
+    {
+      "id": "d203fddc-44f2-4ddd-97f2-3f070823a58a",
+      "name": "TC-M1-05 Bo trong SDT",
+      "commands": [
+        {
+          "id": "b3a73b2a-df5d-45b9-915d-6576ce13496a",
+          "comment": "TC-M1-05 (tự động): bỏ trống SĐT thì không qua được bước 3",
+          "command": "open",
+          "target": "/index.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "06ea145b-2ec6-4e95-b77a-df498060a06c",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1280x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7dd05a52-6cf1-4d68-91b7-9cc55d421674",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=select-service",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b0e6cfef-4034-4bcf-af13-c10f07d50707",
+          "comment": "",
+          "command": "select",
+          "target": "id=select-service",
+          "targets": [],
+          "value": "label=Khám tổng quát"
+        },
+        {
+          "id": "bc454e11-8939-40f0-87c1-a066245cd85c",
+          "comment": "",
+          "command": "select",
+          "target": "id=select-provider",
+          "targets": [],
+          "value": "label=An Nguyễn Văn"
+        },
+        {
+          "id": "5f19dcf5-4a06-47aa-98e1-2f84e667c04c",
+          "comment": "",
+          "command": "click",
+          "target": "id=button-next-1",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "45704dc2-62a6-4db5-8955-9b86e8a73ec4",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.flatpickr-day:not(.flatpickr-disabled):not(.prevMonthDay)",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "132b9832-30e2-40bd-a488-80cfaa2a029a",
+          "comment": "",
+          "command": "click",
+          "target": "css=.flatpickr-day:not(.flatpickr-disabled):not(.prevMonthDay)",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a74003a3-806d-4520-885a-249c2cce1dd8",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=#available-hours .available-hour",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "42055e83-0025-4a8c-8a2c-f2ecfa00cbdc",
+          "comment": "",
+          "command": "click",
+          "target": "css=#available-hours .available-hour",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ea88ec7e-e681-480a-a597-a72d1f213eeb",
+          "comment": "",
+          "command": "click",
+          "target": "id=button-next-2",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1f0e07be-1909-4db2-9458-7d60032e8b35",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=last-name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "92e6c41e-bcd2-4854-9c71-4af8885a6126",
+          "comment": "",
+          "command": "type",
+          "target": "id=last-name",
+          "targets": [],
+          "value": "Trần"
+        },
+        {
+          "id": "680c2f12-2560-480e-bce8-e9ea589e4284",
+          "comment": "",
+          "command": "type",
+          "target": "id=first-name",
+          "targets": [],
+          "value": "Lan"
+        },
+        {
+          "id": "2c0c9dd4-be70-49a4-acef-97df96311c4c",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "lan.tran@test.local"
+        },
+        {
+          "id": "c4dec109-c5e5-417e-99ca-68a37f0ece3b",
+          "comment": "",
+          "command": "click",
+          "target": "id=button-next-3",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "dd35a5da-e46c-4f5f-af0d-d99e792abe38",
+          "comment": "",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1b0dc397-deb6-4271-8422-e19b1f737ee7",
+          "comment": "Vẫn ở bước 3",
+          "command": "waitForElementNotVisible",
+          "target": "id=book-appointment-submit",
+          "targets": [],
+          "value": "2000"
+        },
+        {
+          "id": "4514eb74-6608-4e05-8932-59568a22554a",
+          "comment": "Ô SĐT bị đánh dấu lỗi",
+          "command": "assertElementPresent",
+          "target": "css=#phone-number.is-invalid",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "d0b72eca-87bf-4463-afd7-0b3c631e2694",
+      "name": "TC-M7-01 Dang nhap admin",
+      "commands": [
+        {
+          "id": "ca16a4f5-ee20-4fbe-844f-15c359525fd4",
+          "comment": "TC-M7-01 (tự động): đăng nhập admin. Sửa value của 2 lệnh type cho đúng tài khoản admin của nhóm",
+          "command": "open",
+          "target": "/index.php/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8f125a46-6d8b-4390-b8c8-c15dc0355991",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1280x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6d66b0ac-fce2-42ec-8b65-5abc3d52ff0d",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=username",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "490c62fb-26cc-4a8e-a6b7-6d9885bbf504",
+          "comment": "",
+          "command": "type",
+          "target": "id=username",
+          "targets": [],
+          "value": "admin"
+        },
+        {
+          "id": "9a46ef47-ee23-442f-a5af-4f5a476a7be3",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "MAT_KHAU_ADMIN"
+        },
+        {
+          "id": "4052a6fa-2878-4392-b5d0-74a01abe5824",
+          "comment": "",
+          "command": "click",
+          "target": "id=login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "66d79d61-f8c2-4dcb-a61f-e6be9364aaa1",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=calendar",
+          "targets": [],
+          "value": "20000"
+        },
+        {
+          "id": "99c5273a-d7d4-4f9a-b52a-f4d45f89b270",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "id=calendar",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "bf04ad87-327f-40fc-991b-8c457d1d5fdc",
+      "name": "Smoke",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "fe48bf60-8ddc-4360-babf-4606663ed847",
+        "d203fddc-44f2-4ddd-97f2-3f070823a58a",
+        "d0b72eca-87bf-4463-afd7-0b3c631e2694"
+      ]
+    }
+  ],
+  "urls": [
+    "http://localhost:8888/"
+  ],
+  "plugins": []
+}

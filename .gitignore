@@ -1,0 +1,17 @@
+# Ma nguon Easy!Appointments dung de doc, khong commit
+src/*
+!src/.gitkeep
+
+# Tai lieu bai giang (ban quyen giang vien), khong dua len GitHub cong khai
+references/
+
+# File tam
+*.tmp
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Ket qua JMeter lon
+testing/jmeter/results/
+*.jtl

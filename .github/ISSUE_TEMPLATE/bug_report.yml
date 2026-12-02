@@ -1,0 +1,84 @@
+name: Bug report
+description: Báo lỗi tìm thấy khi chạy test case (khớp sheet Bug report)
+title: "BUG-xx: <mô tả ngắn>"
+labels: ["bug"]
+body:
+  - type: input
+    id: tc
+    attributes:
+      label: Mã test case
+      placeholder: TC-M1-07
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options: [M1 Đặt lịch online, M2 Đổi / hủy lịch, M3 Quản lý lịch hẹn, M4 Loại khám, M5 Bác sĩ và giờ làm việc, M6 Bệnh nhân, M7 Tài khoản và phân quyền, M8 REST API, M9 Cài đặt đặt lịch]
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Mức độ nghiêm trọng
+      description: "Critical: mất/lộ dữ liệu bệnh nhân hoặc không đặt được lịch · Major: nghiệp vụ sai nhưng có cách đi vòng · Minor: sai hiển thị/thông báo · Trivial: thẩm mỹ, chính tả"
+      options: [Critical, Major, Minor, Trivial]
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Ưu tiên
+      options: [Cao, Trung bình, Thấp]
+    validations:
+      required: true
+  - type: dropdown
+    id: quality
+    attributes:
+      label: Đặc tính chất lượng bị ảnh hưởng (ISO 9126)
+      options: [Tính chức năng, Tính tin cậy, Tính khả dụng, Tính hiệu quả]
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Môi trường
+      value: "Easy!Appointments 1.6.1 (env/ Docker), Chrome <phiên bản>, Windows 11"
+  - type: textarea
+    id: pre
+    attributes:
+      label: Điều kiện tiên quyết
+  - type: textarea
+    id: steps
+    attributes:
+      label: Các bước tái hiện
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Kết quả mong đợi
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Kết quả thực tế
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Minh chứng
+      description: Kéo thả ảnh/video vào đây, hoặc ghi đường dẫn trong testing/evidence/
+    validations:
+      required: true
+  - type: textarea
+    id: rootcause
+    attributes:
+      label: Nguyên nhân gốc (nếu tìm được)
+      placeholder: application/controllers/Booking.php:504 – ...

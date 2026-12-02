@@ -1,0 +1,16 @@
+name: Công việc
+description: Một việc trong kế hoạch đồ án
+labels: ["task"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Việc cần làm
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Hoàn thành khi
+      value: |
+        - [ ]
