@@ -260,7 +260,9 @@ Milestone: `QC đăng nhập` (hạn 07/12/2026, theo lịch kiểm thử lại)
 
 Bảng dự án (GitHub Projects, dạng Board) với các cột: Mới → Đã xác nhận → Đề xuất cải tiến → Đóng. Lỗi bị bác bỏ chuyển thẳng sang Đóng với nhãn `khong-phai-loi`.
 
-Lệnh tạo nhãn (chỉ chạy khi nhóm đã đồng ý; cần cài GitHub CLI):
+Đã tạo ngày 03/12/2026: 14 nhãn mới, milestone "QC đăng nhập" (#2) và 12 issue phân tích tĩnh #15 đến #26 (SA-01 đến SA-12, nhãn `static-analysis`, trạng thái dự đoán từ code). Bảng Board chưa tạo.
+
+Lệnh tạo nhãn đã dùng (ví dụ):
 
 ```bash
 gh label create M7 --color 1d76db -R nvm4nh/sqa-easyappointments
