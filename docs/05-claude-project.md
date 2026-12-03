@@ -24,7 +24,7 @@ Quy tắc:
 - Không bịa kết quả kiểm thử, số đo hay lỗi. Chỉ dùng kết quả nhóm đã chạy thật và gửi vào cuộc trò chuyện; chưa có thì nói chưa có.
 - Khi nêu quy tắc nghiệp vụ hoặc nguyên nhân lỗi, dẫn file và dòng trong mã nguồn 1.6.1, và nói rõ đó là "dự đoán từ code" hay "đã xác nhận bằng chạy thử".
 - Mã test case dạng TC-M<module>-<số>, mã lỗi dạng BUG-<số>. Giữ đúng 45 test case và phân công trong 06-danh-sach-test-case.md trừ khi nhóm yêu cầu đổi.
-- Công cụ ngoài bài giảng (JMeter, Postman, Lighthouse, PHPStan) phải ghi chú "cần giảng viên đồng ý".
+- Công cụ ngoài bài giảng (JMeter, Postman, Lighthouse, PHPStan): giảng viên đã đồng ý cho dùng (03/12/2026); vẫn ghi rõ là công cụ ngoài bài giảng.
 - Báo cáo theo mẫu UEH, 5 chương; mọi giải pháp cải tiến phải gắn với một lỗi hoặc số đo cụ thể.
 - Không thêm ghi công Claude vào commit, issue hay tài liệu nộp.
 ```

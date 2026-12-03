@@ -80,9 +80,9 @@ Kỹ thuật thiết kế: phân vùng tương đương, giá trị biên (5 ph�
 | Test case, dashboard | Excel / Google Sheets | Có |
 | Quản lý lỗi | GitHub Issues (cùng loại Bugzilla / Mantis / Jira) | Cùng loại |
 | Tự động | Selenium IDE | Có |
-| Hiệu năng | JMeter, Lighthouse | Cần hỏi giảng viên |
-| API | Postman / Swagger UI | Cần hỏi giảng viên |
-| Phân tích tĩnh (tùy chọn) | PHPStan | Không |
+| Hiệu năng | JMeter, Lighthouse | Không; giảng viên đã đồng ý (03/12) |
+| API | Postman / Swagger UI | Không; giảng viên đã đồng ý (03/12) |
+| Phân tích tĩnh | PHPStan | Không; giảng viên đã đồng ý (03/12) |
 
 Dữ liệu mẫu (nhập sau khi cài):
 
@@ -139,7 +139,7 @@ Trường bắt buộc của bug report: mã bug, tiêu đề, mã TC, module, m
 | --- | --- | --- |
 | Docker không chạy trên máy một thành viên | Không test được | Chạy trên máy trưởng nhóm, truy cập qua IP LAN hoặc test chung theo lịch |
 | Tìm được ít lỗi thật | Phần phân tích lỗi mỏng | Tập trung test biên, đồng thời, múi giờ, khả dụng |
-| Giảng viên không chấp nhận JMeter / Postman | Thiếu số đo hiệu năng, API | Hỏi ngày 3/12; nếu không, dùng Chrome DevTools và Swagger UI |
+| Giảng viên không chấp nhận JMeter / Postman | Thiếu số đo hiệu năng, API | Đã xử lý: giảng viên đồng ý ngày 03/12 |
 | Thay đổi cài đặt làm sai test người khác | Kết quả không tin cậy | Test M9 chạy cuối, trả mặc định ngay |
 | Trễ hạn | Mất điểm | Bản nháp báo cáo 8/12, sửa 9/12 |
 

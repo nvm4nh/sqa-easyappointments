@@ -241,8 +241,8 @@ Cột "Dự đoán từ code" là kết quả đọc mã, **không phải** kế
 | Quản lý cấu hình, thay đổi | Git + GitHub (tài liệu, script, test) | Có (quản lý cấu hình) | |
 | Viết và quản lý test case | Google Sheets / Excel | Có | |
 | Kiểm thử tự động | Selenium IDE (`testing/selenium/smoke.side` đã có TC-M7-01) | Có | Đề xuất thêm TC-M7-08, TC-M7-10 vào bộ Selenium |
-| Gửi request API | Postman / curl | Không | Cần giảng viên đồng ý |
-| Phân tích tĩnh tự động | PHPStan | Không | Cần giảng viên đồng ý |
+| Gửi request API | Postman / curl | Không | Giảng viên đã đồng ý (03/12) |
+| Phân tích tĩnh tự động | PHPStan | Không | Giảng viên đã đồng ý (03/12) |
 
 ### 4.2 Cấu hình GitHub Issues cho lỗi đăng nhập
 
@@ -316,7 +316,7 @@ Phụ trách: Khiếu Hoàng Nam Anh. Dữ liệu dùng tài khoản của `env/
 | TC-M7-15 | Đăng nhập đúng xóa bộ đếm lần sai | Hợp lệ | DT | Bộ đếm sạch | 1. Sai 4 lần, đúng lần 5. 2. Đăng xuất. 3. Sai 4 lần, đúng lần 5 | Cả hai lần đúng đều vào được | Như mong đợi (`Login.php:176`) | | Chưa chạy |
 | TC-M7-16 | Admin khóa / vô hiệu hóa tài khoản nhân viên | Không hợp lệ (khóa) | UC | Đăng nhập admin | 1. Vào Users → Providers, mở `bs.binh`. 2. Tìm tùy chọn khóa / vô hiệu hóa. 3. Nếu có: khóa rồi đăng nhập `bs.binh` | Có tùy chọn khóa; tài khoản bị khóa không đăng nhập được và nhận thông báo "tài khoản bị khóa" | Không có tùy chọn nào (mục 0.2) → nghi BUG thiếu chức năng | | Chưa chạy |
 | TC-M7-17 | Tạo tài khoản có tên đăng nhập chứa dấu cách / tiếng Việt rồi đăng nhập | Không hợp lệ | EG | Đăng nhập admin | 1. Tạo Secretary tên đăng nhập `le tan`, mật khẩu `Letan@123`. 2. Đăng xuất, đăng nhập bằng tài khoản đó | Hoặc bước 1 bị từ chối với thông báo rõ, hoặc bước 2 đăng nhập được | Bước 1 lưu được (`Secretaries_model.php:140`, chỉ kiểm trùng), bước 2 bị chặn (`Login.php:137`) → nghi BUG | | Chưa chạy |
-| TC-M7-18 | Thử sai mật khẩu nhiều lần qua API Basic Auth | Không hợp lệ (khóa) | EG | Bộ đếm sạch | 1. Gọi `GET /index.php/api/v1/services` Basic Auth admin với mật khẩu sai 10 lần. 2. Lần 11 mật khẩu đúng. 3. Thử đăng nhập web bằng mật khẩu đúng | Lần 6 trở đi qua API bị chặn như form web | Lần 1–10 trả 401, lần 11 trả 200; không bị chặn (`Api.php:78-90`) → nghi BUG. Gọi API bằng Postman cần giảng viên đồng ý; có thể dùng curl | | Chưa chạy |
+| TC-M7-18 | Thử sai mật khẩu nhiều lần qua API Basic Auth | Không hợp lệ (khóa) | EG | Bộ đếm sạch | 1. Gọi `GET /index.php/api/v1/services` Basic Auth admin với mật khẩu sai 10 lần. 2. Lần 11 mật khẩu đúng. 3. Thử đăng nhập web bằng mật khẩu đúng | Lần 6 trở đi qua API bị chặn như form web | Lần 1–10 trả 401, lần 11 trả 200; không bị chặn (`Api.php:78-90`) → nghi BUG. Gọi API bằng Postman hoặc curl | | Chưa chạy |
 | TC-M7-19 | Mã phiên đổi sau đăng nhập và hết hiệu lực sau đăng xuất | Hợp lệ | ST | | 1. Mở trang login, ghi giá trị cookie `ea_session` (DevTools → Application). 2. Đăng nhập, ghi lại giá trị. 3. Đăng xuất. 4. Đặt lại cookie bằng giá trị ở bước 2, mở `/index.php/calendar` | Bước 2 giá trị khác bước 1. Bước 4 bị chuyển về trang đăng nhập | Như mong đợi (`Login.php:178`, `Logout.php:30`) | | Chưa chạy |
 | TC-M7-20 | CAPTCHA sai và CAPTCHA dùng lại | Không hợp lệ | EP | Admin bật "Require CAPTCHA" ở Settings → Booking (cài đặt này áp dụng cả trang đặt lịch và trang đăng nhập; tắt lại sau khi test) | 1. Đăng nhập đúng tài khoản, CAPTCHA sai. 2. Nhập đúng CAPTCHA, gửi; dùng DevTools gửi lại đúng request đó lần nữa | Bước 1 từ chối, báo CAPTCHA sai. Bước 2 lần gửi lại bị từ chối | Như mong đợi (`Login.php:113-126`); lưu ý mỗi lần gửi đều tăng bộ đếm khóa | | Chưa chạy |
 
@@ -331,7 +331,7 @@ Phạm vi: `Login.php`, `Recovery.php`, `Logout.php`, `Accounts.php`, `Api.php` 
 Phương pháp:
 
 1. **Rà soát mã thủ công** theo checklist mục 3 (kiểm tra, đánh giá ngang hàng như bài giảng Chương 2–3). Đây là phần chính, đã làm ở mục 6.3.
-2. **Công cụ tự động** (tùy chọn, PHPStan cần giảng viên đồng ý). Lệnh chạy bằng Docker, không cần cài PHP:
+2. **Công cụ tự động** (PHPStan, giảng viên đã đồng ý ngày 03/12). Lệnh chạy bằng Docker, không cần cài PHP:
 
 ```bat
 cd sqa-easyappointments
@@ -349,7 +349,7 @@ docker run --rm -v "%cd%\src\easyappointments:/app" -w /app ghcr.io/phpstan/phps
 | `Accounts::check_login` | `Accounts.php:50-94` | 45 | khoảng 5 | |
 | `Recovery::perform` | `Recovery.php:56-169` | 114 | khoảng 14 | Khối CAPTCHA/ALTCHA giống `Login.php:90-128` |
 
-Độ phức tạp tính bằng 1 + số điểm rẽ nhánh (`if`, `||`, `catch`). Đây là ước lượng đếm tay, nếu dùng công cụ đo (ví dụ phpmetrics, cần giảng viên đồng ý) thì ghi số đo của công cụ.
+Độ phức tạp tính bằng 1 + số điểm rẽ nhánh (`if`, `||`, `catch`). Đây là ước lượng đếm tay, nếu dùng công cụ đo (ví dụ phpmetrics, công cụ ngoài bài giảng đã được đồng ý) thì ghi số đo của công cụ.
 
 ### 6.3 Các phát hiện (dự đoán từ code, theo BM-03)
 

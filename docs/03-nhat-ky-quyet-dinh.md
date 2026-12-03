@@ -4,6 +4,7 @@ Mới nhất ở trên cùng.
 
 | Ngày | Quyết định | Lý do |
 | --- | --- | --- |
+| 03/12/2026 | Được dùng mọi công cụ ngoài bài giảng (JMeter, Postman, Lighthouse, PHPStan...) | Nam Anh hỏi, giảng viên đồng ý ngày 03/12; tài liệu vẫn ghi rõ công cụ nào ngoài bài giảng |
 | 03/12/2026 | Thêm 14 test case đăng nhập TC-M7-07 đến TC-M7-20 (tổng 59), Nam Anh phụ trách | Bài thực hành 6 công cụ SQA cho chức năng đăng nhập; đọc code thấy 1.6.1 chỉ khóa theo IP, không khóa tài khoản (`docs/06-qc-dang-nhap-xac-thuc.md`) |
 | 03/12/2026 | Quản lý lỗi bằng GitHub Issues thay cho Jira | Repo đã có mẫu Bug report; minh chứng nằm cùng repo; cùng loại công cụ với Bugzilla / Mantis / Jira trong bài giảng |
 | 02/12/2026 | Repo GitHub riêng tư `nvm4nh/sqa-easyappointments`; dữ liệu mẫu nhập bằng script qua REST API | Riêng tư vì có họ tên, MSSV; script giúp 3 máy có dữ liệu giống hệt nhau |
