@@ -15,7 +15,7 @@ Nhóm kiểm thử và đánh giá chất lượng Easy!Appointments 1.6.1, mộ
 | Loại khám (tổng quát, nhi, tái khám) | Service | Có thời lượng, giá, số người tối đa mỗi khung |
 | Chuyên khoa | Service category | Nhóm các loại khám |
 
-Mục tiêu: chạy tối thiểu 30 test case (đã thiết kế 45) phủ 9 module; đánh giá 4 đặc tính ISO 9126; ghi nhận và phân tích lỗi bằng bug report có bằng chứng; đề xuất tối thiểu 5 giải pháp cải tiến dựa trên lỗi và số đo.
+Mục tiêu: chạy tối thiểu 30 test case (đã thiết kế 59) phủ 9 module; đánh giá 4 đặc tính ISO 9126; ghi nhận và phân tích lỗi bằng bug report có bằng chứng; đề xuất tối thiểu 5 giải pháp cải tiến dựa trên lỗi và số đo.
 
 ## 2. Phạm vi kiểm thử
 
@@ -78,7 +78,7 @@ Kỹ thuật thiết kế: phân vùng tương đương, giá trị biên (5 ph�
 | Mục đích | Công cụ | Có trong bài giảng |
 | --- | --- | --- |
 | Test case, dashboard | Excel / Google Sheets | Có |
-| Quản lý lỗi | Jira (Free) | Có |
+| Quản lý lỗi | GitHub Issues (cùng loại Bugzilla / Mantis / Jira) | Cùng loại |
 | Tự động | Selenium IDE | Có |
 | Hiệu năng | JMeter, Lighthouse | Cần hỏi giảng viên |
 | API | Postman / Swagger UI | Cần hỏi giảng viên |
@@ -101,7 +101,7 @@ Bộ dữ liệu trên được nhập tự động bằng `env/seed.bat` (scrip
 
 | Thành viên | Module | TC | Việc thêm |
 | --- | --- | --- | --- |
-| Khiếu Hoàng Nam Anh (trưởng nhóm) | M1 (7), M2 (4), M9 (4) | 15 | Thử nghiệm khả dụng 5 người; bảng đánh giá chất lượng; tổng hợp báo cáo |
+| Khiếu Hoàng Nam Anh (trưởng nhóm) | M1 (7), M2 (4), M9 (4), M7 đăng nhập (14: TC-M7-07 đến 20) | 29 | Thử nghiệm khả dụng 5 người; bảng đánh giá chất lượng; tổng hợp báo cáo |
 | Phan Tấn Nhật Hoàn | M3 (5), M4 (5), M5 (5) | 15 | Selenium IDE; dashboard |
 | Trần Yến Phượng | M6 (4), M7 (6), M8 (5) | 15 | JMeter, Lighthouse; slide |
 
