@@ -24,6 +24,7 @@ Yêu cầu đầy đủ của giảng viên: `docs/00-de-bai.md`. Kế hoạch: 
 - Công cụ có trong bài giảng: Excel/Word (test case), Bugzilla/Mantis/Jira (quản lý lỗi), Selenium (tự động). JMeter, Postman, Lighthouse, PHPStan KHÔNG có trong bài giảng: phải ghi chú "cần giảng viên đồng ý".
 - Mã test case: `TC-M<module>-<số>` (ví dụ TC-M1-07). Mã lỗi: `BUG-<số>`.
 - Chỉ kiểm thử trên môi trường Docker cục bộ (`env/`), không trên demo công khai của nhà phát triển.
+- Commit trong repo: tác giả là thành viên nhóm; KHÔNG thêm dòng `Co-Authored-By` hay bất kỳ ghi công Claude nào vào commit, PR hoặc issue.
 
 ## Sản phẩm phải nộp
 
