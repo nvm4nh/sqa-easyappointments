@@ -62,7 +62,7 @@ Lưu ý khi chạy: trong Docker, request từ trình duyệt trên máy thật 
 
 ### 1.1 Vai trò
 
-| Vai trò | Người (đề xuất) | Trách nhiệm |
+| Vai trò | Người | Trách nhiệm |
 | --- | --- | --- |
 | Chủ chức năng M7 | Trần Yến Phượng (TC-M7-01 đến 06) | Chạy test M7 gốc, ghi lỗi |
 | Phụ trách QC đăng nhập | Khiếu Hoàng Nam Anh (TC-M7-07 đến 20) | Thiết kế, chạy 14 case đăng nhập, ghi lỗi |
