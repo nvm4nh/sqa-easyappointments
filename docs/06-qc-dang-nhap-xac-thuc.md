@@ -9,7 +9,7 @@ Quy ước trong tài liệu này:
 - Đường dẫn mã nguồn tính từ `src/easyappointments` (tag `1.6.1`). Lấy mã: `git clone --depth 1 --branch 1.6.1 https://github.com/alextselegidis/easyappointments.git src/easyappointments`.
 - **Dự đoán từ code**: rút ra khi đọc mã, chưa chạy. Chỉ thành lỗi (BUG-xx) khi test case chạy thật cho kết quả sai.
 - Cột "Kết quả thực tế" và "Trạng thái" để trống cho nhóm điền sau khi chạy trên môi trường `env/`.
-- Test case mới (TC-M7-07 trở đi) là **đề xuất**, chưa nằm trong danh sách 45 case; nhóm duyệt rồi mới thêm vào `docs/04-danh-sach-test-case.md` và Sheet.
+- 14 test case mới TC-M7-07 đến TC-M7-20 đã được nhóm duyệt ngày 03/12/2026, Khiếu Hoàng Nam Anh phụ trách; đã thêm vào `docs/04-danh-sach-test-case.md` (tổng 59 case).
 
 ## 0. Phạm vi và phát hiện chính về "tài khoản bị khóa"
 
@@ -64,7 +64,8 @@ Lưu ý khi chạy: trong Docker, request từ trình duyệt trên máy thật 
 
 | Vai trò | Người (đề xuất) | Trách nhiệm |
 | --- | --- | --- |
-| Chủ chức năng M7 | Trần Yến Phượng | Thiết kế test case, chạy test, ghi lỗi |
+| Chủ chức năng M7 | Trần Yến Phượng (TC-M7-01 đến 06) | Chạy test M7 gốc, ghi lỗi |
+| Phụ trách QC đăng nhập | Khiếu Hoàng Nam Anh (TC-M7-07 đến 20) | Thiết kế, chạy 14 case đăng nhập, ghi lỗi |
 | Người rà soát | Phan Tấn Nhật Hoàn | Rà soát chéo test case, checklist và phiếu phân tích tĩnh |
 | Trưởng nhóm QA | Khiếu Hoàng Nam Anh | Duyệt test case mới, phân loại lỗi, chốt kết quả vào báo cáo |
 
@@ -72,12 +73,12 @@ Lưu ý khi chạy: trong Docker, request từ trình duyệt trên máy thật 
 
 | Bước | Hoạt động | Đầu vào | Đầu ra | Người thực hiện | Điều kiện chuyển bước |
 | --- | --- | --- | --- | --- | --- |
-| B1 | Xác định yêu cầu chất lượng đăng nhập | Đề bài, mục 0 tài liệu này, mã nguồn | Danh sách yêu cầu (đúng mật khẩu, sai mật khẩu, khóa, dữ liệu vào, phiên, khôi phục) | Chủ M7 | Trưởng nhóm đồng ý danh sách |
-| B2 | Phân tích tĩnh mã xử lý đăng nhập | Mã 1.6.1, checklist mục 3, BM-03 | Phiếu phân tích tĩnh (mục 6) | Chủ M7 + người rà soát | Mỗi phát hiện có file:dòng và test case kiểm chứng |
-| B3 | Thiết kế test case hợp lệ / không hợp lệ | Yêu cầu B1, phát hiện B2 | Test case (mục 5) trên Sheet | Chủ M7 | |
+| B1 | Xác định yêu cầu chất lượng đăng nhập | Đề bài, mục 0 tài liệu này, mã nguồn | Danh sách yêu cầu (đúng mật khẩu, sai mật khẩu, khóa, dữ liệu vào, phiên, khôi phục) | Phụ trách QC đăng nhập | Trưởng nhóm đồng ý danh sách |
+| B2 | Phân tích tĩnh mã xử lý đăng nhập | Mã 1.6.1, checklist mục 3, BM-03 | Phiếu phân tích tĩnh (mục 6) | Phụ trách QC đăng nhập + người rà soát | Mỗi phát hiện có file:dòng và test case kiểm chứng |
+| B3 | Thiết kế test case hợp lệ / không hợp lệ | Yêu cầu B1, phát hiện B2 | Test case (mục 5) trên Sheet | Phụ trách QC đăng nhập | |
 | B4 | Rà soát chéo test case và checklist | Test case, checklist | Ghi chú rà soát; danh sách case được duyệt | Người rà soát, trưởng nhóm | Không còn góp ý mở |
 | B5 | Chuẩn bị môi trường và dữ liệu | `env/`, `env/seed.bat` | Hệ thống chạy ở http://localhost:8888, có tài khoản test | Người chạy test | Smoke test đăng nhập admin đạt (TC-M7-01) |
-| B6 | Thực thi test case | Test case đã duyệt | BM-01 (nhật ký thực thi), ảnh minh chứng trong `testing/evidence/` | Chủ M7 | Mọi case có trạng thái |
+| B6 | Thực thi test case | Test case đã duyệt | BM-01 (nhật ký thực thi), ảnh minh chứng trong `testing/evidence/` | Chủ M7 và phụ trách QC đăng nhập | Mọi case có trạng thái |
 | B7 | Ghi nhận và quản lý lỗi | Case Fail | Issue `BUG-xx` trên CASE tool (mục 4) theo BM-02 | Người chạy test | Issue đủ trường bắt buộc |
 | B8 | Phân loại lỗi | Issue mới | Mức độ, ưu tiên, đặc tính ISO 9126 đã chốt | Trưởng nhóm | |
 | B9 | Kiểm thử lại / hồi quy | Lỗi đã phân loại; sau mỗi lần đổi cấu hình (bật CAPTCHA, reset môi trường) | Kết quả chạy lại | Người chạy test | |
@@ -236,7 +237,7 @@ Cột "Dự đoán từ code" là kết quả đọc mã, **không phải** kế
 
 | Mục đích | Công cụ | Trong bài giảng? | Ghi chú |
 | --- | --- | --- | --- |
-| Quản lý lỗi | GitHub Issues trên repo `nvm4nh/sqa-easyappointments` (đã có mẫu `bug_report.yml`) | Không trực tiếp; cùng loại với Bugzilla / Mantis / Jira | Kế hoạch QA/QC ghi Jira; nhóm cần chốt một công cụ (xem 4.4) |
+| Quản lý lỗi | GitHub Issues trên repo `nvm4nh/sqa-easyappointments` (đã có mẫu `bug_report.yml`) | Không trực tiếp; cùng loại với Bugzilla / Mantis / Jira | Nhóm chốt 03/12 (xem 4.4) |
 | Quản lý cấu hình, thay đổi | Git + GitHub (tài liệu, script, test) | Có (quản lý cấu hình) | |
 | Viết và quản lý test case | Google Sheets / Excel | Có | |
 | Kiểm thử tự động | Selenium IDE (`testing/selenium/smoke.side` đã có TC-M7-01) | Có | Đề xuất thêm TC-M7-08, TC-M7-10 vào bộ Selenium |
@@ -279,9 +280,9 @@ Phát hiện phân tích tĩnh (SA-xx) được tạo issue nhãn `static-analys
 
 Minh chứng cho báo cáo: ảnh chụp danh sách issue lọc theo `M7`, ảnh một issue đầy đủ trường, ảnh bảng Board.
 
-### 4.4 Cần nhóm chốt
+### 4.4 Quyết định
 
-Kế hoạch QA/QC và nhật ký quyết định (02/12) chọn Jira, nhưng repo đã có mẫu issue GitHub. Đề xuất: dùng GitHub Issues cho lỗi (đã sẵn mẫu, liên kết thẳng tới minh chứng trong repo), ghi trong báo cáo là công cụ cùng loại Bugzilla / Mantis / Jira. Nếu giảng viên yêu cầu đúng công cụ trong bài giảng thì dùng Jira với cùng các trường của BM-02.
+Ngày 03/12/2026 nhóm chốt dùng GitHub Issues thay cho Jira (đã ghi trong nhật ký quyết định): mẫu Bug report có sẵn, minh chứng liên kết thẳng tới repo. Trong báo cáo ghi là công cụ cùng loại Bugzilla / Mantis / Jira của bài giảng.
 
 ## 5. Test case (Test Cases)
 
@@ -296,9 +297,9 @@ Kế hoạch QA/QC và nhật ký quyết định (02/12) chọn Jira, nhưng re
 
 Bản đầy đủ của 4 case này ở Sheet. Phần dưới **không thay đổi** chúng.
 
-### 5.2 Test case đề xuất thêm (chờ nhóm duyệt)
+### 5.2 Test case bổ sung (đã duyệt 03/12/2026)
 
-Phụ trách đề xuất: Phượng (M7). Dữ liệu dùng tài khoản của `env/seed.bat`. Trước mỗi case: cửa sổ ẩn danh mới, bộ đếm sạch (HD-04).
+Phụ trách: Khiếu Hoàng Nam Anh. Dữ liệu dùng tài khoản của `env/seed.bat`. Trước mỗi case: cửa sổ ẩn danh mới, bộ đếm sạch (HD-04).
 
 | Mã | Tiêu đề | Loại | KT | Tiền điều kiện | Bước và dữ liệu | Kết quả mong đợi | Dự đoán từ code | Kết quả thực tế | Trạng thái |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -317,7 +318,7 @@ Phụ trách đề xuất: Phượng (M7). Dữ liệu dùng tài khoản của 
 | TC-M7-19 | Mã phiên đổi sau đăng nhập và hết hiệu lực sau đăng xuất | Hợp lệ | ST | | 1. Mở trang login, ghi giá trị cookie `ea_session` (DevTools → Application). 2. Đăng nhập, ghi lại giá trị. 3. Đăng xuất. 4. Đặt lại cookie bằng giá trị ở bước 2, mở `/index.php/calendar` | Bước 2 giá trị khác bước 1. Bước 4 bị chuyển về trang đăng nhập | Như mong đợi (`Login.php:178`, `Logout.php:30`) | | Chưa chạy |
 | TC-M7-20 | CAPTCHA sai và CAPTCHA dùng lại | Không hợp lệ | EP | Admin bật "Require CAPTCHA" ở Settings → Booking (cài đặt này áp dụng cả trang đặt lịch và trang đăng nhập; tắt lại sau khi test) | 1. Đăng nhập đúng tài khoản, CAPTCHA sai. 2. Nhập đúng CAPTCHA, gửi; dùng DevTools gửi lại đúng request đó lần nữa | Bước 1 từ chối, báo CAPTCHA sai. Bước 2 lần gửi lại bị từ chối | Như mong đợi (`Login.php:113-126`); lưu ý mỗi lần gửi đều tăng bộ đếm khóa | | Chưa chạy |
 
-Tổng hợp: 14 case đề xuất, 3 hợp lệ (TC-M7-07, -15, -19), 11 không hợp lệ hoặc biên, trong đó 4 case về khóa (TC-M7-13, -14, -16, -18) và 5 case dữ liệu vào không hợp lệ (TC-M7-09, -10, -11, -12, -17). Nếu nhóm duyệt, tổng số test case thành 59; Phượng sẽ có 29 case, nên cân nhắc chia lại (ví dụ Anh nhận TC-M7-13 đến -16).
+Tổng hợp: 14 case bổ sung, 3 hợp lệ (TC-M7-07, -15, -19), 11 không hợp lệ hoặc biên, trong đó 4 case về khóa (TC-M7-13, -14, -16, -18) và 5 case dữ liệu vào không hợp lệ (TC-M7-09, -10, -11, -12, -17). Tổng số test case của đồ án thành 59; Nam Anh 29, Hoàn 15, Phượng 15.
 
 ## 6. Phân tích tĩnh mã xử lý đăng nhập (Static Analysis)
 

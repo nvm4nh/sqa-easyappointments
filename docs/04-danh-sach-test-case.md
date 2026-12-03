@@ -1,4 +1,4 @@
-# Danh sách 45 test case (bản tóm tắt)
+# Danh sách 59 test case (bản tóm tắt)
 
 Bản đầy đủ (điều kiện, các bước, dữ liệu, kết quả mong đợi, kết quả thực tế) ở Sheet: https://claude.ai/artifact/PXTDJ41iEjA6k6mPuCvhHs. Bảng này chỉ để tra cứu nhanh; trạng thái chạy xem trên Sheet.
 
@@ -46,10 +46,24 @@ Kỹ thuật: EP = phân vùng tương đương, BVA = giá trị biên, DT = b�
 | TC-M7-04 | Quên mật khẩu: link đặt lại chỉ dùng được một lần | Phượng | Chức năng – bảo mật | ST |
 | TC-M7-05 | Bác sĩ không vào được trang quản trị hệ thống bằng URL | Phượng | Chức năng – bảo mật | EP |
 | TC-M7-06 | Lễ tân chỉ thấy lịch của bác sĩ được giao | Phượng | Chức năng – bảo mật | EP |
+| TC-M7-07 | Đăng nhập đúng bằng tài khoản bác sĩ và lễ tân | Anh | Chức năng – phù hợp | EP |
+| TC-M7-08 | Mật khẩu đúng nhưng sai chữ hoa / thường | Anh | Chức năng – bảo mật | EP |
+| TC-M7-09 | Bỏ trống tên đăng nhập hoặc mật khẩu | Anh | Khả dụng – dễ vận hành | EP |
+| TC-M7-10 | Tên đăng nhập chứa ký tự không cho phép | Anh | Chức năng – bảo mật | EP |
+| TC-M7-11 | Chuỗi SQL injection ở ô mật khẩu | Anh | Chức năng – bảo mật | EG |
+| TC-M7-12 | Mật khẩu dài 100 và 101 ký tự | Anh | Chức năng – chính xác | BVA |
+| TC-M7-13 | Thời gian khóa và cửa sổ trượt | Anh | Chức năng – bảo mật | ST |
+| TC-M7-14 | Tài khoản bị khóa thì không đăng nhập được từ IP khác | Anh | Chức năng – bảo mật | EG |
+| TC-M7-15 | Đăng nhập đúng xóa bộ đếm lần sai | Anh | Chức năng – chính xác | DT |
+| TC-M7-16 | Admin khóa / vô hiệu hóa tài khoản nhân viên | Anh | Chức năng – bảo mật | UC |
+| TC-M7-17 | Tạo tài khoản có tên đăng nhập chứa dấu cách / tiếng Việt rồi đăng nhập | Anh | Chức năng – phù hợp | EG |
+| TC-M7-18 | Thử sai mật khẩu nhiều lần qua API Basic Auth | Anh | Chức năng – bảo mật | EG |
+| TC-M7-19 | Mã phiên đổi sau đăng nhập và hết hiệu lực sau đăng xuất | Anh | Chức năng – bảo mật | ST |
+| TC-M7-20 | CAPTCHA sai và CAPTCHA dùng lại | Anh | Chức năng – bảo mật | EP |
 | TC-M8-01 | Gọi API không xác thực bị từ chối | Phượng | Chức năng – bảo mật | EP |
 | TC-M8-02 | Gọi API với Basic Auth đúng | Phượng | Chức năng – phù hợp | EP |
 | TC-M8-03 | API giờ trống khớp với trang đặt lịch | Phượng | Chức năng – chính xác | EP |
 | TC-M8-04 | API tạo bệnh nhân với số điện thoại không hợp lệ | Phượng | Chức năng – chính xác | EG |
 | TC-M8-05 | API tạo lịch hẹn chồng giờ với lịch đã có | Phượng | Tin cậy – hoàn thiện | EG |
 
-Tổng: Chức năng 37, Tin cậy 5, Khả dụng 3. Tính hiệu quả đo riêng bằng Lighthouse, JMeter, `docker stats` (sheet "Đánh giá chất lượng").
+Tổng: 59 case (45 ban đầu + 14 case đăng nhập TC-M7-07 đến TC-M7-20, duyệt 03/12, chi tiết ở `docs/06-qc-dang-nhap-xac-thuc.md`). Chức năng 50, Tin cậy 5, Khả dụng 4. Tính hiệu quả đo riêng bằng Lighthouse, JMeter, `docker stats` (sheet "Đánh giá chất lượng").
