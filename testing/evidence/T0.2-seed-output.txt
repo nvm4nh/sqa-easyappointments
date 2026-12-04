@@ -1,0 +1,39 @@
+# T0.2 seed output - 2026-12-03 23:31:29 +0700
+# Working dir: sqa-easyappointments/env
+# Command: docker compose exec -T app php /seed/seed-data.php admin <admin_pass>
+# Counts BEFORE (API GET, HTTP 200): providers=2 (bs.an, bs.binh), secretaries=1 (letan.ha), services=4, customers=3
+
+== Cai dat chung ==
+company_name, default_timezone = Asia/Ho_Chi_Minh
+== Xoa du lieu mau cua trinh cai dat ==
+== Chuyen khoa ==
+Nội tổng quát (id 1)
+Nhi khoa (id 2)
+== Loai kham ==
+Khám tổng quát: 30 phut, 200000 VND, toi da 1 nguoi (id 2)
+Tái khám: 15 phut, 100000 VND, toi da 1 nguoi (id 3)
+Khám nhi: 20 phut, 150000 VND, toi da 1 nguoi (id 4)
+Tư vấn dinh dưỡng nhóm: 60 phut, 100000 VND, toi da 5 nguoi (id 5)
+== Bac si ==
+BS. Nguyễn Văn An (bs.an, id 4)
+BS. Lê Thị Bình (bs.binh, id 5)
+== Le tan ==
+Le tan Ha (letan.ha, id 6), quan ly lich BS. An
+== Benh nhan ==
+Bệnh nhân Một (bn1@test.local, id 7)
+Bệnh nhân Hai (bn2@test.local, id 8)
+Bệnh nhân Ba (bn3@test.local, id 9)
+
+XONG. Tai khoan: bs.an / bs.binh mat khau Bacsi@123; letan.ha mat khau Letan@123
+# exit code: 0
+
+# ---- Step 4: create TC-M7-12 test account ----
+# POST /index.php/api/v1/secretaries (Basic Auth admin), username test.dai, password = 'Daimk@1234' x10 (length verified = 100 before sending)
+# Result: HTTP 201, id 10, username test.dai, providers [] (no field adjusted)
+
+# ---- Step 5: verification via API (GET, length=1000) - 2026-12-03 23:32:12 +0700 ----
+GET /providers: HTTP 200, count=2: bs.an (id 4), bs.binh (id 5)
+GET /secretaries: HTTP 200, count=2: letan.ha (id 6), test.dai (id 10)
+GET /services: HTTP 200, count=4: Khám tổng quát (id 2), Tái khám (id 3), Khám nhi (id 4), Tư vấn dinh dưỡng nhóm (id 5)
+GET /customers: HTTP 200, count=3: bn1@test.local (id 7), bn2@test.local (id 8), bn3@test.local (id 9)
+# Seed re-run: counts after seed = before (providers 2, secretaries 1, services 4, customers 3), same ids -> no duplicates. Secretaries 1 -> 2 only because of test.dai (step 4).
