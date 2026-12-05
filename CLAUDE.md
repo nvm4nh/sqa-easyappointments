@@ -58,5 +58,5 @@ Báo cáo 30–80 trang theo mẫu UEH (5 chương + tài liệu tham khảo + p
 - [ ] Môi trường Docker chạy được trên máy nhóm (lần đầu bản dev của repo gốc báo `ERR_CONNECTION_REFUSED`; đã chuyển sang `env/` dùng bản phát hành, chờ xác nhận)
 - [ ] Nhập dữ liệu mẫu, smoke test
 - [ ] Hỏi giảng viên về JMeter / Postman
-- [ ] Chạy test, ghi lỗi: 16/59 đã chạy (M7, 04/12; Đạt 11, Không đạt 5), BUG-01..04 là issue #28–#31. Thứ tự chạy 43 case còn lại: `testing/bang-thuc-thi-con-lai.md`
+- [ ] Chạy test, ghi lỗi: 26/59 đã chạy (04/12: 16 case M7; 05/12: 10 case M1, M2, M7-19, `testing/evidence/ket-qua-chay-2026-12-05.md`). BUG-01..07 là issue #28–#31, #33–#35. Thứ tự chạy 43 case còn lại: `testing/bang-thuc-thi-con-lai.md`
 - [ ] Báo cáo, slide
