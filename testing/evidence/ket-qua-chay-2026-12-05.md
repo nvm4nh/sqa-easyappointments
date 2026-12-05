@@ -1,4 +1,4 @@
-# Kết quả chạy test case M1, M2, M7-19 – 05/12/2026
+# Kết quả chạy test case M1, M2, M7-14, M7-19 – 05/12/2026
 
 Hệ thống: Easy!Appointments 1.6.1, Docker cục bộ `env/` trên máy Nam Anh (http://localhost:8888, Mailpit http://localhost:8025). Giờ ghi là giờ máy (UTC+7). Hôm nay là Thứ 7.
 Mọi kết quả dưới đây là quan sát thật khi chạy; không có kết quả suy đoán. Điểm nào đọc từ mã nguồn ghi rõ "dự đoán từ code".
@@ -36,8 +36,9 @@ Sai khác so với bước viết sẵn:
 | TC-M2-02 | 19:19:16 – 19:19:31 | Đạt | |
 | TC-M2-03 | 19:19:39 – 19:20:12 | Không đạt | BUG-07 (#35) |
 | TC-M7-19 | 19:20:31 – 19:20:38 | Đạt | |
+| TC-M7-14 | 19:41:19 – 19:41:46 | Không đạt | BUG-08 (#36) |
 
-Đạt 7, Không đạt 3, chưa xong 1. Chưa chạy: TC-M9-02, -03, -04, TC-M7-18 (cần mật khẩu admin); TC-M9-01, TC-M2-04 (cần giờ làm việc của BS. An, sớm nhất Thứ 2 07/12); TC-M7-20 (CAPTCHA, người thật đọc); TC-M7-14 (cần IP thứ hai).
+Đạt 7, Không đạt 4, chưa xong 1. Chưa chạy: TC-M9-02, -03, -04, TC-M7-18 (cần mật khẩu admin); TC-M9-01, TC-M2-04 (cần giờ làm việc của BS. An, sớm nhất Thứ 2 07/12); TC-M7-20 (CAPTCHA, người thật đọc, và cần admin bật CAPTCHA).
 
 ## Chi tiết từng case
 
@@ -133,6 +134,14 @@ Sai khác so với bước viết sẵn:
 - B3 `/index.php/logout`: trang đăng xuất; cookie `ea_session` bị xóa khỏi trình duyệt (`_3.png`).
 - B4 đặt lại cookie bằng giá trị B2, mở `/index.php/calendar`: HTTP 200 sau chuyển hướng, URL cuối `/index.php/login`, tiêu đề "Login | Easy!Appointments" (`_4.png`).
 - So sánh: **Đạt**.
+
+### TC-M7-14 – Tài khoản bị khóa thì không đăng nhập được từ IP khác
+
+- 19:41:19 bộ đếm sạch (không có file `login_attempts_*`). IP thứ hai theo HD-05: container `curlimages/curl` (vừa `docker pull`) trong mạng `sqa-ea_default`, IP 172.19.0.5. Trình duyệt trên máy được app thấy là 172.19.0.1.
+- Bước 1, máy A: `bs.an` / `saimatkhau` 5 lần (19:41:22 – 19:41:29), cả 5 lần HTTP 200 "Invalid credentials provided, please try again." (`TC-M7-14_1.png`). File `login_attempts_172_19_0_1` có `data=5`.
+- Bước 2, IP B (19:41:30): GET `http://app/index.php/login` HTTP 200, lấy `csrf_cookie`; POST `/login/validate` `bs.an` / `Bacsi@123` → **HTTP 200 `{"success":true}`**; GET `/calendar` bằng phiên đó HTTP 200, không chuyển về login. Không có file bộ đếm cho 172.19.0.5 (`TC-M7-14_ipB.txt`).
+- Đối chứng (19:41:44, không thuộc các bước viết sẵn): máy A `bs.an` / `Bacsi@123` → HTTP 429 "Too many login attempts. Please try again in a few minutes." (`TC-M7-14_2.png`). Sau đó đã xóa bộ đếm.
+- So sánh: **Không đạt**. → BUG-08 (#36). Khớp dự đoán từ code (`Login.php:207`, khóa theo IP), SA-01.
 
 ## Dữ liệu còn lại trên môi trường (19:21)
 

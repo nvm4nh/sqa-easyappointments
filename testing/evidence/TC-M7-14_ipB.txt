@@ -1,0 +1,11 @@
+﻿TC-M7-14 - 05/12/2026 - log tu script chay (gio may UTC+7)
+19:41:19 bo dem: (khong co file login_attempts_*)
+19:41:22-19:41:29 May A (trinh duyet tren may Nam Anh, app thay IP 172.19.0.1): bs.an / saimatkhau x5 -> ca 5 lan HTTP 200 {"success":false,"message":"Invalid credentials provided, please try again."}
+19:41:29 bo dem: login_attempts_172_19_0_1: a:3:{s:4:"time";i:1796474487;s:3:"ttl";i:300;s:4:"data";i:5;}
+19:41:30 IP B = container curlimages/curl trong mang sqa-ea_default, IP 172.19.0.5
+  GET http://app/index.php/login -> HTTP 200
+  POST /login/validate username=bs.an password=Bacsi@123 csrf_token=<tu cookie> -> HTTP 200 {"success":true}
+  GET /calendar voi cookie phien -> HTTP 200 (khong chuyen huong ve login)
+19:41:31 bo dem: login_attempts_172_19_0_1 van data=5 (khong co file cho 172.19.0.5)
+19:41:44 Doi chung: May A bs.an / Bacsi@123 -> HTTP 429 {"success":false,"message":"Too many login attempts. Please try again in a few minutes."}
+19:41:46 da xoa bo dem
