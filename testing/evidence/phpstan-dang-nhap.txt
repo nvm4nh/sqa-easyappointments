@@ -1,0 +1,754 @@
+ ------ ----------------------------------------------------------------------- 
+  Line   controllers/Login.php                                                  
+ ------ ----------------------------------------------------------------------- 
+  21     Class Login extends unknown class EA_Controller.                       
+         ≡ƒ¬¬  class.notFound (non-ignorable)                                     
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  28     Login::__construct() calls parent::__construct() but Login does not    
+         extend any class.                                                      
+         ≡ƒ¬¬  class.noParent                                                     
+  30     Access to an undefined property Login::$load.                          
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  31     Access to an undefined property Login::$load.                          
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  32     Access to an undefined property Login::$load.                          
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  34     Function script_vars not found.                                        
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  35     Function session not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  35     Function site_url not found.                                           
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  44     Function method not found.                                             
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  46     Function session not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  47     Function redirect not found.                                           
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  51     Function html_vars not found.                                          
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  52     Function lang not found.                                               
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  53     Function config not found.                                             
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  54     Function session not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  54     Function site_url not found.                                           
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  55     Function setting not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  56     Function setting not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  57     Function setting not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  60     Access to an undefined property Login::$load.                          
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  69     Function method not found.                                             
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  73     Function json_response not found.                                      
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  86     Function check not found.                                              
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  87     Function check not found.                                              
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  88     Function check not found.                                              
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  90     Function setting not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  94     Function setting not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  97     Function check not found.                                              
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  98     Function request not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  100    Access to an undefined property Login::$load.                          
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  102    Access to an undefined property Login::$altcha_client.                 
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  103    Function json_response not found.                                      
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  110    Function request not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  111    Function session not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  114    Access to an undefined property Login::$session.                       
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  121    Function json_response not found.                                      
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  130    Function request not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  138    Function lang not found.                                               
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  141    Function request not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  148    Constant MAX_PASSWORD_LENGTH not found.                                
+         ≡ƒ¬¬  constant.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  149    Function lang not found.                                               
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  152    Access to an undefined property Login::$accounts.                      
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  155    Access to an undefined property Login::$ldap_client.                   
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  160    Function log_message not found.                                        
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  162    Access to an undefined property Login::$input.                         
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  168    Function json_response not found.                                      
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  170    Function lang not found.                                               
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  178    Access to an undefined property Login::$session.                       
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  180    Function session not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  182    Access to an undefined property Login::$input.                         
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  182    Function log_message not found.                                        
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  184    Function json_response not found.                                      
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  188    Function json_exception not found.                                     
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  199    Access to an undefined property Login::$load.                          
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  202    Function log_message not found.                                        
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  207    Access to an undefined property $this(Login)::$input.                  
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  227    Access to an undefined property Login::$cache.                         
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  230    Access to an undefined property Login::$cache.                         
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  230    Constant LOGIN_RATE_LIMIT_WINDOW not found.                            
+         ≡ƒ¬¬  constant.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  235    Access to an undefined property Login::$cache.                         
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  235    Constant LOGIN_RATE_LIMIT_WINDOW not found.                            
+         ≡ƒ¬¬  constant.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  237    Constant LOGIN_RATE_LIMIT_ATTEMPTS not found.                          
+         ≡ƒ¬¬  constant.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  238    Access to an undefined property Login::$input.                         
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  238    Function log_message not found.                                        
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  244    Function log_message not found.                                        
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  259    Access to an undefined property Login::$cache.                         
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  263    Function log_message not found.                                        
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   controllers/Logout.php                                                 
+ ------ ----------------------------------------------------------------------- 
+  21     Class Logout extends unknown class EA_Controller.                      
+         ≡ƒ¬¬  class.notFound (non-ignorable)                                     
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  28     Function method not found.                                             
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  30     Access to an undefined property Logout::$session.                      
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  32     Function setting not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  34     Function html_vars not found.                                          
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  35     Function lang not found.                                               
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  39     Access to an undefined property Logout::$load.                         
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   controllers/Recovery.php                                               
+ ------ ----------------------------------------------------------------------- 
+  20     Class Recovery extends unknown class EA_Controller.                    
+         ≡ƒ¬¬  class.notFound (non-ignorable)                                     
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  27     Recovery::__construct() calls parent::__construct() but Recovery does  
+         not extend any class.                                                  
+         ≡ƒ¬¬  class.noParent                                                     
+  29     Access to an undefined property Recovery::$load.                       
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  30     Access to an undefined property Recovery::$load.                       
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  38     Function method not found.                                             
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  40     Function setting not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  42     Function html_vars not found.                                          
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  43     Function lang not found.                                               
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  44     Function session not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  44     Function site_url not found.                                           
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  46     Function setting not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  47     Function setting not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  50     Access to an undefined property Recovery::$load.                       
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  59     Function method not found.                                             
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  61     Function check not found.                                              
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  62     Function check not found.                                              
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  63     Function check not found.                                              
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  65     Function setting not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  69     Function setting not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  72     Function check not found.                                              
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  73     Function request not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  75     Access to an undefined property Recovery::$load.                       
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  77     Access to an undefined property Recovery::$altcha_client.              
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  78     Function json_response not found.                                      
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  85     Function request not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  86     Function session not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  89     Access to an undefined property Recovery::$session.                    
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  96     Function json_response not found.                                      
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  105    Function request not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  116    Function request not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  130    Access to an undefined property Recovery::$accounts.                   
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  131    Function setting not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  136    Function trusted_site_url not found.                                   
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  138    Function setting not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  139    Function setting not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  140    Function setting not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  142    Constant DEFAULT_COMPANY_COLOR not found.                              
+         ≡ƒ¬¬  constant.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  145    Access to an undefined property Recovery::$email_messages.             
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  149    Function log_message not found.                                        
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  156    Access to an undefined property Recovery::$input.                      
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  163    Function json_response not found.                                      
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  167    Function json_exception not found.                                     
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  176    Function method not found.                                             
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  178    Access to an undefined property Recovery::$input.                      
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  181    Function redirect not found.                                           
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  187    Function html_vars not found.                                          
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  188    Function lang not found.                                               
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  190    Function lang not found.                                               
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  193    Access to an undefined property Recovery::$load.                       
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  199    Access to an undefined property Recovery::$accounts.                   
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  202    Function html_vars not found.                                          
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  203    Function lang not found.                                               
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  205    Function lang not found.                                               
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  207    Access to an undefined property Recovery::$load.                       
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  211    Function html_vars not found.                                          
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  212    Function lang not found.                                               
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  215    Function setting not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  216    Function setting not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  217    Function setting not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  220    Access to an undefined property Recovery::$load.                       
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  229    Function method not found.                                             
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  231    Function check not found.                                              
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  233    Function setting not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  237    Function setting not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  240    Function check not found.                                              
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  241    Function request not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  243    Access to an undefined property Recovery::$load.                       
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  245    Access to an undefined property Recovery::$altcha_client.              
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  246    Function json_response not found.                                      
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  253    Function request not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  254    Function session not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  257    Access to an undefined property Recovery::$session.                    
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  264    Function json_response not found.                                      
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  273    Function request not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  274    Function request not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  275    Function request not found.                                            
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  290    Constant MIN_PASSWORD_LENGTH not found.                                
+         ≡ƒ¬¬  constant.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  292    Function lang not found.                                               
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  297    Function lang not found.                                               
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  300    Access to an undefined property Recovery::$accounts.                   
+         ≡ƒ¬¬  property.notFound                                                  
+         ≡ƒÆí  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  302    Function json_response not found.                                      
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  306    Function json_exception not found.                                     
+         ≡ƒ¬¬  function.notFound                                                  
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ---------------------------------------------------------------------- 
+  Line   helpers/password_helper.php                                           
+ ------ ---------------------------------------------------------------------- 
+  30     Constant MAX_PASSWORD_LENGTH not found.                               
+         ≡ƒ¬¬  constant.notFound                                                 
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  37     Strict comparison using === between non-empty-string and false will   
+         always evaluate to false.                                             
+         ≡ƒ¬¬  identical.alwaysFalse                                             
+  57     Constant MAX_PASSWORD_LENGTH not found.                               
+         ≡ƒ¬¬  constant.notFound                                                 
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  107    Parameter #1 $prefix of function uniqid expects string, int<0, max>   
+         given.                                                                
+         ≡ƒ¬¬  argument.type                                                     
+ ------ ---------------------------------------------------------------------- 
+
+ ------ ---------------------------------------------------------------------- 
+  Line   libraries/Accounts.php                                                
+ ------ ---------------------------------------------------------------------- 
+  26     Property Accounts::$CI has unknown class CI_Controller as its type.   
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  26     Property Accounts::$CI has unknown class CI_Controller as its type.   
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  26     Property Accounts::$CI has unknown class EA_Controller as its type.   
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  26     Property Accounts::$CI has unknown class EA_Controller as its type.   
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  33     Function get_instance not found.                                      
+         ≡ƒ¬¬  function.notFound                                                 
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  35     Access to property $load on an unknown class CI_Controller.           
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  35     Access to property $load on an unknown class EA_Controller.           
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  36     Access to property $load on an unknown class CI_Controller.           
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  36     Access to property $load on an unknown class EA_Controller.           
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  38     Access to property $load on an unknown class CI_Controller.           
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  38     Access to property $load on an unknown class EA_Controller.           
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  52     Access to property $db on an unknown class CI_Controller.             
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  52     Access to property $db on an unknown class EA_Controller.             
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  73     Access to property $db on an unknown class CI_Controller.             
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  73     Access to property $db on an unknown class EA_Controller.             
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  80     Access to property $users_model on an unknown class CI_Controller.    
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  80     Access to property $users_model on an unknown class EA_Controller.    
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  82     Access to property $roles_model on an unknown class CI_Controller.    
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  82     Access to property $roles_model on an unknown class EA_Controller.    
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  84     Access to property $timezones on an unknown class CI_Controller.      
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  84     Access to property $timezones on an unknown class EA_Controller.      
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  91     Access to constant LANGUAGE on an unknown class Config.               
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  105    Access to property $db on an unknown class CI_Controller.             
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  105    Access to property $db on an unknown class EA_Controller.             
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  119    Access to property $users_model on an unknown class CI_Controller.    
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  119    Access to property $users_model on an unknown class EA_Controller.    
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  136    Access to property $db on an unknown class CI_Controller.             
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  136    Access to property $db on an unknown class EA_Controller.             
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  151    Function random_string not found.                                     
+         ≡ƒ¬¬  function.notFound                                                 
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  157    Access to property $users_model on an unknown class CI_Controller.    
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  157    Access to property $users_model on an unknown class EA_Controller.    
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  171    Access to property $users_model on an unknown class CI_Controller.    
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  171    Access to property $users_model on an unknown class EA_Controller.    
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  187    Access to property $db on an unknown class CI_Controller.             
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  187    Access to property $db on an unknown class EA_Controller.             
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  195    Access to property $users_model on an unknown class CI_Controller.    
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  195    Access to property $users_model on an unknown class EA_Controller.    
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  210    Access to property $db on an unknown class CI_Controller.             
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  210    Access to property $db on an unknown class EA_Controller.             
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  234    Access to property $db on an unknown class CI_Controller.             
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  234    Access to property $db on an unknown class EA_Controller.             
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  260    Access to property $db on an unknown class CI_Controller.             
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  260    Access to property $db on an unknown class EA_Controller.             
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  298    Access to property $db on an unknown class CI_Controller.             
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  298    Access to property $db on an unknown class EA_Controller.             
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+ ------ ---------------------------------------------------------------------- 
+
+ ------ ---------------------------------------------------------------------- 
+  Line   libraries/Api.php                                                     
+ ------ ---------------------------------------------------------------------- 
+  28     Property Api::$CI has unknown class CI_Controller as its type.        
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  28     Property Api::$CI has unknown class CI_Controller as its type.        
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  28     Property Api::$CI has unknown class EA_Controller as its type.        
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  28     Property Api::$CI has unknown class EA_Controller as its type.        
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  38     Property Api::$model has unknown class EA_Model as its type.          
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  38     Property Api::$model has unknown class EA_Model as its type.          
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  45     Function get_instance not found.                                      
+         ≡ƒ¬¬  function.notFound                                                 
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  47     Access to property $load on an unknown class CI_Controller.           
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  47     Access to property $load on an unknown class EA_Controller.           
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  57     Access to property $load on an unknown class CI_Controller.           
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  57     Access to property $load on an unknown class EA_Controller.           
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  69     Function setting not found.                                           
+         ≡ƒ¬¬  function.notFound                                                 
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  86     Access to property $accounts on an unknown class CI_Controller.       
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  86     Access to property $accounts on an unknown class EA_Controller.       
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  88     Constant DB_SLUG_ADMIN not found.                                     
+         ≡ƒ¬¬  constant.notFound                                                 
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  153    Attribute class JetBrains\PhpStorm\NoReturn does not exist.           
+         ≡ƒ¬¬  attribute.notFound                                                
+  168    Function request not found.                                           
+         ≡ƒ¬¬  function.notFound                                                 
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  178    Function request not found.                                           
+         ≡ƒ¬¬  function.notFound                                                 
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  188    Function request not found.                                           
+         ≡ƒ¬¬  function.notFound                                                 
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  200    Function request not found.                                           
+         ≡ƒ¬¬  function.notFound                                                 
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  220    Call to method db_field() on an unknown class EA_Model.               
+         ≡ƒ¬¬  class.notFound                                                    
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  242    Function request not found.                                           
+         ≡ƒ¬¬  function.notFound                                                 
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+  258    Function request not found.                                           
+         ≡ƒ¬¬  function.notFound                                                 
+         ≡ƒÆí  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+ ------ ---------------------------------------------------------------------- 
+
+ [ERROR] Found 228 errors                                                       
+

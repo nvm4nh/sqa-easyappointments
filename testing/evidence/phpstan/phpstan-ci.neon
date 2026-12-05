@@ -1,0 +1,17 @@
+parameters:
+    level: 5
+    bootstrapFiles:
+        - /cfg/bootstrap.php
+    scanDirectories:
+        - /app/system/core
+        - /app/system/libraries
+        - /app/system/helpers
+        - /app/application/core
+        - /app/application/helpers
+        - /app/application/libraries
+        - /app/application/models
+    universalObjectCratesClasses:
+        - CI_Controller
+        - CI_Model
+        - EA_Controller
+        - EA_Model
