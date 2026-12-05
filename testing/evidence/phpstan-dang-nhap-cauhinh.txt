@@ -1,0 +1,5 @@
+/app/application/controllers/Login.php:201:Negated boolean expression is always false.
+/app/application/controllers/Recovery.php:292:Parameter #2 $replace of function str_replace expects array<string>|string, int given.
+/app/application/helpers/password_helper.php:107:Parameter #1 $prefix of function uniqid expects string, int<0, max> given.
+/app/application/libraries/Accounts.php:91:Access to constant LANGUAGE on an unknown class Config.
+/app/application/libraries/Api.php:153:Attribute class JetBrains\PhpStorm\NoReturn does not exist.

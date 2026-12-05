@@ -1,0 +1,55 @@
+22:57:45 === Checklist T4.1 – lan 1 (CL-01, CL-03, CL-21, CL-22, CL-23, CL-14) ===
+22:57:46 CL-01 tien to hash / do dai (khong in hash): admin $2y$12$ 60 | bs.an $2y$12$ 60 | bs.binh $2y$12$ 60 | letan.ha $2y$12$ 60 | test.dai $2y$12$ 60 | bs.chau $2y$12$ 60 | bs.mk $2y$12$ 60
+22:57:46 CL-03 tao thu ky mat khau '1234567' (7 ky tu, chi chu so): HTTP 201 {"id":23,"firstName":"CL03","lastName":"Test7","email":"cl03.7@test.local","mobile":null,"phone":"0900000037","address":null,"city":null,"st
+22:57:46 CL-03 tao thu ky mat khau '123456' (6 ky tu, chi chu so): HTTP 400 {"success":false,"message":"The secretary password must be at least 7 characters long."}
+22:57:50 CL-03 dang nhap cl03.7 / 1234567: thanh cong, url http://localhost:8888/index.php/calendar
+22:57:50 CL-03 xoa thu ky id 23: HTTP 204
+22:57:51 CL-23 POST login/validate KHONG co csrf_token (mat khau dung): HTTP 403 '\n<!doctype html>\n<html lang="en" style="\n    height: 100%;\n">\n<head>\n    <meta charset="utf-8">\n    '
+22:57:52 CL-23 sau do mo /calendar -> http://localhost:8888/index.php/login
+22:57:53 CL-23 doi chung co csrf_token (sai mat khau): HTTP 200 '{"success":false,"message":"Invalid credentials provided, please try again."}'
+22:57:55 CL-21 cookie csrf_cookie: HttpOnly=True Secure=False SameSite=Lax het han sau 2.0 gio
+22:57:55 CL-21 cookie ea_session: HttpOnly=True Secure=False SameSite=Lax het han sau 168.0 gio
+22:57:55 CL-22 cau hinh trong container: 395:$config['sess_expiration'] = 604800; // 1 week | 398:$config['sess_time_to_update'] = 300;
+22:57:58 CL-14 lan 1: ten KHONG ton tai 203 ms (HTTP 200) | ten CO ton tai, sai mat khau 271 ms (HTTP 200)
+22:57:59 CL-14 lan 2: ten KHONG ton tai 263 ms (HTTP 200) | ten CO ton tai, sai mat khau 384 ms (HTTP 200)
+22:58:01 CL-14 lan 3: ten KHONG ton tai 289 ms (HTTP 200) | ten CO ton tai, sai mat khau 463 ms (HTTP 200)
+22:58:03 CL-14 lan 4: ten KHONG ton tai 269 ms (HTTP 200) | ten CO ton tai, sai mat khau 307 ms (HTTP 200)
+22:58:04 CL-14 lan 5: ten KHONG ton tai 205 ms (HTTP 200) | ten CO ton tai, sai mat khau 323 ms (HTTP 200)
+22:58:06 CL-14 lan 6: ten KHONG ton tai 148 ms (HTTP 200) | ten CO ton tai, sai mat khau 403 ms (HTTP 200)
+22:58:08 CL-14 lan 7: ten KHONG ton tai 323 ms (HTTP 200) | ten CO ton tai, sai mat khau 324 ms (HTTP 200)
+22:58:09 CL-14 lan 8: ten KHONG ton tai 129 ms (HTTP 200) | ten CO ton tai, sai mat khau 430 ms (HTTP 200)
+22:58:11 CL-14 lan 9: ten KHONG ton tai 215 ms (HTTP 200) | ten CO ton tai, sai mat khau 272 ms (HTTP 200)
+22:58:13 CL-14 lan 10: ten KHONG ton tai 325 ms (HTTP 200) | ten CO ton tai, sai mat khau 451 ms (HTTP 200)
+22:58:13 CL-14 trung vi: khong ton tai 239.0 ms, co ton tai 354.0 ms; trung binh 237 / 363 ms; min-max 129-325 / 271-463
+22:58:13 CL-14 thong bao: khong ton tai {"success":false,"message":"Invalid credentials provided, please try again."} | co ton tai {"success":false,"message":"Invalid credentials provided, please try again."}
+22:58:13 Da xoa bo dem dang nhap.
+22:58:38 === Checklist T4.1 – lan 2 (CL-25, CL-26, CL-27, CL-28) ===
+22:58:39 CL-25 quen mat khau (ton tai, dung email): HTTP 200 '{"success":true}' 506 ms
+22:58:40 CL-25 quen mat khau (khong ton tai): HTTP 200 '{"success":true}' 352 ms
+22:58:41 CL-25 quen mat khau (ton tai, sai email): HTTP 200 '{"success":true}' 410 ms
+22:58:43 CL-25 so thu gui toi bs.binh tang them: 0
+22:58:54 CL-26 gui 10 yeu cau quen mat khau lien tiep cho bs.binh: ma HTTP [200, 200, 200, 200, 200, 200, 200, 200, 200, 200]; Mailpit nhan them 7 thu
+22:58:57 CL-27 phien A: bs.binh dang nhap, url http://localhost:8888/index.php/calendar
+22:58:57 CL-27 lay link dat lai moi nhat tu Mailpit: co
+22:58:58 CL-27 dat lai mat khau bs.binh -> Tamthoi@123: HTTP 200 '{"success":true}'
+22:58:59 CL-27 phien A mo lai /calendar sau khi dat lai mat khau -> http://localhost:8888/index.php/calendar
+22:59:00 CL-27 dung lai cung link lan 2: HTTP 500 '{"success":false,"message":"An error occurred while processing your request. Please try again later.'
+22:59:05 Khoi phuc mat khau bs.binh ve Bacsi@123: HTTP 200 '{"success":true}'
+22:59:07 Kiem tra dang nhap bs.binh / Bacsi@123: thanh cong
+22:59:07 CL-28 file log: log-2026-12-04.php log-2026-12-05.php
+22:59:08 CL-28 so dong 'Login rate limit exceeded for IP': 8
+22:59:08 CL-28 vi du: 1 => 'Login rate limit exceeded for IP: 172.19.0.1',
+22:59:08 CL-28 dong co chu 'login' (khong phan biet hoa thuong): 70
+22:59:09 CL-28 so lan xuat hien cac mat khau test (saimatkhau, Bacsi@123, Tamthoi@123, 1234567) trong log: 0
+22:59:09 CL-28 log_threshold: 323:$config['log_threshold'] = 1;
+22:59:09 CL-28 dong 'Password recovery attempted' (muc info): 0
+22:59:09 Da xoa bo dem dang nhap.
+22:59:25 === Do lai so thu CL-25, CL-26 (lan 2 dem bang Mailpit search, khong gioi han 50 thu) ===
+22:59:25 Tong so thu trong Mailpit: 102
+23:00:53 === Do lai CL-25, CL-26 (dem thu bang Mailpit search; nap trang /recovery 1 lan, dung lai csrf_token vi config khong bat csrf_regenerate) ===
+23:00:53 Lan chay truoc bi HTTP 429 o trang /recovery: gioi han chung 100 request / 120 giay / IP (EA_Controller.php:93), chay lai luc 23:00:53 (khoang 90 giay sau)
+23:00:57 CL-25 (ton tai, dung email): HTTP 200 '{"success":true}' 502 ms; thu toi bs.binh@test.local tang 1
+23:01:00 CL-25 (khong ton tai): HTTP 200 '{"success":true}' 367 ms; thu toi khongtontai@test.local tang 0
+23:01:03 CL-25 (ton tai, sai email): HTTP 200 '{"success":true}' 352 ms; thu toi sai.email@test.local tang 0
+23:01:11 CL-26 10 yeu cau lien tiep cho bs.binh: HTTP [200, 200, 200, 200, 200, 200, 200, 200, 200, 200]; thu toi bs.binh tang 10
+23:01:11 CL-28 vi du dong log co chu login: 'class' => 'Login', |     'class' => 'Login',
