@@ -1,0 +1,5 @@
+20:41:31 TC-M8-05
+20:41:31 Lich da co: id 7, BS An 2026-12-07 09:00-09:30 (customerId 12)
+20:41:31 POST appointments trung gio -> HTTP 201 body: {"id":17,"book":"2026-12-05 20:41:31","start":"2026-12-07 09:00:00","end":"2026-12-07 09:30:00","hash":"foi1LBhJsxSt","color":"#7cbae8","status":"","location":null,"notes":null,"customerId":9,"providerId":4,"serviceId":2,"meetingLink":null,"googleCalendarId":null,"caldavCalendarId":null}
+20:41:31 CSDL BS An 07/12 09:00: 7	2026-12-07 09:00:00	2026-12-07 09:30:00	12
+17	2026-12-07 09:00:00	2026-12-07 09:30:00	9

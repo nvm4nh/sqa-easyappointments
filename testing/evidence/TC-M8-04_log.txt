@@ -1,0 +1,3 @@
+20:41:30 TC-M8-04
+20:41:30 POST customers phone=abc -> HTTP 201 body: {"id":21,"firstName":"Test","lastName":"API","email":"api1@test.local","phone":"abc","address":null,"city":null,"zip":null,"notes":null,"timezone":"UTC","language":"english","customField1":null,"customField2":null,"customField3":null,"customField4":null,"customField5":null,"ldapDn":null}
+20:41:31 CSDL: 21	Test	API	api1@test.local	abc

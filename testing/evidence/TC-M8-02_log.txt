@@ -1,0 +1,7 @@
+20:40:26 TC-M8-02
+20:40:26 GET appointments (Basic admin) -> HTTP 200 so phan tu: 10
+20:40:26 Phan tu dau: {"id": 5, "book": "2026-12-05 19:17:46", "start": "2026-12-09 10:30:00", "end": "2026-12-09 11:00:00", "hash": "9wHs32aPFDXJ", "color": "#7cbae8", "status": "Booked", "location": null, "notes": "", "customerId": 9, "providerId": 4, "serviceId": 2, "meetingLink": null, "googleCalendarId": null, "caldavCalendarId": null}
+20:40:26 Thieu khoa? []
+20:40:26 Lich BS An (providerId=4): [(5, '2026-12-09 10:30:00', '2026-12-09 11:00:00', 9), (7, '2026-12-07 09:00:00', '2026-12-07 09:30:00', 12), (8, '2026-12-07 16:00:00', '2026-12-07 16:30:00', 8), (9, '2026-12-07 15:30:00', '2026-12-07 16:00:00', 9)]
+20:40:26 GET providers -> HTTP 200 [(4, 'An', 'Nguyễn Văn', [2, 3, 6]), (5, 'Bình', 'Lê Thị', [4, 5]), (18, 'Châu', 'Phạm Văn', []), (19, 'Mật khẩu', 'BS Test', [])]
+20:40:27 GET services -> HTTP 200 [(2, 'Khám tổng quát'), (3, 'Tái khám'), (4, 'Khám nhi'), (5, 'Tư vấn dinh dưỡng nhóm'), (6, 'Khám da liễu')]
