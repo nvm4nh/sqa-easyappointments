@@ -41,7 +41,7 @@ Sai khác so với bước viết sẵn:
 | TC-M9-04 | 20:16:24 – 20:16:45 | Đạt (ô Ghi chú không có dòng chữ báo lỗi, cùng nguyên nhân BUG-05) | |
 | TC-M9-02 | 20:17:18 – 20:19:02 | Đạt (bước 3 chỉ kiểm được một phần) | |
 | TC-M9-03 | 20:19:27 – 20:19:57 | Đạt | |
-| TC-M7-18 | 20:22:44 – 20:22:49 | Không đạt | BUG-09 |
+| TC-M7-18 | 20:22:44 – 20:22:49 | Không đạt | BUG-09 (#38) |
 | TC-M7-20 | 20:23:34 – 20:24:11 | Đạt | |
 | TC-M3-01 | 20:24:58 – 20:26:05 | Đạt | |
 | TC-M3-02 | 20:26:13 – 20:26:55 | Đạt | |
@@ -61,11 +61,11 @@ Sai khác so với bước viết sẵn:
 | TC-M8-01 | 20:40:26 | Đạt | |
 | TC-M8-02 | 20:40:26 – 20:40:27 | Đạt | |
 | TC-M6-01 | 20:40:35 – 20:40:43 | Đạt | |
-| TC-M6-02 | 20:40:50 – 20:41:24 | Không đạt | BUG-10 |
-| TC-M8-04 | 20:41:30 | Không đạt | BUG-12 |
-| TC-M8-05 | 20:41:31 – 20:41:44 | Không đạt | BUG-13 |
+| TC-M6-02 | 20:40:50 – 20:41:24 | Không đạt | BUG-10 (#39) |
+| TC-M8-04 | 20:41:30 | Không đạt | BUG-12 (#41) |
+| TC-M8-05 | 20:41:31 – 20:41:44 | Không đạt | BUG-13 (#42) |
 | TC-M8-03 | 20:41:44 – 20:41:50 | Đạt | |
-| TC-M6-03 | 20:42:05 – 20:42:47 | Không đạt | BUG-11 |
+| TC-M6-03 | 20:42:05 – 20:42:47 | Không đạt | BUG-11 (#40) |
 | TC-M6-04 | 20:42:55 – 20:43:24 | Đạt | |
 
 Đạt 7, Không đạt 4, chưa xong 1. Chưa chạy: TC-M9-02, -03, -04, TC-M7-18 (cần mật khẩu admin); TC-M9-01, TC-M2-04 (cần giờ làm việc của BS. An, sớm nhất Thứ 2 07/12); TC-M7-20 (CAPTCHA, người thật đọc, và cần admin bật CAPTCHA).
@@ -215,7 +215,7 @@ Sai khác chung so với bước viết sẵn:
 
 - 20:22:44 xóa bộ đếm. Lần 1–10 `admin` / `saimatkhau`: HTTP 401 "You are not authorized to use the API.", không bị chặn; sau 10 lần không có file `login_attempts_*`.
 - Lần 11 mật khẩu đúng: HTTP 200. Đăng nhập web ngay sau đó: vào Calendar (`TC-M7-18_log.txt`, `TC-M7-18_1.png`).
-- **Không đạt** → BUG-09. Khớp dự đoán từ code (`application/libraries/Api.php:77-90`), SA-04.
+- **Không đạt** → BUG-09 (#38). Khớp dự đoán từ code (`application/libraries/Api.php:77-90`), SA-04.
 
 ### TC-M7-20 – CAPTCHA sai và CAPTCHA dùng lại
 
@@ -254,11 +254,11 @@ Sai khác chung so với bước viết sẵn:
 - M8-01: không xác thực, GET appointments và customers: HTTP 401. **Đạt.**
 - M8-02: Basic Auth admin: appointments HTTP 200 (10 lịch, đủ khóa id/start/end/serviceId/providerId/customerId); providers HTTP 200. BS. An = 4, Khám tổng quát = 2. **Đạt.**
 - M6-01: thêm Phạm Thu 0912345678 (id 20); tìm theo SĐT ra đúng 1 kết quả. **Đạt.**
-- M6-02: thêm "Hoàng Nam" với bn1@test.local → HTTP 200 `{"success":true,"id":7}`, hồ sơ bn1 bị đổi thành Nam Hoàng / 0933333333, không báo lỗi. **Không đạt** → BUG-10. Đã khôi phục bn1.
-- M8-04: POST customers `phone":"abc"` → HTTP 201 (id 21). **Không đạt** → BUG-12.
-- M8-05: POST appointments trùng lịch id 7 (BS. An 07/12 09:00) → HTTP 201 (id 17), Calendar có 2 lịch 9:00. Đã xóa id 17 (HTTP 204). **Không đạt** → BUG-13.
+- M6-02: thêm "Hoàng Nam" với bn1@test.local → HTTP 200 `{"success":true,"id":7}`, hồ sơ bn1 bị đổi thành Nam Hoàng / 0933333333, không báo lỗi. **Không đạt** → BUG-10 (#39). Đã khôi phục bn1.
+- M8-04: POST customers `phone":"abc"` → HTTP 201 (id 21). **Không đạt** → BUG-12 (#41).
+- M8-05: POST appointments trùng lịch id 7 (BS. An 07/12 09:00) → HTTP 201 (id 17), Calendar có 2 lịch 9:00. Đã xóa id 17 (HTTP 204). **Không đạt** → BUG-13 (#42).
 - M8-03: 08/12, BS. An, Khám tổng quát. Lệch: không so với danh sách TC-M1-02 vì TC-M3-05 đã thêm giờ bận; lấy lại danh sách trên trang ngay trước khi gọi API. Trang 25 khung = API 25 giờ, trùng 100%. **Đạt.**
-- M6-03: đặt lịch công khai bằng bn1@test.local với "Kẻ Mạo Danh" / 0999999999 → HTTP 200 (lịch id 18); hồ sơ bn1 thành Kẻ Mạo Danh / 0999999999. **Không đạt** → BUG-11. Đã khôi phục bn1 (lịch id 18 còn).
+- M6-03: đặt lịch công khai bằng bn1@test.local với "Kẻ Mạo Danh" / 0999999999 → HTTP 200 (lịch id 18); hồ sơ bn1 thành Kẻ Mạo Danh / 0999999999. **Không đạt** → BUG-11 (#40). Đã khôi phục bn1 (lịch id 18 còn).
 - M6-04: bn2 có lịch id 8. Delete có hộp xác nhận chung "This action cannot be undone." (không nói đang có lịch). Sau khi xóa: lịch id 8 xóa theo, 0 lịch mồ côi, Calendar không lỗi. **Đạt.** Đã tạo lại bn2 (id 22).
 
 ## Dữ liệu còn lại trên môi trường (20:43)
@@ -285,3 +285,9 @@ Sai khác chung so với bước viết sẵn:
 - Lỗi khi đặt lịch lúc đã tắt đặt lịch chỉ hiện "An Error Was Encountered", không nói lý do (TC-M9-03).
 - Xóa ngoại lệ giờ làm không hỏi xác nhận; xóa bệnh nhân đang có lịch chỉ hỏi chung chung và xóa luôn lịch (TC-M5-04, TC-M6-04).
 - API tạo bệnh nhân mặc định timezone `UTC`; API tạo lịch trả `status` rỗng (TC-M8-04, M8-05).
+
+
+## Dọn dữ liệu sau buổi chạy (20:5x)
+
+- Theo quyết định của Nam Anh, đã xóa lịch id 7 (Minh, 07/12 09:00) và id 9 (bn3, 07/12 15:30) bằng API (HTTP 204) để ngày 07/12 BS. An trống lịch cho TC-M9-01. CSDL còn 0 lịch ngày 07/12.
+- Các quan sát ở trên được đưa vào giải pháp cải tiến (`docs/03-nhat-ky-quyet-dinh.md`).
