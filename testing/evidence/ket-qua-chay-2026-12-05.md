@@ -1,4 +1,4 @@
-# Kết quả chạy test case ngày 05/12/2026 (M1–M9; cùng ngày 04/12 là 57/59 case)
+# Kết quả chạy test case ngày 05/12/2026 (M1–M9; cùng ngày 04/12 là đủ 59/59 case)
 
 Hệ thống: Easy!Appointments 1.6.1, Docker cục bộ `env/` trên máy Nam Anh (http://localhost:8888, Mailpit http://localhost:8025). Giờ ghi là giờ máy (UTC+7). Hôm nay là Thứ 7.
 Mọi kết quả dưới đây là quan sát thật khi chạy; không có kết quả suy đoán. Điểm nào đọc từ mã nguồn ghi rõ "dự đoán từ code".
@@ -67,6 +67,8 @@ Sai khác so với bước viết sẵn:
 | TC-M8-03 | 20:41:44 – 20:41:50 | Đạt | |
 | TC-M6-03 | 20:42:05 – 20:42:47 | Không đạt | BUG-11 (#40) |
 | TC-M6-04 | 20:42:55 – 20:43:24 | Đạt | |
+| TC-M2-04 | 21:04:02 – 21:15:10 | Không đạt | BUG-14 (#43) |
+| TC-M9-01 | 21:03:43 – 21:30:01 | Đạt | |
 
 Đạt 7, Không đạt 4, chưa xong 1. Chưa chạy: TC-M9-02, -03, -04, TC-M7-18 (cần mật khẩu admin); TC-M9-01, TC-M2-04 (cần giờ làm việc của BS. An, sớm nhất Thứ 2 07/12); TC-M7-20 (CAPTCHA, người thật đọc, và cần admin bật CAPTCHA).
 
@@ -291,3 +293,23 @@ Sai khác chung so với bước viết sẵn:
 
 - Theo quyết định của Nam Anh, đã xóa lịch id 7 (Minh, 07/12 09:00) và id 9 (bn3, 07/12 15:30) bằng API (HTTP 204) để ngày 07/12 BS. An trống lịch cho TC-M9-01. CSDL còn 0 lịch ngày 07/12.
 - Các quan sát ở trên được đưa vào giải pháp cải tiến (`docs/03-nhat-ky-quyet-dinh.md`).
+
+## TC-M9-01 và TC-M2-04 (21:02 – 21:31)
+
+Nam Anh báo hạn chạy test là 06/12, nên không chờ Thứ 2 07/12. Để có "giờ làm việc hôm nay", thêm ngoại lệ giờ làm cho BS. An ngày 05/12 20:00–23:45 (không giờ nghỉ). Đây là lệch tiền điều kiện "T2–T6 trong giờ làm"; quy tắc 30 phút (`book_advance_timeout` = 30) không phụ thuộc thứ trong tuần. Lần lưu ngoại lệ đầu (21:03:01) sai ngày do script đặt ngày sai, đã xóa và lưu lại đúng lúc 21:03:23. Sau khi chạy đã xóa ngoại lệ (21:30:45) và mọi lịch ngày 05/12.
+
+### TC-M9-01 – Khung sớm nhất cách giờ hiện tại ít nhất 30 phút
+
+- Lần 1, 21:03:45 (BS. An chưa có lịch): khung `9:45 pm … 11:15 pm`, không có 9:30 (`TC-M9-01_1.png`).
+- Lần 2, 21:16:43: khung sớm nhất 10:00 pm (`_3.png`).
+- Biên: mở sẵn trang, bấm ngày đúng 21:30:00.024 → không có 10:00 pm (bằng đúng giờ hiện tại + 30), khung đầu 10:15 pm (`_4.png`). Response `get_available_hours` khớp nút trên trang.
+- Lần thử biên lúc 21:15:00 không tính: lúc đó BS. An có 2 lịch của TC-M2-04 (21:29, 21:39) nên lưới khung lệch thành 22:09, 22:24… (`_2.png`).
+- **Đạt.**
+
+### TC-M2-04 – Không cho đổi / hủy lịch khi còn dưới 30 phút
+
+- 21:04 admin tạo cho bn2 lịch id 19 (21:29, +25 phút) và id 20 (21:39, +35 phút, có hộp Scheduling Conflict vì trùng id 19, chọn Proceed), chọn Yes gửi thông báo (`TC-M2-04_0a`, `_0b`, `_0b_conflict.png`). Link đổi lịch lấy từ email trong Mailpit.
+- Bước 1 (21:04:47) lịch +25: "Modification impossible! The appointment cannot be changed less than 00:30 hours in advance." (`_1.png`).
+- Bước 2 (21:04:51) lịch +35: mở được trang đổi lịch, có nút Cancel Appointment (`_2.png`). Để nguyên tab.
+- Bước 3 (21:15:03, lịch còn 24 phút): Cancel Appointment, lý do "Test khóa lịch", Confirm → "Appointment Cancelled – Your appointment has been successfully cancelled.", lịch id 20 không còn trong CSDL (`_3.png`, `_4.png`).
+- **Không đạt** → BUG-14 (#43). Dự đoán từ code, khớp kết quả: giới hạn chỉ kiểm khi mở trang đổi lịch (`Booking.php:184`, `:242-250`); `Booking_cancellation.php:49-148` không kiểm `book_advance_timeout`.
