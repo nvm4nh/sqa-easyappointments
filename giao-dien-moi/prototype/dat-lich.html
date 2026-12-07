@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đặt lịch khám – Phòng khám Đa khoa QA (trang mẫu)</title>
+<link rel="stylesheet" href="chung.css">
+<style>
+.top { background: #fff; border-bottom: 1px solid var(--line); }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 16px 24px; }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.top nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.top nav a { padding: 10px 14px; border-radius: 10px; text-decoration: none; color: #2F4A53; }
+.top nav a.on { background: var(--teal-soft); color: var(--link); font-weight: 600; }
+.top nav a.hotline { background: var(--teal); color: #fff; font-weight: 600; }
+.hero { display: flex; flex-wrap: wrap; gap: 24px; padding-top: 32px; }
+.hero > div { flex: 1 1 420px; }
+.hero .pill { display: inline-block; font-size: 13px; font-weight: 600; color: var(--link); background: var(--teal-soft); padding: 6px 12px; border-radius: 999px; }
+.hero h1 { font-size: 40px; line-height: 1.2; margin: 12px 0; }
+.hero p { font-size: 17px; line-height: 1.6; color: #3E5A63; margin: 0; max-width: 520px; }
+.photo { min-height: 200px; border-radius: 20px; background: #D7ECEF; border: 1px dashed #8FBFC5; display: flex; align-items: center; justify-content: center; color: #2F5F66; font-weight: 500; }
+.card { background: #fff; border-radius: 20px; box-shadow: 0 1px 3px rgba(15,42,51,.08); padding: 28px; display: flex; flex-direction: column; gap: 28px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.steps li { display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--muted); }
+.steps .bar { height: 6px; border-radius: 999px; background: var(--line); }
+.steps .num { width: 30px; height: 30px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; background: #E8EFF1; margin-right: 8px; }
+.steps li.done, .steps li.on { color: var(--text); }
+.steps li.done .bar, .steps li.on .bar { background: var(--teal); }
+.steps li.done .num, .steps li.on .num { background: var(--teal); color: #fff; }
+.steps li.on { font-weight: 700; }
+h2 { margin: 0 0 16px; font-size: 22px; }
+.grid { display: grid; gap: 16px; }
+.choice { text-align: left; background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px; color: var(--text); }
+.choice:hover { border-color: var(--teal); }
+.choice.sel { background: var(--teal-soft); border-color: var(--teal); }
+.choice .cat { font-size: 12px; font-weight: 600; color: var(--link); text-transform: uppercase; letter-spacing: .04em; }
+.choice .name { font-size: 18px; font-weight: 700; }
+.choice .meta { font-size: 14px; color: #3E5A63; }
+.doc { flex-direction: row; align-items: center; gap: 16px; }
+.avatar { width: 72px; height: 72px; flex: none; border-radius: 18px; background: #D7ECEF; color: var(--link); font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.slot { min-height: 44px; border-radius: 12px; border: 2px solid var(--line); background: #fff; color: var(--text); font-weight: 600; padding: 8px; }
+.slot.sel { background: var(--teal); border-color: var(--teal); color: #fff; }
+.slot:disabled { background: #F3F6F7; border-color: #E8EFF1; color: #6B8087; }
+.slot.busy { text-decoration: line-through; }
+.form { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; flex: 1 1 420px; }
+.form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+.form input, .form textarea { min-height: 44px; border: 1px solid #B9CFD5; border-radius: 10px; padding: 8px 12px; font-size: 15px; }
+.form .full { grid-column: 1 / -1; }
+.summary { flex: 1 1 300px; background: var(--panel2); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px; align-self: flex-start; }
+.summary div { display: flex; justify-content: space-between; gap: 12px; }
+.summary span { color: var(--muted); }
+.navrow { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); font-size: 14px; }
+.ok { text-align: center; padding: 24px 0; }
+.ok .tick { width: 72px; height: 72px; border-radius: 999px; background: #DDF3E6; color: #1B7A47; display: inline-flex; align-items: center; justify-content: center; font-size: 36px; }
+footer { background: #0F3B42; color: #D6E7EA; margin-top: 32px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; padding: 32px 24px; font-size: 14px; line-height: 1.7; }
+footer strong { color: #fff; font-size: 15px; }
+@media (max-width: 640px) { .steps .lbl { display: none; } .form { grid-template-columns: 1fr; } .hero h1 { font-size: 30px; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#0B7A83"/><path d="M22 12v20M12 22h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span><strong>Phòng khám Đa khoa QA</strong><span>Chăm sóc tận tâm, đặt lịch dễ dàng</span></span></a>
+  <nav aria-label="Menu chính">
+    <a class="on" href="#">Đặt lịch khám</a><a href="#">Tra cứu lịch hẹn</a><a href="#">Bác sĩ</a>
+    <a class="hotline" href="tel:19000000">Hotline 1900 0000</a>
+  </nav>
+</div></header>
+
+<section class="wrap hero">
+  <div>
+    <span class="pill">Đặt lịch trực tuyến 24/7</span>
+    <h1>Đặt lịch khám chỉ trong 4 bước</h1>
+    <p>Chọn dịch vụ, bác sĩ và giờ khám phù hợp. Phòng khám sẽ gửi email xác nhận ngay sau khi bạn đặt.</p>
+  </div>
+  <div class="photo">[Ảnh phòng khám]</div>
+</section>
+
+<main class="wrap">
+  <div class="card">
+    <ol class="steps" id="steps" aria-label="Tiến trình đặt lịch"></ol>
+    <div id="body" aria-live="polite"></div>
+    <div class="navrow" id="navrow">
+      <button class="btn" id="back" type="button">Quay lại</button>
+      <span id="hint"></span>
+      <button class="btn btn-primary" id="next" type="button">Tiếp tục</button>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <div><strong>Phòng khám Đa khoa QA</strong><br>Địa chỉ: [Số nhà, đường, phường, quận, TP.HCM]</div>
+  <div><strong>Liên hệ</strong><br>Hotline: 1900 0000<br>Email: lienhe@phongkham.local</div>
+  <div><strong>Giờ làm việc</strong><br>Thứ 2 – Thứ 7: 07:30 – 17:00<br>Chủ nhật: nghỉ</div>
+</div></footer>
+
+<script src="dat-lich.js"></script>
+</body>
+</html>

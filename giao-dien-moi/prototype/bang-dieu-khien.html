@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng điều khiển – Phòng khám Đa khoa QA (trang mẫu)</title>
+<link rel="stylesheet" href="chung.css">
+<style>
+body.dark { --bg: #0E1A1E; --panel: #16262C; --panel2: #1D3037; --line: #27404A; --text: #E6F1F3; --muted: #9BB3BA; --link: #5FD0D8; --teal-soft: #123D40; }
+body { --ok-bg: #E1F4F5; --ok-bar: #0B7A83; --ok-fg: #0B6E76; --wait-bg: #FDF2DC; --wait-bar: #C98A12; --wait-fg: #8A5A00;
+  --done-bg: #E5EDFD; --done-bar: #2F64D6; --done-fg: #1F4BA8; --cancel-bg: #EEF1F2; --cancel-bar: #8A979C; --cancel-fg: #4F5D62; }
+body.dark { --ok-bg: #123D40; --ok-bar: #2BB3BD; --ok-fg: #7FDCE2; --wait-bg: #3D3015; --wait-bar: #E0A93B; --wait-fg: #F2C978;
+  --done-bg: #1A2C4A; --done-bar: #5B8DEF; --done-fg: #A9C4FA; --cancel-bg: #2A2F33; --cancel-bar: #7A858C; --cancel-fg: #B5BEC3; }
+.layout { display: flex; flex-wrap: wrap; min-height: 100vh; }
+aside.side { flex: 1 1 240px; max-width: 100%; background: var(--panel); border-right: 1px solid var(--line); padding: 20px 16px; display: flex; flex-direction: column; gap: 24px; }
+.side nav { display: flex; flex-direction: column; gap: 4px; }
+.side nav a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; text-decoration: none; color: var(--text); }
+.side nav a:hover { background: var(--panel2); }
+.side nav a.on { background: var(--teal-soft); color: var(--link); font-weight: 700; }
+.side svg.ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.me { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 12px; background: var(--panel2); font-size: 14px; }
+.me .av { width: 40px; height: 40px; border-radius: 999px; background: var(--teal); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.me small { color: var(--muted); }
+.content { flex: 999 1 560px; min-width: 0; padding: 24px 28px; display: flex; flex-direction: column; gap: 24px; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.head h1 { margin: 0; font-size: 26px; }
+.head p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; }
+.search { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); }
+.search input { border: none; outline: none; background: transparent; color: var(--text); width: 200px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+.stat .t { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--muted); font-weight: 500; }
+.stat .dot { width: 10px; height: 10px; border-radius: 999px; }
+.stat .v { font-size: 32px; font-weight: 700; line-height: 1.1; }
+.stat small { font-size: 13px; color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.box h2 { margin: 0; font-size: 18px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 4px; border: 2px solid; }
+.week { overflow-x: auto; }
+.week-grid { display: grid; grid-template-columns: repeat(6, minmax(130px, 1fr)); gap: 10px; min-width: 820px; }
+.day { display: flex; flex-direction: column; gap: 8px; }
+.day-h { padding: 8px 10px; border-radius: 10px; background: var(--panel2); display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+.day-h.today { background: var(--teal); color: #fff; }
+.ap { border-radius: 10px; padding: 8px 10px; border-left: 4px solid; display: flex; flex-direction: column; gap: 2px; }
+.ap b { font-size: 12px; }
+.ap span { font-size: 13px; font-weight: 600; }
+.ap small { font-size: 12px; color: var(--muted); }
+.ap.cancel { opacity: .75; } .ap.cancel span { text-decoration: line-through; }
+.up { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; background: var(--panel2); }
+.up .tm { width: 56px; text-align: center; font-weight: 700; }
+.up div { flex: 1; min-width: 0; font-size: 14px; } .up small { display: block; font-size: 12px; color: var(--muted); }
+.pill { font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+.ok { background: var(--ok-bg); border-color: var(--ok-bar); color: var(--ok-fg); }
+.wait { background: var(--wait-bg); border-color: var(--wait-bar); color: var(--wait-fg); }
+.done { background: var(--done-bg); border-color: var(--done-bar); color: var(--done-fg); }
+.cancel { background: var(--cancel-bg); border-color: var(--cancel-bar); color: var(--cancel-fg); }
+.ap span, .ap.ok span, .ap.wait span, .ap.done span, .ap.cancel span { color: var(--text); }
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="side">
+  <a class="logo" href="#" style="padding:0 8px"><svg width="38" height="38" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#0B7A83"/><path d="M22 12v20M12 22h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span><strong style="font-size:15px">Phòng khám Đa khoa QA</strong><span style="font-size:12px">Trang quản trị</span></span></a>
+  <nav aria-label="Menu quản trị" id="menu"></nav>
+  <div class="me"><span class="av" aria-hidden="true">NA</span><span><strong>BS. Nguyễn Văn An</strong><br><small>Bác sĩ · bs.an</small></span></div>
+</aside>
+
+<div class="content">
+  <div class="head">
+    <div><h1>Tổng quan hôm nay</h1><p>Thứ 2, 07/12/2026 · Dữ liệu mẫu</p></div>
+    <div class="tools">
+      <label class="search"><span class="visually-hidden">Tìm kiếm</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input placeholder="Tìm bệnh nhân, lịch hẹn…"></label>
+      <button class="btn" type="button" id="mode" aria-pressed="false">Chế độ tối</button>
+      <button class="btn btn-primary" type="button">+ Thêm lịch hẹn</button>
+    </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="row">
+    <section class="box" style="flex:999 1 560px;min-width:0">
+      <div class="head"><h2>Lịch tuần 07/12 – 12/12</h2><div class="legend" id="legend"></div></div>
+      <div class="week"><div class="week-grid" id="week"></div></div>
+    </section>
+    <section class="box" style="flex:1 1 300px">
+      <h2>Sắp tới hôm nay</h2>
+      <div id="upcoming" style="display:flex;flex-direction:column;gap:10px"></div>
+      <a href="#" style="font-size:14px;font-weight:600">Xem tất cả lịch hẹn</a>
+    </section>
+  </div>
+</div>
+</div>
+<script src="bang-dieu-khien.js"></script>
+</body>
+</html>

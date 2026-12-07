@@ -1,0 +1,589 @@
+/* ----------------------------------------------------------------------------
+ * Theme "phongkham" cho Easy!Appointments 1.6.1
+ * Đồ án SQA/QC – UEH. Phong cách y tế sạch sẽ: nền trắng, xanh ngọc, bo góc,
+ * phông Be Vietnam Pro. Không sửa mã nguồn: file này chỉ được thêm vào thư mục
+ * assets/css/themes/ và chọn trong Cài đặt > General > Theme.
+ * Nạp toàn bộ theme mặc định trước rồi ghi đè phần giao diện.
+ * ---------------------------------------------------------------------------- */
+@import url("default.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap");
+
+:root,
+[data-bs-theme="light"] {
+    --pk-teal: #0B7A83;
+    --pk-teal-dark: #08525A;
+    --pk-teal-soft: #E3F3F4;
+    --pk-ground: #F3F8FA;
+    --pk-line: #DCE8EC;
+    --pk-text: #0F2A33;
+    --pk-muted: #4A6670;
+    --pk-radius: 16px;
+    --bs-body-font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --bs-body-color: #0F2A33;
+    --bs-body-bg: #FFFFFF;
+    --bs-border-color: #DCE8EC;
+    --bs-border-radius: 10px;
+    --bs-border-radius-lg: 14px;
+    --bs-secondary-color: #4A6670;
+}
+
+body {
+    font-family: var(--bs-body-font-family);
+    background: var(--pk-ground) !important;
+    color: var(--pk-text);
+}
+
+/* Nút và ô nhập chung */
+.btn {
+    border-radius: 12px;
+    font-weight: 600;
+    min-height: 44px;
+}
+.btn-dark,
+.btn-primary {
+    --bs-btn-bg: var(--pk-teal);
+    --bs-btn-border-color: var(--pk-teal);
+    --bs-btn-hover-bg: var(--pk-teal-dark);
+    --bs-btn-hover-border-color: var(--pk-teal-dark);
+    --bs-btn-active-bg: var(--pk-teal-dark);
+    --bs-btn-active-border-color: var(--pk-teal-dark);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+    background-image: none !important;
+    background-color: var(--bs-btn-bg) !important;
+    border-color: var(--bs-btn-border-color) !important;
+    color: #fff !important;
+    box-shadow: none !important;
+}
+.btn-dark:hover,
+.btn-primary:hover,
+.btn-dark:active,
+.btn-primary:active {
+    background-color: var(--bs-btn-hover-bg) !important;
+    border-color: var(--bs-btn-hover-bg) !important;
+}
+.btn-dark:disabled,
+.btn-primary:disabled {
+    opacity: 0.55;
+}
+.btn-outline-secondary {
+    --bs-btn-color: #2F4A53;
+    --bs-btn-border-color: #B9CFD5;
+    --bs-btn-hover-bg: var(--pk-teal-soft);
+    --bs-btn-hover-color: var(--pk-teal-dark);
+    --bs-btn-hover-border-color: var(--pk-teal);
+}
+.form-control,
+.form-select {
+    border-radius: 10px;
+    border-color: #B9CFD5;
+    min-height: 44px;
+}
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--pk-teal);
+    box-shadow: 0 0 0 3px rgba(11, 122, 131, 0.2);
+}
+a {
+    color: #0B6E76;
+}
+
+/* ===================== TRANG ĐẶT LỊCH (booking) ===================== */
+
+#book-appointment-wizard {
+    border-radius: 20px;
+    box-shadow: 0 1px 3px rgba(15, 42, 51, 0.08), 0 12px 32px rgba(15, 42, 51, 0.06) !important;
+    border: 1px solid var(--pk-line);
+}
+
+/* Đầu trang: nền trắng, logo, tên phòng khám, thanh tiến trình 4 bước */
+html body #book-appointment-wizard #header {
+    background: #fff !important;
+    background-color: #fff !important;
+    border-color: var(--pk-line) !important;
+    border-bottom: 1px solid var(--pk-line);
+    gap: 16px;
+}
+#book-appointment-wizard #company-name {
+    color: var(--pk-text) !important;
+    font-weight: 700 !important;
+    font-size: 1.2rem !important;
+    line-height: 1.3 !important;
+}
+#book-appointment-wizard #company-logo {
+    border-radius: 12px;
+}
+#book-appointment-wizard .display-booking-selection {
+    color: var(--pk-muted) !important;
+    font-size: 0.85rem;
+}
+
+#book-appointment-wizard #steps {
+    width: auto !important;
+    display: flex !important;
+    align-items: flex-start;
+    gap: 0;
+    overflow: visible !important;
+}
+#book-appointment-wizard #steps .book-step {
+    position: relative;
+    width: 92px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    float: none !important;
+}
+/* Thanh nối giữa các bước */
+#book-appointment-wizard #steps .book-step:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    right: 50%;
+    width: 100%;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--pk-line);
+    z-index: 0;
+}
+#book-appointment-wizard #steps .book-step strong {
+    position: relative;
+    z-index: 1;
+    width: 34px;
+    height: 34px;
+    line-height: 34px;
+    border-radius: 999px;
+    font-size: 15px !important;
+    font-weight: 700;
+    text-align: center;
+    background: #E8EFF1;
+    color: var(--pk-muted) !important;
+}
+/* Tên bước lấy từ thuộc tính có sẵn data-tippy-content */
+#book-appointment-wizard #steps .book-step::after {
+    content: attr(data-tippy-content);
+    padding: 0 4px;
+    font-size: 11px;
+    line-height: 1.3;
+    text-align: center;
+    color: var(--pk-muted);
+}
+#book-appointment-wizard #steps .book-step.active-step strong {
+    background: var(--pk-teal);
+    color: #fff !important;
+    box-shadow: 0 0 0 5px var(--pk-teal-soft);
+}
+#book-appointment-wizard #steps .book-step.active-step::after {
+    color: var(--pk-text);
+    font-weight: 600;
+}
+/* Các bước đã qua: bước đứng trước bước đang chọn */
+#book-appointment-wizard #steps .book-step:has(~ .active-step) strong {
+    background: var(--pk-teal);
+    color: #fff !important;
+}
+#book-appointment-wizard #steps .book-step:has(~ .active-step)::after {
+    color: var(--pk-text);
+}
+#book-appointment-wizard #steps .book-step.active-step::before,
+#book-appointment-wizard #steps .book-step:has(~ .active-step)::before {
+    background: var(--pk-teal);
+}
+
+/* Nội dung từng bước */
+#book-appointment-wizard .frame-title {
+    color: var(--pk-text) !important;
+    font-weight: 700 !important;
+    font-size: 1.6rem;
+}
+#book-appointment-wizard label strong,
+#book-appointment-wizard .form-label {
+    font-weight: 600;
+    color: #2F4A53;
+}
+#service-description {
+    background: var(--pk-ground);
+    border-radius: 14px;
+    padding: 14px 16px;
+}
+#service-description:empty {
+    display: none;
+}
+
+/* Lịch chọn ngày (flatpickr) */
+#select-date .flatpickr-calendar {
+    border-radius: 16px;
+    box-shadow: none;
+    border: 1px solid var(--pk-line);
+}
+#select-date .flatpickr-day.selected,
+#select-date .flatpickr-day.selected:hover {
+    background: var(--pk-teal);
+    border-color: var(--pk-teal);
+}
+#select-date .flatpickr-day.today {
+    border-color: var(--pk-teal);
+}
+
+/* Khung giờ dạng nút bấm */
+#select-time {
+    max-width: 380px !important;
+}
+#available-hours {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+#available-hours .available-hour {
+    border: 2px solid var(--pk-line);
+    border-radius: 12px;
+    font-weight: 600;
+    color: var(--pk-text);
+    margin: 0 !important;
+    white-space: nowrap;
+    padding-left: 4px;
+    padding-right: 4px;
+}
+#available-hours .available-hour:hover {
+    border-color: var(--pk-teal);
+    background: var(--pk-teal-soft);
+}
+#available-hours .available-hour.selected-hour {
+    background: var(--pk-teal) !important;
+    border-color: var(--pk-teal) !important;
+    color: #fff !important;
+}
+#available-hours > :not(.available-hour) {
+    grid-column: 1 / -1;
+}
+
+/* Bước xác nhận: thẻ tóm tắt */
+#appointment-details,
+#customer-details {
+    background: var(--pk-ground);
+    border-radius: 16px;
+    padding: 20px !important;
+    font-size: 1rem !important;
+}
+#customer-details {
+    text-align: left !important;
+}
+
+.command-buttons {
+    border-top: 1px solid var(--pk-line);
+    padding-top: 20px;
+    max-width: none !important;
+}
+.command-buttons .btn {
+    min-width: 150px !important;
+    min-height: 48px;
+}
+
+/* Chân trang: địa chỉ, hotline lấy từ cài đặt; giữ nguyên dòng ghi công gốc */
+#frame-footer {
+    background: #0F3B42;
+    color: #D6E7EA;
+    border-top: none !important;
+}
+#frame-footer a:not(.badge) {
+    color: #9FE3E8;
+}
+#frame-footer .badge {
+    border-radius: 999px;
+    padding: 6px 12px !important;
+}
+#frame-footer .backend-link {
+    background: var(--pk-teal) !important;
+}
+
+/* ===================== TRANG QUẢN TRỊ (backend) ===================== */
+
+/* Thanh điều hướng trên: nền trắng, mục đang chọn dạng viên thuốc xanh */
+nav#header.navbar {
+    background: #fff !important;
+    border-bottom: 1px solid var(--pk-line);
+    border-color: var(--pk-line) !important;
+    box-shadow: 0 1px 2px rgba(15, 42, 51, 0.04);
+}
+nav#header #header-logo h6 {
+    color: var(--pk-text) !important;
+}
+nav#header #header-logo small {
+    color: var(--pk-muted) !important;
+}
+nav#header #header-logo img {
+    border-radius: 10px;
+}
+nav#header .navbar-nav {
+    gap: 4px;
+    padding: 6px 0;
+}
+nav#header .nav-item .nav-link {
+    color: #2F4A53 !important;
+    font-weight: 500 !important;
+    border-radius: 10px;
+    padding: 10px 14px !important;
+}
+nav#header .nav-item .nav-link:hover {
+    background: var(--pk-ground);
+}
+nav#header .nav-item.active,
+nav#header .nav-item.active .nav-link {
+    background: transparent !important;
+}
+nav#header .nav-item.active .nav-link {
+    background: var(--pk-teal-soft) !important;
+    color: var(--pk-teal-dark) !important;
+    font-weight: 700 !important;
+}
+nav#header .navbar-toggler {
+    border-color: var(--pk-line);
+}
+nav#header .navbar-toggler-icon {
+    filter: invert(1) brightness(0.3);
+}
+.dropdown-menu {
+    border-radius: 12px;
+    border-color: var(--pk-line);
+    box-shadow: 0 8px 24px rgba(15, 42, 51, 0.1);
+}
+
+/* Thanh công cụ lịch: bỏ nền đen, thành thẻ trắng */
+#calendar-toolbar {
+    background: #fff !important;
+    color: var(--pk-text) !important;
+    border-bottom: 1px solid var(--pk-line);
+}
+#calendar-toolbar .btn-light,
+#calendar-toolbar .btn {
+    background: var(--pk-ground);
+    border: 1px solid var(--pk-line);
+    color: var(--pk-text);
+}
+#calendar-toolbar .btn:hover {
+    background: var(--pk-teal-soft);
+    border-color: var(--pk-teal);
+}
+
+/* Lịch FullCalendar */
+.fc {
+    --fc-border-color: var(--pk-line);
+    --fc-today-bg-color: rgba(11, 122, 131, 0.07);
+    --fc-button-bg-color: #fff;
+    --fc-button-border-color: var(--pk-line);
+    --fc-button-text-color: var(--pk-text);
+    --fc-button-hover-bg-color: var(--pk-teal-soft);
+    --fc-button-hover-border-color: var(--pk-teal);
+    --fc-button-active-bg-color: var(--pk-teal);
+    --fc-button-active-border-color: var(--pk-teal);
+}
+.fc .fc-button {
+    border-radius: 10px !important;
+    font-weight: 600;
+    background-image: none !important;
+    box-shadow: none !important;
+    color: var(--pk-text) !important;
+}
+.fc .fc-button-active {
+    color: #fff !important;
+}
+.fc .fc-toolbar-title {
+    font-weight: 700;
+    color: var(--pk-text);
+}
+.fc .fc-col-header-cell {
+    background: var(--pk-ground);
+    font-weight: 600;
+}
+.fc .fc-event {
+    border-radius: 8px;
+    border-width: 0 0 0 4px;
+    border-left-color: rgba(0, 0, 0, 0.25);
+    font-weight: 500;
+}
+/* Chữ trắng trên lịch hẹn (màu lịch hẹn nên chọn đậm, xem README) */
+.fc .fc-event:not(.fc-unavailability):not(.fc-custom),
+.fc .fc-event:not(.fc-unavailability):not(.fc-custom) * {
+    color: #fff !important;
+}
+
+/* Các trang danh sách (bệnh nhân, dịch vụ, người dùng…) */
+#customers-page .record-details,
+#services-page .record-details,
+#providers-page .record-details,
+#secretaries-page .record-details,
+#admins-page .record-details,
+#service-categories-page .record-details,
+.filter-records {
+    border-radius: var(--pk-radius);
+}
+.filter-records .results .entry {
+    border-radius: 12px;
+    margin-bottom: 6px;
+    border: 1px solid transparent;
+}
+.filter-records .results .entry:hover {
+    background: var(--pk-teal-soft);
+}
+.filter-records .results .entry.selected {
+    background: var(--pk-teal-soft) !important;
+    border-color: var(--pk-teal);
+    color: var(--pk-text);
+}
+
+/* Trang cài đặt: menu trái của cài đặt */
+#settings-page .nav-link.active,
+.settings-nav .nav-link.active {
+    background: var(--pk-teal-soft);
+    color: var(--pk-teal-dark);
+    border-radius: 10px;
+}
+
+/* Chân trang quản trị */
+#footer {
+    background: #fff !important;
+    color: var(--pk-muted);
+}
+
+/* ===================== ĐĂNG NHẬP / TRANG THÔNG BÁO ===================== */
+#login-frame,
+#forgot-password-frame,
+#message-frame,
+.account-frame {
+    border-radius: 20px !important;
+    border: 1px solid var(--pk-line);
+    box-shadow: 0 12px 32px rgba(15, 42, 51, 0.06) !important;
+}
+
+/* ===================== CHẾ ĐỘ TỐI (chỉ trang quản trị) =====================
+ * Tự bật khi máy tính/trình duyệt của người dùng đang ở chế độ tối
+ * (Windows: Settings > Personalization > Colors > Dark).
+ * Trang đặt lịch của bệnh nhân luôn giữ nền sáng.
+ */
+@media (prefers-color-scheme: dark) {
+    body.d-flex.flex-column {
+        --pk-ground: #0E1A1E;
+        --pk-line: #27404A;
+        --pk-text: #E6F1F3;
+        --pk-muted: #9BB3BA;
+        --pk-teal-soft: #123D40;
+        --pk-panel: #16262C;
+        --bs-body-bg: #16262C;
+        --bs-body-color: #E6F1F3;
+        --bs-emphasis-color: #FFFFFF;
+        --bs-secondary-color: #9BB3BA;
+        --bs-secondary-bg: #1D3037;
+        --bs-tertiary-bg: #1D3037;
+        --bs-border-color: #27404A;
+        --bs-heading-color: #E6F1F3;
+        --bs-link-color: #5FD0D8;
+        --bs-link-color-rgb: 95, 208, 216;
+        --bs-link-hover-color: #8FE2E8;
+        --bs-tertiary-color: #9BB3BA;
+        color-scheme: dark;
+        color: var(--pk-text);
+    }
+    body.d-flex.flex-column a:not(.btn):not(.nav-link):not(.dropdown-item) {
+        color: #5FD0D8;
+    }
+    body.d-flex.flex-column nav#header.navbar,
+    body.d-flex.flex-column #calendar-toolbar,
+    body.d-flex.flex-column #footer,
+    body.d-flex.flex-column .dropdown-menu,
+    body.d-flex.flex-column .modal-content {
+        background: var(--pk-panel) !important;
+        color: var(--pk-text) !important;
+    }
+    body.d-flex.flex-column nav#header #header-logo h6,
+    body.d-flex.flex-column nav#header .nav-item .nav-link,
+    body.d-flex.flex-column .dropdown-item {
+        color: var(--pk-text) !important;
+    }
+    body.d-flex.flex-column nav#header .nav-item.active .nav-link {
+        background: var(--pk-teal-soft) !important;
+        color: #7FDCE2 !important;
+    }
+    body.d-flex.flex-column nav#header .nav-item .nav-link:hover,
+    body.d-flex.flex-column .dropdown-item:hover {
+        background: #1D3037;
+    }
+    body.d-flex.flex-column nav#header .navbar-toggler-icon {
+        filter: none;
+    }
+    body.d-flex.flex-column .form-control,
+    body.d-flex.flex-column .form-select,
+    body.d-flex.flex-column .input-group-text,
+    body.d-flex.flex-column .select2-container--default .select2-selection {
+        background-color: #0E1A1E;
+        color: var(--pk-text);
+        border-color: #355561;
+    }
+    body.d-flex.flex-column .form-control::placeholder {
+        color: #7D969D;
+    }
+    body.d-flex.flex-column .btn-outline-secondary,
+    body.d-flex.flex-column #calendar-toolbar .btn,
+    body.d-flex.flex-column .btn-light {
+        --bs-btn-color: var(--pk-text);
+        --bs-btn-border-color: #355561;
+        background: #1D3037;
+        color: var(--pk-text);
+        border-color: #355561;
+    }
+    body.d-flex.flex-column h1,
+    body.d-flex.flex-column h2,
+    body.d-flex.flex-column h3,
+    body.d-flex.flex-column h4,
+    body.d-flex.flex-column h5,
+    body.d-flex.flex-column h6,
+    body.d-flex.flex-column legend,
+    body.d-flex.flex-column label,
+    body.d-flex.flex-column .form-label,
+    body.d-flex.flex-column .form-check-label,
+    body.d-flex.flex-column .text-dark,
+    body.d-flex.flex-column .text-black-50 {
+        color: var(--pk-text) !important;
+    }
+    body.d-flex.flex-column .text-muted,
+    body.d-flex.flex-column .form-text {
+        color: var(--pk-muted) !important;
+    }
+    body.d-flex.flex-column .bg-white,
+    body.d-flex.flex-column .bg-light,
+    body.d-flex.flex-column .bg-body,
+    body.d-flex.flex-column .card {
+        background-color: var(--pk-panel) !important;
+        color: var(--pk-text);
+    }
+    body.d-flex.flex-column .fc {
+        --fc-page-bg-color: #0E1A1E;
+        --fc-neutral-bg-color: #1D3037;
+        --fc-today-bg-color: rgba(95, 208, 216, 0.08);
+        --fc-button-bg-color: #1D3037;
+        --fc-button-text-color: var(--pk-text);
+        color: var(--pk-text);
+    }
+    body.d-flex.flex-column .fc .fc-button {
+        color: var(--pk-text) !important;
+    }
+    body.d-flex.flex-column .fc .fc-col-header-cell {
+        background: #1D3037;
+    }
+    body.d-flex.flex-column .fc .fc-toolbar-title,
+    body.d-flex.flex-column .fc a {
+        color: var(--pk-text) !important;
+    }
+    body.d-flex.flex-column .filter-records .results .entry:hover,
+    body.d-flex.flex-column .filter-records .results .entry.selected {
+        background: var(--pk-teal-soft) !important;
+        color: var(--pk-text);
+    }
+    body.d-flex.flex-column .table {
+        --bs-table-bg: var(--pk-panel);
+        --bs-table-color: var(--pk-text);
+    }
+}

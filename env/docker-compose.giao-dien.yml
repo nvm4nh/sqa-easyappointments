@@ -1,0 +1,8 @@
+# Bat giao dien moi "phongkham" (chi them 1 file CSS vao thu muc themes, KHONG sua ma nguon).
+# Chay:  docker compose -f docker-compose.yml -f docker-compose.giao-dien.yml up -d
+# (hoac nhay dup giao-dien-moi.bat). Tat: chay lai start.bat nhu binh thuong.
+services:
+  app:
+    volumes:
+      - ../giao-dien-moi/theme/phongkham.css:/var/www/html/assets/css/themes/phongkham.css:ro
+      - ../giao-dien-moi/theme/phongkham.css:/var/www/html/assets/css/themes/phongkham.min.css:ro
