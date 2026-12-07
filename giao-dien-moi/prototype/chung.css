@@ -1,0 +1,21 @@
+/* Phần dùng chung cho 2 trang mẫu: màu, phông, nút, logo */
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap");
+:root {
+  --teal: #0B7A83; --teal-dark: #08525A; --teal-soft: #E3F3F4;
+  --bg: #F3F8FA; --panel: #FFFFFF; --panel2: #F3F8FA; --line: #DCE8EC;
+  --text: #0F2A33; --muted: #4A6670; --link: #0B6E76;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Be Vietnam Pro", system-ui, sans-serif; background: var(--bg); color: var(--text); }
+a { color: var(--link); }
+button, input, textarea, select { font-family: inherit; font-size: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+.logo strong { display: block; font-size: 17px; line-height: 1.2; }
+.logo span span { font-size: 13px; color: var(--muted); }
+.btn { min-height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+.btn-primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--teal-dark); }
+.btn-primary:disabled { background: #9DB8BE; border-color: #9DB8BE; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

@@ -42,6 +42,7 @@ Báo cáo 30–80 trang theo mẫu UEH (5 chương + tài liệu tham khảo + p
 | Các quyết định đã chốt và lý do | `docs/03-nhat-ky-quyet-dinh.md` |
 | Môi trường Docker | `env/` (cổng 8888; Mailpit 8025; phpMyAdmin 8080); dữ liệu mẫu `env/seed.bat` |
 | Selenium / Postman / JMeter | `testing/selenium/smoke.side`, `testing/postman/`, `testing/jmeter/` |
+| Giao diện mới (đề xuất cải tiến, theme CSS + trang mẫu) | `giao-dien-moi/` ; mockup https://claude.ai/artifact/TurMZJRHtiQaSUnsKmrpce |
 | Repo GitHub (riêng tư) | https://github.com/nvm4nh/sqa-easyappointments ; việc của nhóm và lỗi (BUG-xx) theo dõi bằng Issues |
 
 ## Lịch trình
