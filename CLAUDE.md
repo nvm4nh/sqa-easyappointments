@@ -56,8 +56,8 @@ Báo cáo 30–80 trang theo mẫu UEH (5 chương + tài liệu tham khảo + p
 - [x] 59 test case (45 + 14 case đăng nhập duyệt 03/12), mẫu bug report, dashboard, bảng đánh giá chất lượng
 - [x] Repo GitHub, mẫu issue, issue phân việc
 - [x] Script dữ liệu mẫu, Selenium (3 kịch bản), Postman (M8): đã chạy thử trên bản cài tạm của Claude (chỉ để kiểm tra script, CHƯA phải kết quả chính thức). JMeter: chưa chạy thử
-- [ ] Môi trường Docker chạy được trên máy nhóm (lần đầu bản dev của repo gốc báo `ERR_CONNECTION_REFUSED`; đã chuyển sang `env/` dùng bản phát hành, chờ xác nhận)
-- [ ] Nhập dữ liệu mẫu, smoke test
-- [ ] Hỏi giảng viên về JMeter / Postman
+- [x] Môi trường Docker `env/` chạy được trên máy Nam Anh; nhập dữ liệu mẫu, smoke test (dùng cho toàn bộ lần chạy 04–05/12)
+- [x] Hỏi giảng viên về công cụ ngoài bài giảng: đồng ý (03/12; 08/12 Nam Anh xác nhận không hạn chế). Issue phân việc #1–#6 đã đóng 08/12
 - [x] Chạy test, ghi lỗi: 59/59 đã chạy (04/12: 16 case M7; 05/12: 43 case, gồm cả M3–M6, M8 do Claude chạy hộ trên máy Nam Anh, Hoàn và Phượng sẽ kiểm lại; `testing/evidence/ket-qua-chay-2026-12-05.md`). BUG-01..14 là issue #28–#31, #33–#36, #38–#43
-- [ ] Báo cáo, slide
+- [ ] Báo cáo, slide. 08/12: bản nháp `report/ban-nhap/` (Lời mở đầu, phân công, Ch2, Ch3 có bảng đánh giá chất lượng, Ch4 phần M1/M2/M9 + QC đăng nhập + 14 lỗi, Ch5 7 giải pháp + kế hoạch, Kết luận) ghép thành `report/Bao-cao-ban-nhap-2026-12-08.docx`; còn chỗ "CẦN BỔ SUNG" cho Ch1, Ch4 phần Hoàn/Phượng, số đo hiệu quả, TLTK, phụ lục
+- [ ] Thử khả dụng 5 người (`testing/kha-dung/`) và đo tin cậy R1/R2 (`testing/tin-cay/do-tin-cay.bat`): đã có kịch bản, chưa chạy
