@@ -10,10 +10,10 @@
           <elementProp name="HOST" elementType="Argument"><stringProp name="Argument.name">HOST</stringProp><stringProp name="Argument.value">localhost</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp>
           <elementProp name="PORT" elementType="Argument"><stringProp name="Argument.name">PORT</stringProp><stringProp name="Argument.value">8888</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp>
           <elementProp name="ADMIN_USER" elementType="Argument"><stringProp name="Argument.name">ADMIN_USER</stringProp><stringProp name="Argument.value">admin</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp>
-          <elementProp name="ADMIN_PASS" elementType="Argument"><stringProp name="Argument.name">ADMIN_PASS</stringProp><stringProp name="Argument.value">MAT_KHAU_ADMIN</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp>
-          <elementProp name="PROVIDER_ID" elementType="Argument"><stringProp name="Argument.name">PROVIDER_ID</stringProp><stringProp name="Argument.value">ID_BS_AN</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp>
-          <elementProp name="SERVICE_ID" elementType="Argument"><stringProp name="Argument.name">SERVICE_ID</stringProp><stringProp name="Argument.value">ID_KHAM_TONG_QUAT</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp>
-          <elementProp name="DATE" elementType="Argument"><stringProp name="Argument.name">DATE</stringProp><stringProp name="Argument.value">2026-12-07</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp>
+          <elementProp name="ADMIN_PASS" elementType="Argument"><stringProp name="Argument.name">ADMIN_PASS</stringProp><stringProp name="Argument.value">02112006</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp>
+          <elementProp name="PROVIDER_ID" elementType="Argument"><stringProp name="Argument.name">PROVIDER_ID</stringProp><stringProp name="Argument.value">4</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp>
+          <elementProp name="SERVICE_ID" elementType="Argument"><stringProp name="Argument.name">SERVICE_ID</stringProp><stringProp name="Argument.value">2</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp>
+          <elementProp name="DATE" elementType="Argument"><stringProp name="Argument.name">DATE</stringProp><stringProp name="Argument.value">2026-12-11</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp>
         </collectionProp>
       </elementProp>
     </TestPlan>
