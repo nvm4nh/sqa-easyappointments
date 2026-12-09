@@ -56,7 +56,9 @@ Chương này trình bày bước 5 của quy trình: các giải pháp cải ti
 - **Nguyên nhân:** `application/language/` không có tiếng Việt (dự đoán từ code); `booking.js:391` ghép tên theo thứ tự phương Tây.
 - **Giải pháp:** (a) bổ sung bản dịch tiếng Việt cho trang đặt lịch và email (file ngôn ngữ theo cấu trúc sẵn có của `application/language/`); (b) đặt múi giờ mặc định của trang đặt lịch theo múi giờ phòng khám, chỉ cho đổi khi cần; (c) thêm tùy chọn thứ tự "Họ Tên"; (d) cho cấu hình người nhận email thông báo. Nhóm đã làm mẫu giao diện mới cho phòng khám (theme CSS và trang mẫu trong thư mục `giao-dien-moi/`) để minh họa hướng (a), (c).
 - **Biện pháp tạm thời:** nhập tên bác sĩ theo dạng hiển thị đúng (ví dụ First name "BS. Nguyễn Văn An", Last name để trống) và ghi hướng dẫn "chọn múi giờ Asia/Ho_Chi_Minh" ở mô tả loại khám.
-- **Đo hiệu quả:** U4 = có; thử nghiệm khả dụng lặp lại: U1 ≤ 3 phút và số người để nguyên UTC (KD-5) = 0/5. **[CẦN BỔ SUNG: Bổ sung số đo U1, U2 trước/sau khi có kết quả thử nghiệm khả dụng và Lighthouse.]**
+- **Bằng chứng từ thử nghiệm khả dụng 09/12:** 4/5 người vướng ở ô Timezone, 3/5 người cần tiếng Việt, 2/5 người đặt nhầm bác sĩ và loại khám mà không nhận ra; chỉ 1/5 đặt đúng không cần trợ giúp; SUS trung bình 68,5.
+- **Giải pháp bổ sung (e):** ở bước xác nhận, tóm tắt lựa chọn nổi bật bằng tiếng Việt ("Bạn đang đặt: Khám tổng quát – BS. Nguyễn Văn An – 09:00 15/12") để người dùng phát hiện chọn nhầm.
+- **Đo hiệu quả:** U4 = có; thử nghiệm khả dụng lặp lại với 5 người mới: tỉ lệ đặt đúng không trợ giúp từ 1/5 lên 5/5, số người vướng ô Timezone từ 4/5 xuống 0/5, SUS trung bình ≥ 68; U1 giữ ≤ 3 phút. **[CẦN BỔ SUNG: điểm Lighthouse Accessibility (U2) trước khi cải tiến.]**
 
 ### GP7. Cải tiến quy trình QA: hồi quy tự động theo từng đường vào (nguyên nhân chung mục 3.7)
 
@@ -73,7 +75,7 @@ Bảng 5.1. Tổng hợp giải pháp
 | GP3 | Xác thực và quản lý tài khoản | BUG-03, 04, 08, 09; F3 | Cao | Cao | Chức năng (bảo mật) |
 | GP4 | Kiểm tra dữ liệu ở máy chủ | BUG-07, 12, 14 | Trung bình | Thấp | Chức năng |
 | GP5 | Thông báo lỗi, mã HTTP | BUG-01, 02, 05; U3, R2 | Trung bình | Thấp | Khả dụng, Tin cậy |
-| GP6 | Bản địa hóa | U4; múi giờ UTC; tên bác sĩ | Trung bình | Trung bình | Khả dụng |
+| GP6 | Bản địa hóa | U4; thử khả dụng (1/5 đặt đúng, 4/5 vướng Timezone); tên bác sĩ | Cao | Trung bình | Khả dụng |
 | GP7 | Hồi quy tự động theo đường vào | Nguyên nhân chung | Cao (làm song song) | Trung bình | Tất cả |
 
 ## 5.3 Kế hoạch triển khai
@@ -88,7 +90,7 @@ Bảng 5.2. Kế hoạch triển khai
 | 1. Lỗi Critical và trùng lịch | Tuần 1–2 | GP1, GP2 | Lập trình viên; QA viết test hồi quy | TC-M6-02, TC-M6-03, TC-M1-07, TC-M8-05 đạt; F2 = 0; R3 = 0 |
 | 2. Bảo mật đăng nhập | Tuần 2–3 | GP3 | Lập trình viên; QA | TC-M7-14, -16, -17, -18 đạt; F3 ≥ 84,2% |
 | 3. Kiểm tra dữ liệu và thông báo | Tuần 3–4 | GP4, GP5 | Lập trình viên; QA | TC-M1-05, TC-M2-03, TC-M2-04, TC-M7-09, -10, -13, TC-M8-04 đạt; R2 = 0 |
-| 4. Bản địa hóa | Tuần 4–6 | GP6 | Lập trình viên, người dịch; QA | U4 = có; thử nghiệm khả dụng 5 người lặp lại, U1 ≤ 3 phút |
+| 4. Bản địa hóa | Tuần 4–6 | GP6 | Lập trình viên, người dịch; QA | U4 = có; thử nghiệm khả dụng 5 người lặp lại: 5/5 đặt đúng không trợ giúp, U1 ≤ 3 phút |
 | Xuyên suốt | Tuần 1–6 | GP7: dựng bộ hồi quy Selenium + Postman, chạy sau mỗi giai đoạn | QA | Bộ hồi quy chạy xanh; số lỗi tái phát = 0 |
 | Nghiệm thu | Tuần 6 | Chạy lại toàn bộ 59 test case và đo lại 4 đặc tính | QA, quản trị phòng khám | Bảng đánh giá chất lượng mới: F1 ≥ 90%, F2 = 0, các chỉ số tin cậy và khả dụng đạt ngưỡng |
 

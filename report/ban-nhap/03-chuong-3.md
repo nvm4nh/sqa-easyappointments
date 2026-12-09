@@ -14,7 +14,7 @@ Bảng 3.1. Nguồn số liệu của từng chỉ số
 | R1 | `testing/tin-cay/do-tin-cay.bat` (khởi động lại container, đếm bản ghi) | Nam Anh | Chưa đo |
 | R2 | Quan sát khi chạy test case; 12 request sai qua API trong script đo tin cậy | Nam Anh | Đã có quan sát; script chưa chạy |
 | R3 | TC-M1-06, TC-M8-05; thử đặt đồng thời 3 trình duyệt | Nam Anh | Đã có một phần |
-| U1 | Thử nghiệm 5 người dùng mới (`testing/kha-dung/kich-ban-thu-nghiem-kha-dung.md`) | Nam Anh | Chưa đo |
+| U1 | Thử nghiệm 5 người dùng mới ngày 09/12 (`testing/kha-dung/ket-qua-kha-dung-2026-12-09.md`) | Nam Anh | Đã có |
 | U2, E1 | Lighthouse trang đặt lịch | Phượng | Chưa đo |
 | U3 | Test case khả dụng TC-M1-05, TC-M2-03, TC-M7-09, TC-M9-04 và các quan sát khi chạy | Nam Anh | Đã có |
 | U4 | Giao diện khi chạy test; thư mục `application/language` | Nam Anh | Đã có |
@@ -86,10 +86,18 @@ Cơ chế chống đặt trùng của trang công khai hoạt động đúng v�
 
 | Chỉ số | Kết quả | Nguồn |
 | --- | --- | --- |
-| U1 Thời gian người mới đặt xong 1 lịch | Chưa đo (thử nghiệm 5 người) | `testing/kha-dung/` |
+| U1 Thời gian người mới đặt xong 1 lịch | Trung vị 135 giây, lâu nhất 200 giây (5 người, 09/12). Chỉ 1/5 người đặt đúng thẻ nhiệm vụ mà không cần trợ giúp; 2/5 đặt nhầm bác sĩ và loại khám; điểm SUS trung bình 68,5 | `testing/kha-dung/ket-qua-kha-dung-2026-12-09.md` |
 | U2 Lighthouse Accessibility | Chưa đo | Đầu việc 13 |
 | U3 Thông báo lỗi rõ ràng | Không có ở nhiều chỗ: form đặt lịch chỉ tô đỏ ô sai, không có dòng chữ nào (TC-M1-05, BUG-05; TC-M9-04); hủy lịch bỏ trống lý do chỉ tô đỏ (TC-M2-03, BUG-07); dữ liệu đăng nhập sai định dạng hiện hộp thoại lỗi chung (TC-M7-09, -10, BUG-01); thông báo khóa đăng nhập không nêu thời gian chờ (TC-M7-13, BUG-02); đặt lịch khi đã tắt đặt lịch chỉ báo "An Error Was Encountered" (TC-M9-03) | Kết quả chạy 04–05/12 |
 | U4 Giao diện tiếng Việt | Không có. Khi chạy, toàn bộ trang đặt lịch, email và trang quản trị hiển thị tiếng Anh. Thư mục `application/language/` có 43 ngôn ngữ, không có tiếng Việt (dự đoán từ code) | TC-M1-01 và các case khác |
+
+Thử nghiệm khả dụng ngày 09/12 với 5 người chưa từng dùng hệ thống (20–36 tuổi, 3 người ít dùng tiếng Anh), nhiệm vụ đặt Khám tổng quát với BS. An vào 15/12 theo giờ ghi trên thẻ:
+
+- Thời gian từ khi mở trang đến khi đặt xong: 107, 200, 135, 122, 187 giây (trung vị 135 giây). Đạt ngưỡng 3 phút.
+- Đối chiếu CSDL: ND1, ND2 đặt đúng; ND3 đặt rồi hủy ở nhiệm vụ N3; ND4 đặt nhầm "Tư vấn dinh dưỡng nhóm" với BS. Bình; ND5 đặt nhầm "Khám nhi" với BS. Bình, lệch 30 phút. Ba người cần trợ giúp (ND1, ND3, ND5). Nhóm chốt cách tính "hoàn thành" là đặt đúng thẻ nhiệm vụ và không cần trợ giúp: chỉ 1/5 người (ND2) hoàn thành, dưới ngưỡng 5/5.
+- Điểm SUS: 67,5; 72,5; 72,5; 72,5; 57,5 (trung bình 68,5, sát mức 68).
+- Điểm vướng lặp lại: ô Timezone khó tìm hoặc khó hiểu (4/5 người, ví dụ "Lúc đầu tôi nghĩ đó là chọn quốc gia"); muốn có tiếng Việt (3/5 cần, 2/5 thấy có thì tốt; ND5 cần trợ giúp khi điền thông tin bằng tiếng Anh); chọn nhầm bác sĩ hoặc loại khám mà không nhận ra (2/5).
+- Hạn chế: một số ô của bảng ghi chưa nhất quán (thời gian ND1, ND2 lệch vài giây so với giờ bắt đầu/kết thúc; ND1, ND5 ghi "để UTC" nhưng lịch lưu đúng giờ Việt Nam), nhóm ghi rõ trong `testing/kha-dung/ket-qua-kha-dung-2026-12-09.md`.
 
 Các quan sát khả dụng khác khi chạy test (nhóm quyết định ngày 05/12 không ghi thành lỗi, đưa vào giải pháp cải tiến):
 
@@ -121,7 +129,9 @@ Bảng 3.5. Đánh giá 4 đặc tính chất lượng theo ISO 9126 (cập nh�
 | Tính tin cậy | Reliability | R1 Dữ liệu còn sau khởi động lại | 100% | Chưa đo | |
 | | | R2 Số phản hồi 5xx khi nhập sai | 0 | ≥ 3 (TC-M1-06, TC-M1-07, CL-27) | Không đạt |
 | | | R3 Lịch trùng khi đặt đồng thời | 0 | 0 trên trang công khai (TC-M1-06); API cho tạo lịch trùng (BUG-13) | Đạt trên trang công khai, có rủi ro qua API |
-| Tính khả dụng | Usability | U1 Thời gian người mới đặt lịch | ≤ 3 phút | Chưa đo | |
+| Tính khả dụng | Usability | U1 Thời gian người mới đặt lịch | ≤ 3 phút | Trung vị 135 giây, lớn nhất 200 giây | Đạt |
+| | | U1b Tỉ lệ đặt đúng, không trợ giúp (bổ sung) | 5/5 | 1/5 | Không đạt |
+| | | U1c Điểm SUS trung bình (bổ sung) | ≥ 68 | 68,5 | Đạt sát ngưỡng |
 | | | U2 Lighthouse Accessibility | ≥ 80 | Chưa đo | |
 | | | U3 Thông báo lỗi rõ ràng | Có | Thiếu ở 5 tình huống (BUG-01, 02, 05, 07; TC-M9-03) | Không đạt |
 | | | U4 Giao diện tiếng Việt | Có | Không có | Không đạt |
@@ -133,7 +143,7 @@ Kết luận sơ bộ (sẽ chốt khi đủ số đo):
 
 - **Tính chức năng: Không đạt.** Cả ba chỉ số dưới ngưỡng. Nghiệp vụ quản trị (M3–M5, M9) chính xác; lỗi nằm ở bảo vệ hồ sơ bệnh nhân, kiểm tra trùng lịch và cơ chế đăng nhập.
 - **Tính tin cậy: Không đạt** ở R2; R1 chờ đo. Hệ thống không làm hỏng dữ liệu khi gặp dữ liệu sai, nhưng dùng sai mã lỗi và REST API bỏ qua kiểm tra trùng lịch.
-- **Tính khả dụng: Không đạt** ở U3, U4; U1, U2 chờ đo. Với phòng khám Việt Nam, thiếu tiếng Việt và múi giờ mặc định UTC là hai rào cản lớn nhất.
+- **Tính khả dụng: Không đạt.** Người mới đặt lịch đủ nhanh (trung vị 135 giây) và chấm SUS 68,5, nhưng chỉ 1/5 người đặt đúng lịch mà không cần trợ giúp, 2/5 đặt nhầm bác sĩ và loại khám mà không nhận ra; U3, U4 không đạt; U2 chờ đo. Với phòng khám Việt Nam, thiếu tiếng Việt và ô múi giờ khó hiểu (4/5 người vướng) là hai rào cản lớn nhất.
 - **Tính hiệu quả:** chưa kết luận.
 
 ## 3.7 Phân tích nguyên nhân gốc
