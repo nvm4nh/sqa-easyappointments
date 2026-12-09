@@ -62,7 +62,7 @@ Bảng 3.4. 16 lỗi theo mức độ
 | Minor | 6 | BUG-01, BUG-02, BUG-05, BUG-07, BUG-12, BUG-16 |
 | Trivial | 0 | |
 
-Theo module: M7 có 6 lỗi (BUG-01, 02, 03, 04, 08, 09), M1 có 3 (BUG-05, 06, 15), M2 có 2 (BUG-07, 14), M6 có 2 (BUG-10, 11), M8 có 3 (BUG-12, 13, 16); M3, M4, M5, M9 không có lỗi. Theo đặc tính bị ảnh hưởng: Tính chức năng 9 lỗi, Tính khả dụng 4 lỗi, Tính tin cậy 3 lỗi. BUG-01 đến BUG-14 phát hiện từ 15 test case không đạt; BUG-15, BUG-16 phát hiện khi đo Tính tin cậy ngày 09/12 (mức độ là đề xuất, chờ trưởng nhóm xác nhận).
+Theo module: M7 có 6 lỗi (BUG-01, 02, 03, 04, 08, 09), M1 có 3 (BUG-05, 06, 15), M2 có 2 (BUG-07, 14), M6 có 2 (BUG-10, 11), M8 có 3 (BUG-12, 13, 16); M3, M4, M5, M9 không có lỗi. Theo đặc tính bị ảnh hưởng: Tính chức năng 9 lỗi, Tính khả dụng 4 lỗi, Tính tin cậy 3 lỗi. BUG-01 đến BUG-14 phát hiện từ 15 test case không đạt; BUG-15, BUG-16 phát hiện khi đo Tính tin cậy ngày 09/12 (mức độ trưởng nhóm xác nhận 09/12).
 
 ### 3.2.3 Tỉ lệ test case bảo mật đạt
 

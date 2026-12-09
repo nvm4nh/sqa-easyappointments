@@ -104,8 +104,8 @@ Bảng 4.3. 16 lỗi phát hiện
 | BUG-12 | #41 | TC-M8-04 | API tạo bệnh nhân nhận số điện thoại "abc" | Minor | Chức năng |
 | BUG-13 | #42 | TC-M8-05 | API tạo được lịch hẹn trùng giờ với lịch đã có của cùng bác sĩ | Major | Tin cậy |
 | BUG-14 | #43 | TC-M2-04 | Hủy được lịch khi chỉ còn dưới 30 phút nếu trang đổi lịch đã mở từ trước | Major | Chức năng |
-| BUG-15 | #49 | Đo tin cậy R3 | Đặt đồng thời từ 3 trình duyệt tạo được 2 lịch cùng khung giờ của một bác sĩ (race condition) | Major (đề xuất) | Tin cậy |
-| BUG-16 | #50 | Đo tin cậy R2 | API trả HTTP 500 với body không phải JSON và tham số API giờ trống sai; lộ lỗi SQL | Minor (đề xuất) | Tin cậy |
+| BUG-15 | #49 | Đo tin cậy R3 | Đặt đồng thời từ 3 trình duyệt tạo được 2 lịch cùng khung giờ của một bác sĩ (race condition) | Major | Tin cậy |
+| BUG-16 | #50 | Đo tin cậy R2 | API trả HTTP 500 với body không phải JSON và tham số API giờ trống sai; lộ lỗi SQL | Minor | Tin cậy |
 
 Nguyên nhân gốc của từng lỗi được phân tích ở mục 3.7. Kiểm thử lại (tái hiện) 16 lỗi trên môi trường sạch: **[CẦN BỔ SUNG: điền ngày và kết quả sau đầu việc 9]**.
 
