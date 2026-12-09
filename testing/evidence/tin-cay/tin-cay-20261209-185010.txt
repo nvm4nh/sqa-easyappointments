@@ -1,0 +1,286 @@
+Do tinh tin cay - 20261209-185010 (chay boi Claude tren may Nam Anh, may MSI-Katana, khong tuong tac)
+Script goc: testing/tin-cay/do-tin-cay.bat (main 8569205). Cac lenh duoc chay lan luot bang bash voi cung tham so.
+Sai khac co chu dich: (1) R2 ghi them body phan hoi (cat 300 ky tu) de lay id neu HTTP 201;
+  (2) R1b dung 'docker compose up -d app mailpit' thay 'up -d' vi cong 8080 (phpmyadmin) bi container fairshare-backend chiem; mysql len theo depends_on.
+Tai khoan API: admin (mat khau trong admin.txt ngay 05/12, khong ghi vao log).
+
+===== R1. Truoc khi khoi dong lai: 2026-12-09 18:50:10 =====
+NAME               IMAGE                  COMMAND                  SERVICE   CREATED      STATUS       PORTS
+sqa-ea-app-1       sqa-ea-app             "docker-php-entrypoi…"   app       5 days ago   Up 8 hours   0.0.0.0:8888->80/tcp, [::]:8888->80/tcp
+sqa-ea-mailpit-1   axllent/mailpit:v1.7   "/mailpit"               mailpit   5 days ago   Up 8 hours   0.0.0.0:8025->8025/tcp, [::]:8025->8025/tcp
+sqa-ea-mysql-1     mysql:8.0              "docker-entrypoint.s…"   mysql     5 days ago   Up 8 hours   0.0.0.0:33060->3306/tcp, [::]:33060->3306/tcp
++---------+---------------+--------------+------------+------------------+
+| so_lich | so_nguoi_dung | so_loai_kham | so_cai_dat | id_lich_lon_nhat |
++---------+---------------+--------------+------------+------------------+
+|      13 |            23 |            5 |         80 |               25 |
++---------+---------------+--------------+------------+------------------+
+Trang dat lich truoc R1: HTTP 200, 0.086183 s
+----- R1a docker compose restart: 2026-12-09 18:50:11 -----
+ Container sqa-ea-mailpit-1 Restarting 
+ Container sqa-ea-phpmyadmin-1 Restarting 
+ Container sqa-ea-mysql-1 Restarting 
+ Container sqa-ea-app-1 Restarting 
+ Container sqa-ea-phpmyadmin-1 Started 
+ Container sqa-ea-mailpit-1 Started 
+ Container sqa-ea-app-1 Started 
+ Container sqa-ea-mysql-1 Started 
+Cho 40 giay...
+----- Sau R1a: 2026-12-09 18:50:53 -----
+NAME                  IMAGE                  COMMAND                  SERVICE      CREATED      STATUS          PORTS
+sqa-ea-app-1          sqa-ea-app             "docker-php-entrypoi…"   app          5 days ago   Up 40 seconds   0.0.0.0:8888->80/tcp, [::]:8888->80/tcp
+sqa-ea-mailpit-1      axllent/mailpit:v1.7   "/mailpit"               mailpit      5 days ago   Up 41 seconds   0.0.0.0:8025->8025/tcp, [::]:8025->8025/tcp
+sqa-ea-mysql-1        mysql:8.0              "docker-entrypoint.s…"   mysql        5 days ago   Up 40 seconds   0.0.0.0:33060->3306/tcp, [::]:33060->3306/tcp
+sqa-ea-phpmyadmin-1   phpmyadmin:5.2.1       "/docker-entrypoint.…"   phpmyadmin   5 days ago   Up 42 seconds   80/tcp
++---------+---------------+--------------+------------+------------------+
+| so_lich | so_nguoi_dung | so_loai_kham | so_cai_dat | id_lich_lon_nhat |
++---------+---------------+--------------+------------+------------------+
+|      13 |            23 |            5 |         80 |               25 |
++---------+---------------+--------------+------------+------------------+
+Trang dat lich sau R1a: HTTP 200, 0.160303 s
+----- R1b docker compose down / up -d app mailpit (KHONG -v): 2026-12-09 18:50:57 -----
+ Container sqa-ea-app-1 Stopping 
+ Container sqa-ea-phpmyadmin-1 Stopping 
+ Container sqa-ea-mailpit-1 Stopping 
+ Container sqa-ea-mailpit-1 Stopped 
+ Container sqa-ea-mailpit-1 Removing 
+ Container sqa-ea-mailpit-1 Removed 
+ Container sqa-ea-phpmyadmin-1 Stopped 
+ Container sqa-ea-phpmyadmin-1 Removing 
+ Container sqa-ea-phpmyadmin-1 Removed 
+ Container sqa-ea-app-1 Stopped 
+ Container sqa-ea-app-1 Removing 
+ Container sqa-ea-app-1 Removed 
+ Container sqa-ea-mysql-1 Stopping 
+ Container sqa-ea-mysql-1 Stopped 
+ Container sqa-ea-mysql-1 Removing 
+ Container sqa-ea-mysql-1 Removed 
+ Network sqa-ea_default Removing 
+ Network sqa-ea_default Removed 
+ Network sqa-ea_default Creating 
+ Network sqa-ea_default Creating 
+ Network sqa-ea_default Created 
+ Network sqa-ea_default Created 
+ Container sqa-ea-mailpit-1 Creating 
+ Container sqa-ea-mysql-1 Creating 
+ Container sqa-ea-mailpit-1 Created 
+ Container sqa-ea-mysql-1 Created 
+ Container sqa-ea-app-1 Creating 
+ Container sqa-ea-app-1 Created 
+ Container sqa-ea-mailpit-1 Starting 
+ Container sqa-ea-mysql-1 Starting 
+ Container sqa-ea-mailpit-1 Started 
+ Container sqa-ea-mysql-1 Started 
+ Container sqa-ea-app-1 Starting 
+ Container sqa-ea-app-1 Started 
+Cho 60 giay...
+----- Sau R1b: 2026-12-09 18:52:02 -----
+NAME               IMAGE                  COMMAND                  SERVICE   CREATED              STATUS              PORTS
+sqa-ea-app-1       sqa-ea-app             "docker-php-entrypoi…"   app       About a minute ago   Up About a minute   0.0.0.0:8888->80/tcp, [::]:8888->80/tcp
+sqa-ea-mailpit-1   axllent/mailpit:v1.7   "/mailpit"               mailpit   About a minute ago   Up About a minute   0.0.0.0:8025->8025/tcp, [::]:8025->8025/tcp
+sqa-ea-mysql-1     mysql:8.0              "docker-entrypoint.s…"   mysql     About a minute ago   Up About a minute   0.0.0.0:33060->3306/tcp, [::]:33060->3306/tcp
++---------+---------------+--------------+------------+------------------+
+| so_lich | so_nguoi_dung | so_loai_kham | so_cai_dat | id_lich_lon_nhat |
++---------+---------------+--------------+------------+------------------+
+|      13 |            23 |            5 |         80 |               25 |
++---------+---------------+--------------+------------+------------------+
+Trang dat lich sau R1b: HTTP 200, 0.092330 s
+local     sqa-ea_ea-db
+
+===== R2. Du lieu sai qua REST API (mong doi 4xx, khong 5xx): 2026-12-09 18:52:03 =====
+R2-01 POST customers thieu email: HTTP 400
+   body: {"success":false,"message":"Not all required fields are provided: Array\n(\n    [first_name] => Tin\n    [last_name] => Cay\n    [phone_number] => 0900000099\n)\n"}
+R2-02 POST customers email sai dinh dang: HTTP 400
+   body: {"success":false,"message":"Invalid email address provided: abc"}
+R2-03 POST customers body khong phai JSON: HTTP 500
+   body: {"success":false,"message":"An error occurred while processing your request. Please try again later."}
+R2-04 POST appointments bac si khong ton tai: HTTP 400
+   body: {"success":false,"message":"The appointment provider ID was not found in the database: 9999"}
+R2-05 POST appointments gio ket thuc truoc gio bat dau: HTTP 400
+   body: {"success":false,"message":"The appointment duration cannot be less than 5 minutes."}
+R2-06 POST appointments ngay gio sai dinh dang: HTTP 400
+   body: {"success":false,"message":"The appointment start date time is invalid."}
+R2-07 GET appointments/999999 (khong ton tai): HTTP 404
+   body: 
+R2-08 PUT customers/999999 (khong ton tai): HTTP 404
+   body: 
+R2-09 DELETE appointments/999999 (khong ton tai): HTTP 404
+   body: 
+R2-10 POST services thoi luong am: HTTP 400
+   body: {"success":false,"message":"The service duration cannot be less than 5 minutes long."}
+R2-11 GET availabilities thieu tham so: HTTP 500
+   body: {"success":false,"message":"An error occurred while processing your request. Please try again later."}
+R2-12 GET availabilities ngay sai dinh dang: HTTP 500
+   body: {"success":false,"message":"Incorrect DATETIME value: 'abc 00:00:00'"}
+
+===== R3. Cap lich chong gio cua cung bac si, loai kham 1 nguoi - TRUOC khi dat dong thoi: 2026-12-09 18:52:27 =====
+(khong co dong nao = 0 cap trung)
+
+===== R3 dat dong thoi - LAN THU 0 (loi script ghi phan hoi): 2026-12-09 18:53:13 =====
+Kham tong quat, BS. An, 2026-12-16 11:00, 3 trinh duyet Chromium doc lap (Playwright), mui gio Asia/Ho_Chi_Minh, email dongthoi1/2/3@test.local.
+Bam Confirm luc 18:52:57, do lech 0.021 / 0.052 / 0.071 s. Request register DA gui toi may chu, nhung ham ghi phan hoi cua script bi loi (TypeError trong route handler) nen KHONG ghi duoc ma HTTP/body cua 3 trinh duyet.
+Ket qua trong CSDL ngay sau do:
++----+--------+---------------------+---------------------+---------------------+----------------------+
+| id | bac_si | start_datetime      | end_datetime        | book_datetime       | email                |
++----+--------+---------------------+---------------------+---------------------+----------------------+
+| 26 |      4 | 2026-12-16 11:00:00 | 2026-12-16 11:30:00 | 2026-12-09 18:52:57 | dongthoi1@test.local |
+| 27 |      4 | 2026-12-16 11:00:00 | 2026-12-16 11:30:00 | 2026-12-09 18:52:57 | dongthoi2@test.local |
++----+--------+---------------------+---------------------+---------------------+----------------------+
+Truy van R3 (cap lich chong gio):
++--------+--------+--------+---------------------+---------------------+
+| lich_1 | lich_2 | bac_si | bat_dau_1           | bat_dau_2           |
++--------+--------+--------+---------------------+---------------------+
+|     26 |     27 |      4 | 2026-12-16 11:00:00 | 2026-12-16 11:00:00 |
++--------+--------+--------+---------------------+---------------------+
+Don lan thu 0 qua API: 2026-12-09 18:53:22
+DELETE appointments/26: HTTP 204
+DELETE appointments/27: HTTP 204
+DELETE customers/29: HTTP 204
+DELETE customers/30: HTTP 204
+
+===== R3 dat dong thoi - LAN THU 0b (loi script doc body sau khi trang chuyen huong): 2026-12-09 18:54:23 =====
+Cung kich ban 11:00. Lan nay script KHONG chan request (chi nghe su kien response). Bam Confirm luc 18:54:01, do lech 0.021 / 0.037 / 0.054 s.
+Script loi khi doc body (trang da chuyen sang man hinh xac nhan) nen khong ghi duoc ma HTTP/body. CSDL sau do:
++----+--------+---------------------+---------------------+---------------------+----------------------+
+| id | bac_si | start_datetime      | end_datetime        | book_datetime       | email                |
++----+--------+---------------------+---------------------+---------------------+----------------------+
+| 28 |      4 | 2026-12-16 11:00:00 | 2026-12-16 11:30:00 | 2026-12-09 18:54:01 | dongthoi1@test.local |
++----+--------+---------------------+---------------------+---------------------+----------------------+
+=> 1 lich duoc tao, 0 cap trung.
+Ghi chu: o LAN THU 0 script chan request register va gui lai bang route.fetch() cua Playwright; o LAN THU 0b va 3 lan chinh, trinh duyet tu gui request.
+Don lan thu 0b qua API: 2026-12-09 18:54:23
+DELETE appointments/28: HTTP 204
+DELETE customers/31: HTTP 204
+
+===== R3 dat dong thoi - 3 LAN CHINH (log Playwright nguyen van): =====
+3 trinh duyet Chromium doc lap (3 browser instance, moi cai 1 context rieng), mui gio Asia/Ho_Chi_Minh, Kham tong quat, BS. An (id 4), 16/12/2026.
+Ma HTTP lay tu su kien response cua Playwright; body lay tu XHR ghi trong trinh duyet (localStorage) vi trang chuyen huong truoc khi Playwright doc duoc body.
+18:54:32 ===== R3 lan 1: Kham tong quat, BS. An, 2026-12-16 11:00 am, 3 trinh duyet Chromium doc lap =====
+18:54:35 timezone mac dinh tren trang: UTC
+18:54:36 da chon Asia/Ho_Chi_Minh
+18:54:38 TD1 co 11:00 am? True
+18:54:40 TD1 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 16/12/2026 11:00 am 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 1 dongthoi1@test.
+18:54:42 timezone mac dinh tren trang: UTC
+18:54:44 da chon Asia/Ho_Chi_Minh
+18:54:45 TD2 co 11:00 am? True
+18:54:47 TD2 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 16/12/2026 11:00 am 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 2 dongthoi2@test.
+18:54:50 timezone mac dinh tren trang: UTC
+18:54:51 da chon Asia/Ho_Chi_Minh
+18:54:53 TD3 co 11:00 am? True
+18:54:55 TD3 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 16/12/2026 11:00 am 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 3 dongthoi3@test.
+18:54:55 Thoi diem bam Confirm (giay so voi lan bam dau): [0.022, 0.044, 0.058]
+18:55:00 TD1 register HTTP 200 (phan hoi sau 0.309 s): "KHONG DOC DUOC BODY: Response.text: Protocol error (Network.getResponseBody): No resource with given identifier found\nRes"
+18:55:00 TD1 URL: http://localhost:8888/index.php/booking_confirmation/of/wI8Z3AlEXi1H
+18:55:00 TD1 XHR register (ghi trong trinh duyet): {"status":200,"body":"{\"appointment_id\":29,\"appointment_hash\":\"wI8Z3AlEXi1H\"}"}
+18:55:00 shot R3_1_1
+18:55:00 TD2 register HTTP 200 (phan hoi sau 0.316 s): "KHONG DOC DUOC BODY: Response.text: Protocol error (Network.getResponseBody): No resource with given identifier found\nRes"
+18:55:00 TD2 URL: http://localhost:8888/index.php/booking_confirmation/of/rQxGRPFlA8uU
+18:55:00 TD2 XHR register (ghi trong trinh duyet): {"status":200,"body":"{\"appointment_id\":30,\"appointment_hash\":\"rQxGRPFlA8uU\"}"}
+18:55:00 shot R3_1_2
+18:55:00 TD3 register HTTP 500 (phan hoi sau 0.108 s): {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}
+18:55:00 TD3 URL: http://localhost:8888/
+18:55:00 TD3 XHR register (ghi trong trinh duyet): {"status":500,"body":"{\"success\":false,\"message\":\"The requested appointment is unfortunately not available. Please select a different hour for your appointment.\"}"}
+18:55:00 shot R3_1_3
+18:55:02 DB lich BS. An 2026-12-16 11:00 am : 29	2026-12-16 11:00:00	2026-12-16 11:30:00	dongthoi1@test.local | 30	2026-12-16 11:00:00	2026-12-16 11:30:00	dongthoi2@test.local
+18:55:02 ===== R3 lan 2: Kham tong quat, BS. An, 2026-12-16 11:30 am, 3 trinh duyet Chromium doc lap =====
+18:55:04 timezone mac dinh tren trang: UTC
+18:55:06 da chon Asia/Ho_Chi_Minh
+18:55:07 TD1 co 11:30 am? True
+18:55:09 TD1 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 16/12/2026 11:30 am 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 1 dongthoi1@test.
+18:55:12 timezone mac dinh tren trang: UTC
+18:55:13 da chon Asia/Ho_Chi_Minh
+18:55:15 TD2 co 11:30 am? True
+18:55:17 TD2 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 16/12/2026 11:30 am 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 2 dongthoi2@test.
+18:55:20 timezone mac dinh tren trang: UTC
+18:55:21 da chon Asia/Ho_Chi_Minh
+18:55:22 TD3 co 11:30 am? True
+18:55:25 TD3 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 16/12/2026 11:30 am 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 3 dongthoi3@test.
+18:55:25 Thoi diem bam Confirm (giay so voi lan bam dau): [0.016, 0.033, 0.051]
+18:55:30 TD1 register HTTP 200 (phan hoi sau 0.298 s): "KHONG DOC DUOC BODY: Response.text: Protocol error (Network.getResponseBody): No resource with given identifier found\nRes"
+18:55:30 TD1 URL: http://localhost:8888/index.php/booking_confirmation/of/QNM9SjC2r40q
+18:55:30 TD1 XHR register (ghi trong trinh duyet): {"status":200,"body":"{\"appointment_id\":31,\"appointment_hash\":\"QNM9SjC2r40q\"}"}
+18:55:30 shot R3_2_1
+18:55:30 TD2 register HTTP 200 (phan hoi sau 0.306 s): "KHONG DOC DUOC BODY: Response.text: Protocol error (Network.getResponseBody): No resource with given identifier found\nRes"
+18:55:30 TD2 URL: http://localhost:8888/index.php/booking_confirmation/of/LKxoZs0P1z6S
+18:55:30 TD2 XHR register (ghi trong trinh duyet): {"status":200,"body":"{\"appointment_id\":32,\"appointment_hash\":\"LKxoZs0P1z6S\"}"}
+18:55:30 shot R3_2_2
+18:55:30 TD3 register HTTP 500 (phan hoi sau 0.101 s): {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}
+18:55:30 TD3 URL: http://localhost:8888/
+18:55:30 TD3 XHR register (ghi trong trinh duyet): {"status":500,"body":"{\"success\":false,\"message\":\"The requested appointment is unfortunately not available. Please select a different hour for your appointment.\"}"}
+18:55:30 shot R3_2_3
+18:55:31 DB lich BS. An 2026-12-16 11:30 am : 29	2026-12-16 11:00:00	2026-12-16 11:30:00	dongthoi1@test.local | 30	2026-12-16 11:00:00	2026-12-16 11:30:00	dongthoi2@test.local | 31	2026-12-16 11:30:00	2026-12-16 12:00:00	dongthoi1@test.local | 32	2026-12-16 11:30:00	2026-12-16 12:00:00	dongthoi2@test.local
+18:55:31 ===== R3 lan 3: Kham tong quat, BS. An, 2026-12-16 1:00 pm, 3 trinh duyet Chromium doc lap =====
+18:55:34 timezone mac dinh tren trang: UTC
+18:55:35 da chon Asia/Ho_Chi_Minh
+18:55:37 TD1 co 1:00 pm? True
+18:55:39 TD1 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 16/12/2026 1:00 pm 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 1 dongthoi1@test.l
+18:55:42 timezone mac dinh tren trang: UTC
+18:55:43 da chon Asia/Ho_Chi_Minh
+18:55:44 TD2 co 1:00 pm? True
+18:55:47 TD2 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 16/12/2026 1:00 pm 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 2 dongthoi2@test.l
+18:55:49 timezone mac dinh tren trang: UTC
+18:55:51 da chon Asia/Ho_Chi_Minh
+18:55:52 TD3 co 1:00 pm? True
+18:55:54 TD3 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 16/12/2026 1:00 pm 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 3 dongthoi3@test.l
+18:55:54 Thoi diem bam Confirm (giay so voi lan bam dau): [0.024, 0.043, 0.058]
+18:55:59 TD1 register HTTP 200 (phan hoi sau 0.291 s): "KHONG DOC DUOC BODY: Response.text: Protocol error (Network.getResponseBody): No resource with given identifier found\nRes"
+18:55:59 TD1 URL: http://localhost:8888/index.php/booking_confirmation/of/bnPr5sz6Nm2B
+18:55:59 TD1 XHR register (ghi trong trinh duyet): {"status":200,"body":"{\"appointment_id\":33,\"appointment_hash\":\"bnPr5sz6Nm2B\"}"}
+18:55:59 shot R3_3_1
+18:55:59 TD2 register HTTP 500 (phan hoi sau 0.056 s): {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}
+18:55:59 TD2 URL: http://localhost:8888/
+18:55:59 TD2 XHR register (ghi trong trinh duyet): {"status":500,"body":"{\"success\":false,\"message\":\"The requested appointment is unfortunately not available. Please select a different hour for your appointment.\"}"}
+18:55:59 shot R3_3_2
+18:55:59 TD3 register HTTP 500 (phan hoi sau 0.112 s): {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}
+18:55:59 TD3 URL: http://localhost:8888/
+18:55:59 TD3 XHR register (ghi trong trinh duyet): {"status":500,"body":"{\"success\":false,\"message\":\"The requested appointment is unfortunately not available. Please select a different hour for your appointment.\"}"}
+18:56:00 shot R3_3_3
+18:56:01 DB lich BS. An 2026-12-16 1:00 pm : 29	2026-12-16 11:00:00	2026-12-16 11:30:00	dongthoi1@test.local | 30	2026-12-16 11:00:00	2026-12-16 11:30:00	dongthoi2@test.local | 31	2026-12-16 11:30:00	2026-12-16 12:00:00	dongthoi1@test.local | 32	2026-12-16 11:30:00	2026-12-16 12:00:00	dongthoi2@test.local | 33	2026-12-16 13:00:00	2026-12-16 13:30:00	dongthoi1@test.local
+
+===== R3. Cap lich chong gio cua cung bac si - SAU 3 lan dat dong thoi: 2026-12-09 18:56:10 =====
++--------+--------+--------+---------------------+---------------------+
+| lich_1 | lich_2 | bac_si | bat_dau_1           | bat_dau_2           |
++--------+--------+--------+---------------------+---------------------+
+|     29 |     30 |      4 | 2026-12-16 11:00:00 | 2026-12-16 11:00:00 |
+|     31 |     32 |      4 | 2026-12-16 11:30:00 | 2026-12-16 11:30:00 |
++--------+--------+--------+---------------------+---------------------+
++----+--------+-----------+---------------------+---------------------+---------------------+-----+----------------------+
+| id | bac_si | loai_kham | start_datetime      | end_datetime        | book_datetime       | cid | email                |
++----+--------+-----------+---------------------+---------------------+---------------------+-----+----------------------+
+| 29 |      4 |         2 | 2026-12-16 11:00:00 | 2026-12-16 11:30:00 | 2026-12-09 18:54:55 |  32 | dongthoi1@test.local |
+| 30 |      4 |         2 | 2026-12-16 11:00:00 | 2026-12-16 11:30:00 | 2026-12-09 18:54:55 |  33 | dongthoi2@test.local |
+| 31 |      4 |         2 | 2026-12-16 11:30:00 | 2026-12-16 12:00:00 | 2026-12-09 18:55:25 |  32 | dongthoi1@test.local |
+| 32 |      4 |         2 | 2026-12-16 11:30:00 | 2026-12-16 12:00:00 | 2026-12-09 18:55:25 |  33 | dongthoi2@test.local |
+| 33 |      4 |         2 | 2026-12-16 13:00:00 | 2026-12-16 13:30:00 | 2026-12-09 18:55:54 |  32 | dongthoi1@test.local |
++----+--------+-----------+---------------------+---------------------+---------------------+-----+----------------------+
+
+===== Don lich thu dongthoi* qua API: 2026-12-09 18:56:45 =====
+DELETE appointments/29: HTTP 204
+DELETE appointments/30: HTTP 204
+DELETE appointments/31: HTTP 204
+DELETE appointments/32: HTTP 204
+DELETE appointments/33: HTTP 204
+DELETE customers/32: HTTP 204
+DELETE customers/33: HTTP 204
+Con lai (lich + nguoi dung dongthoi*):
++------------------+
+| so_lich_dongthoi |
++------------------+
+|                0 |
++------------------+
++------------------+
+| so_user_dongthoi |
++------------------+
+|                0 |
++------------------+
+
+===== Kiem tra cuoi: 2026-12-09 18:56:48 =====
+NAME               IMAGE                  COMMAND                  SERVICE   CREATED         STATUS         PORTS
+sqa-ea-app-1       sqa-ea-app             "docker-php-entrypoi…"   app       5 minutes ago   Up 5 minutes   0.0.0.0:8888->80/tcp, [::]:8888->80/tcp
+sqa-ea-mailpit-1   axllent/mailpit:v1.7   "/mailpit"               mailpit   5 minutes ago   Up 5 minutes   0.0.0.0:8025->8025/tcp, [::]:8025->8025/tcp
+sqa-ea-mysql-1     mysql:8.0              "docker-entrypoint.s…"   mysql     5 minutes ago   Up 5 minutes   0.0.0.0:33060->3306/tcp, [::]:33060->3306/tcp
++---------+---------------+--------------+------------+
+| so_lich | so_nguoi_dung | so_loai_kham | so_cai_dat |
++---------+---------------+--------------+------------+
+|      13 |            23 |            5 |         80 |
++---------+---------------+--------------+------------+
+Trang dat lich: HTTP 200, 0.031217 s
