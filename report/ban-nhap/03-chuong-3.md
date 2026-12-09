@@ -1,6 +1,6 @@
 # Chương 3: PHÂN TÍCH VÀ ĐÁNH GIÁ CHẤT LƯỢNG PHẦN MỀM
 
-Chương này trình bày bước 4 của quy trình: đo các chỉ số đã đặt ở Bảng 2.3, so với ngưỡng, kết luận từng đặc tính chất lượng theo ISO 9126, sau đó phân tích nguyên nhân gốc của các lỗi trong mã nguồn. Mọi số đo trong chương lấy từ các lần chạy thật trên môi trường Docker của nhóm ngày 04/12 và 05/12/2026 (`testing/evidence/ket-qua-chay-2026-12-04.md`, `ket-qua-chay-2026-12-05.md`). Chỉ số nào chưa đo được ghi "Chưa đo", không ước lượng.
+Chương này trình bày bước 4 của quy trình: đo các chỉ số đã đặt ở Bảng 2.3, so với ngưỡng, kết luận từng đặc tính chất lượng theo ISO 9126, sau đó phân tích nguyên nhân gốc của các lỗi trong mã nguồn. Mọi số đo trong chương lấy từ các lần chạy thật trên môi trường Docker của nhóm ngày 04/12, 05/12 và 09/12/2026 (`testing/evidence/ket-qua-chay-2026-12-04.md`, `ket-qua-chay-2026-12-05.md`, `testing/evidence/tin-cay/`, `testing/kha-dung/`). Chỉ số nào chưa đo được ghi "Chưa đo", không ước lượng.
 
 Quy ước khi nêu nguyên nhân: "dự đoán từ code" là kết luận đọc từ mã nguồn 1.6.1; "đã xác nhận bằng chạy thử" là hành vi đã quan sát khi chạy test case. Phần lớn nguyên nhân dưới đây là dự đoán từ code **và** khớp với kết quả chạy thử; nhóm không chạy trình gỡ lỗi (debugger) để theo dõi từng dòng.
 
@@ -10,10 +10,10 @@ Bảng 3.1. Nguồn số liệu của từng chỉ số
 
 | Chỉ số | Nguồn số liệu | Người đo | Trạng thái |
 | --- | --- | --- | --- |
-| F1, F2, F3 | 59 test case đã chạy; GitHub Issues BUG-01 đến BUG-14 | Cả nhóm | Đã có |
-| R1 | `testing/tin-cay/do-tin-cay.bat` (khởi động lại container, đếm bản ghi) | Nam Anh | Chưa đo |
-| R2 | Quan sát khi chạy test case; 12 request sai qua API trong script đo tin cậy | Nam Anh | Đã có quan sát; script chưa chạy |
-| R3 | TC-M1-06, TC-M8-05; thử đặt đồng thời 3 trình duyệt | Nam Anh | Đã có một phần |
+| F1, F2, F3 | 59 test case đã chạy; GitHub Issues BUG-01 đến BUG-16 | Cả nhóm | Đã có |
+| R1 | `testing/tin-cay/do-tin-cay.bat` (khởi động lại container, đếm bản ghi), 09/12 | Nam Anh | Đã có |
+| R2 | Quan sát khi chạy test case; 12 request sai qua API trong script đo tin cậy, 09/12 | Nam Anh | Đã có |
+| R3 | TC-M1-06, TC-M8-05; đặt đồng thời 3 trình duyệt × 3 lần, 09/12 | Nam Anh | Đã có |
 | U1 | Thử nghiệm 5 người dùng mới ngày 09/12 (`testing/kha-dung/ket-qua-kha-dung-2026-12-09.md`) | Nam Anh | Đã có |
 | U2, E1 | Lighthouse trang đặt lịch | Phượng | Chưa đo |
 | U3 | Test case khả dụng TC-M1-05, TC-M2-03, TC-M7-09, TC-M9-04 và các quan sát khi chạy | Nam Anh | Đã có |
@@ -53,16 +53,16 @@ Ba module quản trị M3, M4, M5 đạt 100%: các kiểm tra dữ liệu nhậ
 
 ### 3.2.2 Lỗi theo mức độ và module
 
-Bảng 3.4. 14 lỗi theo mức độ
+Bảng 3.4. 16 lỗi theo mức độ
 
 | Mức độ | Số lỗi | Mã lỗi |
 | --- | --- | --- |
 | Critical | 1 | BUG-11 |
-| Major | 8 | BUG-03, BUG-04, BUG-06, BUG-08, BUG-09, BUG-10, BUG-13, BUG-14 |
-| Minor | 5 | BUG-01, BUG-02, BUG-05, BUG-07, BUG-12 |
+| Major | 9 | BUG-03, BUG-04, BUG-06, BUG-08, BUG-09, BUG-10, BUG-13, BUG-14, BUG-15 |
+| Minor | 6 | BUG-01, BUG-02, BUG-05, BUG-07, BUG-12, BUG-16 |
 | Trivial | 0 | |
 
-Theo module: M7 có 6 lỗi (BUG-01, 02, 03, 04, 08, 09), M1 có 2 (BUG-05, 06), M2 có 2 (BUG-07, 14), M6 có 2 (BUG-10, 11), M8 có 2 (BUG-12, 13); M3, M4, M5, M9 không có lỗi. Theo đặc tính bị ảnh hưởng: Tính chức năng 9 lỗi, Tính khả dụng 4 lỗi, Tính tin cậy 1 lỗi.
+Theo module: M7 có 6 lỗi (BUG-01, 02, 03, 04, 08, 09), M1 có 3 (BUG-05, 06, 15), M2 có 2 (BUG-07, 14), M6 có 2 (BUG-10, 11), M8 có 3 (BUG-12, 13, 16); M3, M4, M5, M9 không có lỗi. Theo đặc tính bị ảnh hưởng: Tính chức năng 9 lỗi, Tính khả dụng 4 lỗi, Tính tin cậy 3 lỗi. BUG-01 đến BUG-14 phát hiện từ 15 test case không đạt; BUG-15, BUG-16 phát hiện khi đo Tính tin cậy ngày 09/12 (mức độ là đề xuất, chờ trưởng nhóm xác nhận).
 
 ### 3.2.3 Tỉ lệ test case bảo mật đạt
 
@@ -74,11 +74,13 @@ Các cơ chế bảo mật cơ bản hoạt động đúng khi chạy thử: ph�
 
 | Chỉ số | Kết quả | Nguồn |
 | --- | --- | --- |
-| R1 Dữ liệu còn sau khởi động lại | Chưa đo | `testing/tin-cay/huong-dan-do-tin-cay.md` |
-| R2 Phản hồi HTTP 5xx khi dữ liệu không hợp lệ | Ít nhất 3 lần HTTP 500 đã quan sát: khung giờ đã có người đặt (TC-M1-06), bệnh nhân đặt lịch nằm trong lịch đã có (TC-M1-07 bước 2), dùng lại link đặt lại mật khẩu (CL-27). 12 request sai qua API: chưa chạy | Kết quả chạy 05/12 |
-| R3 Lịch trùng khi đặt đồng thời | Trang công khai: 2 trình duyệt xác nhận cùng khung giờ, chỉ 1 lịch được tạo, 0 lịch trùng (TC-M1-06). Qua API: tạo được lịch trùng giờ của cùng bác sĩ, HTTP 201 (TC-M8-05, BUG-13) | Kết quả chạy 05/12 |
+| R1 Dữ liệu còn sau khởi động lại | Trước, sau `docker compose restart` và sau `down` + `up -d`: 13 lịch, 23 người dùng, 5 loại khám, 80 cài đặt, id lịch lớn nhất 25, không đổi; trang đặt lịch HTTP 200 (0,086 / 0,160 / 0,092 giây). Dữ liệu còn 100% | `testing/evidence/tin-cay/tin-cay-20261209-185010.txt`, ảnh R1_1, R1_2 |
+| R2 Phản hồi HTTP 5xx khi dữ liệu không hợp lệ | 12 request sai qua API (09/12): 9 trả đúng 400/404, **3 trả HTTP 500**: body không phải JSON (R2-03), API giờ trống thiếu tham số (R2-11), ngày `abc` (R2-12, body lộ lỗi SQL `Incorrect DATETIME value`) → BUG-16. Thêm 3 lần HTTP 500 quan sát khi chạy test case: khung giờ đã có người đặt (TC-M1-06), bệnh nhân đặt lịch nằm trong lịch đã có (TC-M1-07 bước 2), dùng lại link đặt lại mật khẩu (CL-27) | Log 09/12; kết quả chạy 05/12 |
+| R3 Lịch trùng khi đặt đồng thời | 3 trình duyệt bấm Confirm cùng lúc (lệch dưới 0,06 giây), 3 lần, BS. An 16/12: lần 1 (11:00) và lần 2 (11:30) mỗi lần tạo được **2 lịch cùng khung giờ**, lần 3 (13:00) chỉ 1 lịch. Truy vấn CSDL: **2 cặp lịch trùng** → BUG-15. Với 2 trình duyệt (TC-M1-06, 05/12): 0 lịch trùng. Qua API: tạo được lịch trùng, HTTP 201 (TC-M8-05, BUG-13) | Log và ảnh R3_1_1 … R3_3_3, 09/12 |
 
-Ở cả ba lần HTTP 500, hệ thống vẫn từ chối thao tác sai và không làm hỏng dữ liệu, nên khả năng chịu lỗi về mặt dữ liệu là tốt. Vấn đề là mã 500 (lỗi máy chủ) bị dùng cho lỗi nghiệp vụ lẽ ra là 4xx: người dùng và hệ thống giám sát không phân biệt được "bạn nhập sai" với "máy chủ hỏng". Theo ngưỡng R2 = 0 đã đặt, chỉ số này không đạt.
+Khả năng phục hồi tốt: dữ liệu nằm trong volume MySQL nên còn nguyên sau cả hai kiểu khởi động lại (riêng hộp thư Mailpit không có volume nên mất email cũ, không ảnh hưởng dữ liệu của hệ thống). Khi gặp dữ liệu sai, hệ thống không tạo bản ghi sai nào, nhưng 6 trường hợp trả HTTP 500 (lỗi máy chủ) thay cho 4xx, trong đó R2-12 còn lộ câu lỗi SQL. Theo ngưỡng R2 = 0, chỉ số này không đạt.
+
+Kết quả R3 là phát hiện quan trọng nhất của phần đo tin cậy: khi 3 bệnh nhân xác nhận cùng một khung giờ gần như cùng lúc, 2/3 lần hệ thống tạo 2 lịch trùng cho cùng bác sĩ. Đây là lỗi tranh chấp (race condition): `application/controllers/Booking.php` kiểm tra khung giờ còn trống ở dòng 449 (`check_datetime_availability`) rồi mới lưu ở dòng 567, giữa hai bước không có transaction hay khóa (dự đoán từ code, khớp kết quả chạy). Thử với 2 trình duyệt ngày 05/12 không tái hiện được, cho thấy lỗi phụ thuộc thời điểm và cần kiểm thử đồng thời có chủ đích mới phát hiện.
 
 Cơ chế chống đặt trùng của trang công khai hoạt động đúng với hai người cùng đặt một khung (TC-M1-06), và Calendar quản trị có hộp thoại cảnh báo trùng lịch (TC-M3-02). Tuy nhiên REST API bỏ qua toàn bộ kiểm tra này (BUG-13), và kiểm tra trùng lịch của bệnh nhân chỉ bắt trường hợp bao trọn (BUG-06).
 
@@ -126,9 +128,9 @@ Bảng 3.5. Đánh giá 4 đặc tính chất lượng theo ISO 9126 (cập nh�
 | Tính chức năng | Functional suitability, Security | F1 Tỉ lệ TC đạt | ≥ 90% | 44/59 = 74,6% | Không đạt |
 | | | F2 Lỗi Critical còn mở | 0 | 1 (BUG-11) | Không đạt |
 | | | F3 Tỉ lệ TC bảo mật đạt | 100% | 13/19 = 68,4% | Không đạt |
-| Tính tin cậy | Reliability | R1 Dữ liệu còn sau khởi động lại | 100% | Chưa đo | |
-| | | R2 Số phản hồi 5xx khi nhập sai | 0 | ≥ 3 (TC-M1-06, TC-M1-07, CL-27) | Không đạt |
-| | | R3 Lịch trùng khi đặt đồng thời | 0 | 0 trên trang công khai (TC-M1-06); API cho tạo lịch trùng (BUG-13) | Đạt trên trang công khai, có rủi ro qua API |
+| Tính tin cậy | Reliability | R1 Dữ liệu còn sau khởi động lại | 100% | 100% (13/23/5/80 bản ghi không đổi qua 2 lần khởi động lại) | Đạt |
+| | | R2 Số phản hồi 5xx khi nhập sai | 0 | 3/12 request sai qua API (BUG-16); thêm 3 lần khi chạy test case | Không đạt |
+| | | R3 Lịch trùng khi đặt đồng thời | 0 | 2 cặp lịch trùng sau 3 lần đặt đồng thời 3 trình duyệt (BUG-15); API cho tạo lịch trùng (BUG-13) | Không đạt |
 | Tính khả dụng | Usability | U1 Thời gian người mới đặt lịch | ≤ 3 phút | Trung vị 135 giây, lớn nhất 200 giây | Đạt |
 | | | U1b Tỉ lệ đặt đúng, không trợ giúp (bổ sung) | 5/5 | 1/5 | Không đạt |
 | | | U1c Điểm SUS trung bình (bổ sung) | ≥ 68 | 68,5 | Đạt sát ngưỡng |
@@ -142,23 +144,23 @@ Bảng 3.5. Đánh giá 4 đặc tính chất lượng theo ISO 9126 (cập nh�
 Kết luận sơ bộ (sẽ chốt khi đủ số đo):
 
 - **Tính chức năng: Không đạt.** Cả ba chỉ số dưới ngưỡng. Nghiệp vụ quản trị (M3–M5, M9) chính xác; lỗi nằm ở bảo vệ hồ sơ bệnh nhân, kiểm tra trùng lịch và cơ chế đăng nhập.
-- **Tính tin cậy: Không đạt** ở R2; R1 chờ đo. Hệ thống không làm hỏng dữ liệu khi gặp dữ liệu sai, nhưng dùng sai mã lỗi và REST API bỏ qua kiểm tra trùng lịch.
+- **Tính tin cậy: Không đạt.** Phục hồi đạt (R1 100%), nhưng R2 và R3 không đạt: dữ liệu sai làm máy chủ trả lỗi 500, và đặt đồng thời tạo được lịch trùng cho cùng bác sĩ (race condition), ngoài ra REST API bỏ qua kiểm tra trùng lịch.
 - **Tính khả dụng: Không đạt.** Người mới đặt lịch đủ nhanh (trung vị 135 giây) và chấm SUS 68,5, nhưng chỉ 1/5 người đặt đúng lịch mà không cần trợ giúp, 2/5 đặt nhầm bác sĩ và loại khám mà không nhận ra; U3, U4 không đạt; U2 chờ đo. Với phòng khám Việt Nam, thiếu tiếng Việt và ô múi giờ khó hiểu (4/5 người vướng) là hai rào cản lớn nhất.
 - **Tính hiệu quả:** chưa kết luận.
 
 ## 3.7 Phân tích nguyên nhân gốc
 
-Nhóm gom 14 lỗi thành 5 nhóm nguyên nhân. Đường dẫn tính từ thư mục mã nguồn Easy!Appointments 1.6.1.
+Nhóm gom 16 lỗi thành 5 nhóm nguyên nhân. Đường dẫn tính từ thư mục mã nguồn Easy!Appointments 1.6.1.
 
 Bảng 3.6. Nhóm nguyên nhân gốc
 
 | Nhóm nguyên nhân | Lỗi | Vị trí trong mã nguồn | Mức chắc chắn |
 | --- | --- | --- | --- |
-| A. Kiểm tra trùng lịch không thống nhất giữa các đường tạo lịch | BUG-06, BUG-13 | `application/controllers/Booking.php:504-505` chỉ chặn khi lịch cũ bao trọn lịch mới (`start_datetime **[CẦN BỔ SUNG: = start` và `end_datetime ]**= end`); `application/controllers/api/v1/Appointments_api_v1.php:208-223` gọi thẳng `appointments_model->save()`, không kiểm tra giờ trống; Calendar quản trị thì có kiểm tra `check_provider_conflict` (TC-M3-02 đạt) | Dự đoán từ code, khớp kết quả chạy |
+| A. Kiểm tra trùng lịch không thống nhất giữa các đường tạo lịch và không nguyên tử | BUG-06, BUG-13, BUG-15 | `application/controllers/Booking.php:504-505` chỉ chặn khi lịch cũ bao trọn lịch mới (`start_datetime **[CẦN BỔ SUNG: = start` và `end_datetime ]**= end`); `application/controllers/api/v1/Appointments_api_v1.php:208-223` gọi thẳng `appointments_model->save()`, không kiểm tra giờ trống; Calendar quản trị thì có kiểm tra `check_provider_conflict` (TC-M3-02 đạt); trang công khai kiểm tra ở `Booking.php:449` rồi lưu ở `:567` không có transaction hay khóa (BUG-15) | Dự đoán từ code, khớp kết quả chạy |
 | B. Tìm bệnh nhân theo email rồi ghi đè | BUG-10, BUG-11 | `application/models/Customers_model.php:67-69` (`save()` tìm id theo email trước khi kiểm tra, nên bản ghi mới thành bản cập nhật); `application/controllers/Booking.php:498-499` tìm theo email rồi `:553` lưu họ tên, SĐT người đặt nhập vào hồ sơ cũ; trang quản trị gọi ở `application/controllers/Customers.php:276` | Dự đoán từ code, khớp kết quả chạy |
 | C. Quy tắc nghiệp vụ chỉ kiểm ở trình duyệt hoặc chỉ ở một bước | BUG-07, BUG-12, BUG-14 | SĐT chỉ kiểm định dạng ở `assets/js/pages/booking.js:713-716`, server `Customers_model.php:105-128` chỉ kiểm có nhập; lý do hủy so `=== ''` ở `booking.js:585`, server `Booking_cancellation.php:75` kiểm `empty()` trước khi `trim` ở `:83`; giới hạn 30 phút chỉ kiểm khi mở trang đổi lịch (`Booking.php:184`, `:242-250`), hàm hủy `Booking_cancellation.php:49-148` không kiểm | Dự đoán từ code, khớp kết quả chạy |
 | D. Cơ chế xác thực chỉ dựa trên IP, thiếu trạng thái tài khoản | BUG-03, BUG-04, BUG-08, BUG-09 | Giới hạn đăng nhập theo khóa cache `login_attempts_<ip>` (`application/controllers/Login.php:207`, `:218-248`); CSDL không có cột trạng thái khóa tài khoản (migration 001, dòng 323-382); Basic Auth API kiểm tra ở `application/libraries/Api.php:77-90` không qua bộ đếm; tạo tài khoản không kiểm định dạng tên (`Secretaries_model.php:140`) trong khi đăng nhập chỉ nhận `[a-zA-Z0-9_@.-]` (`Login.php:137`) | Dự đoán từ code, khớp kết quả chạy |
-| E. Xử lý và hiển thị thông báo lỗi | BUG-01, BUG-02, BUG-05 | `booking.js:702`, `:718` ghi thông báo vào phần tử `#form-message` không có trên trang đặt lịch (đã xác nhận bằng chạy thử: 0 phần tử); dữ liệu đăng nhập sai định dạng ném lỗi ở `Login.php:137`, `:148-150` → HTTP 400 → hộp thoại chung `assets/js/app.js:17-45`; thông báo khóa cố định và `:235` gia hạn khóa mỗi lần thử | Dự đoán từ code, khớp kết quả chạy |
+| E. Xử lý và hiển thị thông báo lỗi | BUG-01, BUG-02, BUG-05, BUG-16 | `booking.js:702`, `:718` ghi thông báo vào phần tử `#form-message` không có trên trang đặt lịch (đã xác nhận bằng chạy thử: 0 phần tử); dữ liệu đăng nhập sai định dạng ném lỗi ở `Login.php:137`, `:148-150` → HTTP 400 → hộp thoại chung `assets/js/app.js:17-45`; thông báo khóa cố định và `:235` gia hạn khóa mỗi lần thử; API không kiểm định dạng body JSON và tham số `date` trước khi truy vấn nên lỗi CSDL trả nguyên dạng HTTP 500 (BUG-16, chưa truy tới dòng lệnh) | Dự đoán từ code, khớp kết quả chạy (BUG-16: dự đoán) |
 
 Nhận xét chung về nguyên nhân:
 

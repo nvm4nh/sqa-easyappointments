@@ -170,7 +170,7 @@ Bảng 2.11. Rủi ro và biện pháp
 | Rủi ro | Ảnh hưởng | Biện pháp | Diễn biến thực tế |
 | --- | --- | --- | --- |
 | Docker không chạy trên máy một thành viên | Không chạy được test | Chạy tập trung trên máy trưởng nhóm, chủ module kiểm lại kết quả | Bản `docker-compose.yml` dev của repo gốc báo `ERR_CONNECTION_REFUSED` trên Windows; nhóm chuyển sang bản phát hành trong `env/`. Phần lớn test chạy trên máy trưởng nhóm |
-| Tìm được ít lỗi thật | Phần phân tích lỗi mỏng | Tập trung test biên, đồng thời, bảo mật, đoán lỗi từ mã nguồn | Tìm được 14 lỗi, trong đó 1 Critical |
+| Tìm được ít lỗi thật | Phần phân tích lỗi mỏng | Tập trung test biên, đồng thời, bảo mật, đoán lỗi từ mã nguồn | Tìm được 16 lỗi, trong đó 1 Critical |
 | Giảng viên không chấp nhận công cụ ngoài bài giảng | Thiếu số đo hiệu năng, API | Hỏi sớm; phương án dự phòng Chrome DevTools, Swagger UI | Giảng viên đồng ý ngày 03/12 |
 | Đổi cài đặt làm sai test của người khác | Kết quả không tin cậy | Chạy M9 sau cùng, trả cài đặt mặc định ngay sau khi chạy | Đã trả mặc định sau mỗi case M9, kiểm tra lại trong CSDL |
 | Trễ hạn | Mất điểm | Bảng đầu việc có hạn từng ngày; bản nháp báo cáo trước 09/12 | |
