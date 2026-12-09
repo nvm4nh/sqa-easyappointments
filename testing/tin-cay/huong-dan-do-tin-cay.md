@@ -35,46 +35,50 @@ Script chỉ đếm lịch trùng có trong CSDL. Muốn có dữ liệu đặt 
 4. Ghi mỗi trình duyệt nhận thông báo gì (DevTools > Network > `register`: mã HTTP và body), chụp ảnh.
 5. Chạy lại `do-tin-cay.bat` (hoặc chỉ phần R3) để đếm lịch trùng. Lặp lại 3 lần với 3 giờ khác nhau.
 
-## 3. Bảng ghi kết quả (điền từ log)
+## 3. Kết quả chạy ngày 09/12/2026 (18:50–18:57, Docker máy Nam Anh)
 
-Ngày chạy: ………… Người chạy: ………… File log: …………
+Log: `testing/evidence/tin-cay/tin-cay-20261209-185010.txt`. Script dùng để chạy: `testing/tin-cay/script/` (các lệnh của `do-tin-cay.bat` chạy lần lượt; R3 bằng Python + Playwright). Sai khác so với script gốc (đã ghi trong log): R2 ghi thêm body phản hồi; bước R1b dùng `docker compose up -d app mailpit` vì cổng 8080 của phpMyAdmin đang bị phần mềm khác chiếm (không dùng `-v`, volume CSDL còn nguyên).
 
-### R1. Phục hồi
+### R1. Phục hồi: Đạt
 
-| Thời điểm | Số lịch | Số người dùng | Số loại khám | Số cài đặt | id lịch lớn nhất | Trang đặt lịch (HTTP, giây) |
+| Thời điểm | Số lịch | Số người dùng | Số loại khám | Số cài đặt | id lịch lớn nhất | Trang đặt lịch |
 | --- | --- | --- | --- | --- | --- | --- |
-| Trước khởi động lại | | | | | | |
-| Sau `restart` | | | | | | |
-| Sau `down` + `up -d` | | | | | | |
+| Trước khởi động lại | 13 | 23 | 5 | 80 | 25 | HTTP 200, 0,086 s |
+| Sau `restart` | 13 | 23 | 5 | 80 | 25 | HTTP 200, 0,160 s |
+| Sau `down` + `up -d` | 13 | 23 | 5 | 80 | 25 | HTTP 200, 0,092 s |
 
-Tỉ lệ dữ liệu còn nguyên: ……… (100% nếu mọi số đếm bằng nhau). Đạt / Không đạt: ………
+Dữ liệu còn nguyên 100%. Ghi chú: Mailpit không có volume nên email cũ trong hộp thư mất sau bước `down`; container phpMyAdmin (trước đó chưa chạy được) bị xóa ở bước `down`. Ảnh R1_1.png, R1_2.png là output `docker compose ps -a` và `docker volume ls` tại thời điểm chạy.
 
-### R2. Dữ liệu sai qua API
+### R2. Dữ liệu sai qua API: Không đạt (3/12 trả 5xx)
 
 | Mã | Request | Mong đợi | HTTP thực tế | 5xx? |
 | --- | --- | --- | --- | --- |
-| R2-01 | POST customers thiếu email | 4xx | | |
-| R2-02 | POST customers email `abc` | 4xx | | |
-| R2-03 | POST customers body không phải JSON | 4xx | | |
-| R2-04 | POST appointments bác sĩ 9999 | 4xx | | |
-| R2-05 | POST appointments kết thúc trước bắt đầu | 4xx | | |
-| R2-06 | POST appointments ngày giờ `abc` | 4xx | | |
-| R2-07 | GET appointments/999999 | 404 | | |
-| R2-08 | PUT customers/999999 | 404 | | |
-| R2-09 | DELETE appointments/999999 | 404 | | |
-| R2-10 | POST services thời lượng -5 | 4xx | | |
-| R2-11 | GET availabilities thiếu tham số | 4xx | | |
-| R2-12 | GET availabilities ngày `abc` | 4xx | | |
+| R2-01 | POST customers thiếu email | 4xx | 400 | |
+| R2-02 | POST customers email `abc` | 4xx | 400 | |
+| R2-03 | POST customers body không phải JSON | 4xx | **500** (lỗi chung) | Có |
+| R2-04 | POST appointments bác sĩ 9999 | 4xx | 400 | |
+| R2-05 | POST appointments kết thúc trước bắt đầu | 4xx | 400 | |
+| R2-06 | POST appointments ngày giờ `abc` | 4xx | 400 | |
+| R2-07 | GET appointments/999999 | 404 | 404 | |
+| R2-08 | PUT customers/999999 | 404 | 404 | |
+| R2-09 | DELETE appointments/999999 | 404 | 404 | |
+| R2-10 | POST services thời lượng -5 | 4xx | 400 | |
+| R2-11 | GET availabilities thiếu tham số | 4xx | **500** | Có |
+| R2-12 | GET availabilities ngày `abc` | 4xx | **500**, body lộ lỗi SQL `Incorrect DATETIME value: 'abc 00:00:00'` | Có |
 
-Số phản hồi 5xx: ……… /12. Cộng với các lần HTTP 500 đã quan sát ở mục 4: ……… Đạt / Không đạt: ………
+Không request nào trả 201. → BUG-16 (#50).
 
-### R3. Đặt đồng thời
+### R3. Đặt đồng thời: Không đạt (2 cặp lịch trùng)
 
-| Lần | Giờ thử | Trình duyệt 1 (HTTP, thông báo) | Trình duyệt 2 | Trình duyệt 3 | Số lịch tạo được | Lịch trùng (từ truy vấn R3) |
+Khám tổng quát, BS. An, 16/12/2026, múi giờ Asia/Ho_Chi_Minh; 3 Chromium độc lập, 3 lần bấm Confirm lệch nhau dưới 0,06 giây. Truy vấn R3 trước khi chạy: 0 cặp.
+
+| Lần | Giờ | Trình duyệt 1 | Trình duyệt 2 | Trình duyệt 3 | Số lịch tạo được | Lịch trùng |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
+| 1 | 11:00 | 200 (id 29) | 200 (id 30) | 500 "not available" | 2 | 1 cặp (29–30) |
+| 2 | 11:30 | 200 (id 31) | 200 (id 32) | 500 | 2 | 1 cặp (31–32) |
+| 3 | 13:00 | 200 (id 33) | 500 | 500 | 1 | 0 |
+
+Truy vấn R3 sau 3 lần: 2 cặp. → BUG-15 (#49). Hai lần chạy thử trước đó bị lỗi script (request tới máy chủ nhưng script không đọc được mã HTTP; một lần tạo 2 lịch trùng id 26, 27), ghi đầy đủ trong log, không tính vào bảng. Đã xóa toàn bộ lịch thử (id 26–33) và bệnh nhân dongthoi* qua API (HTTP 204); số đếm quay về 13/23/5/80.
 
 ## 4. Số liệu đã có từ các lần chạy test (kết quả thật)
 
@@ -86,6 +90,6 @@ Số phản hồi 5xx: ……… /12. Cộng với các lần HTTP 500 đã quan
 | R3 – đặt đồng thời trên trang công khai | 2 trình duyệt xác nhận cùng khung 07/12 10:00: chỉ 1 lịch được tạo, người sau bị từ chối. **0 lịch trùng** | TC-M1-06 |
 | R3 – tạo lịch qua API | API tạo được lịch trùng giờ với lịch đã có của BS. An (HTTP 201), Calendar hiện 2 lịch 9:00 | TC-M8-05, BUG-13 (#42) |
 | R3 – bệnh nhân | Cùng bệnh nhân có 2 lịch chồng 15 phút với 2 bác sĩ | TC-M1-07, BUG-06 (#34) |
-| R1 | Chưa đo | |
+| R1 | Đạt 100% (mục 3) | Log 09/12 |
 
 Như vậy, ngay cả trước khi chạy script, R2 đã có ít nhất 3 lần HTTP 500 với dữ liệu sai (ngưỡng 0), và R3 đã có lịch trùng qua API. Kết luận cuối cho Tính tin cậy ghi ở Chương 3 sau khi có R1.

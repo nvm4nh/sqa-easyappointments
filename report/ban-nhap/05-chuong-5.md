@@ -19,13 +19,13 @@ Chương này trình bày bước 5 của quy trình: các giải pháp cải ti
 - **Biện pháp tạm thời:** lễ tân đối chiếu họ tên, SĐT của bệnh nhân khi tiếp đón; tắt trường Địa chỉ, Ghi chú không cần thiết để giảm dữ liệu có thể bị sửa.
 - **Đo hiệu quả:** chạy lại TC-M6-02, TC-M6-03 đạt; F2 (lỗi Critical) = 0.
 
-### GP2. Kiểm tra trùng lịch thống nhất ở mọi đường tạo lịch (BUG-06, BUG-13; chỉ số R3)
+### GP2. Kiểm tra trùng lịch thống nhất và nguyên tử ở mọi đường tạo lịch (BUG-06, BUG-13, BUG-15; chỉ số R3)
 
-- **Vấn đề:** bệnh nhân đặt được 2 lịch chồng giờ một phần (TC-M1-07); API tạo được lịch trùng giờ của cùng bác sĩ (TC-M8-05). Calendar quản trị thì có cảnh báo (TC-M3-02).
-- **Nguyên nhân:** điều kiện "bao trọn" ở `Booking.php:504-505`; API `Appointments_api_v1.php:208-223` không kiểm tra.
-- **Giải pháp:** viết một hàm kiểm tra trùng dùng chung ở tầng model, theo điều kiện giao nhau `start_cũ **[CẦN BỔ SUNG:  end_mới AND end_cũ ]** start_mới`, cho cả bác sĩ (theo số người tối đa của loại khám) và bệnh nhân; gọi hàm này ở trang đặt lịch, Calendar và API. API trả HTTP 409 Conflict khi trùng.
+- **Vấn đề:** bệnh nhân đặt được 2 lịch chồng giờ một phần (TC-M1-07); API tạo được lịch trùng giờ của cùng bác sĩ (TC-M8-05); 3 bệnh nhân bấm xác nhận cùng lúc thì 2/3 lần có 2 người được hẹn cùng khung giờ (đo R3 ngày 09/12). Calendar quản trị thì có cảnh báo (TC-M3-02).
+- **Nguyên nhân:** điều kiện "bao trọn" ở `Booking.php:504-505`; API `Appointments_api_v1.php:208-223` không kiểm tra; trang công khai kiểm tra (`Booking.php:449`) và lưu (`:567`) không nằm trong một transaction.
+- **Giải pháp:** viết một hàm kiểm tra trùng dùng chung ở tầng model, theo điều kiện giao nhau `start_cũ **[CẦN BỔ SUNG:  end_mới AND end_cũ ]** start_mới`, cho cả bác sĩ (theo số người tối đa của loại khám) và bệnh nhân; gọi hàm này ở trang đặt lịch, Calendar và API. API trả HTTP 409 Conflict khi trùng. Đặt bước kiểm tra và bước lưu trong một transaction có khóa (`SELECT … FOR UPDATE` trên lịch của bác sĩ trong khoảng giờ đó) hoặc thêm ràng buộc duy nhất theo (bác sĩ, giờ bắt đầu) cho loại khám 1 người, để hai request đồng thời không cùng qua được bước kiểm tra.
 - **Biện pháp tạm thời:** không cấp quyền API cho hệ thống ngoài; lễ tân xem Calendar dạng ngày trước giờ khám.
-- **Đo hiệu quả:** TC-M1-07, TC-M8-05 đạt; truy vấn R3 trong `do-tin-cay.bat` trả 0 dòng.
+- **Đo hiệu quả:** TC-M1-07, TC-M8-05 đạt; chạy lại kịch bản đặt đồng thời 3 trình duyệt (`testing/tin-cay/script/r3.py`) ít nhất 10 lần, truy vấn R3 trả 0 cặp.
 
 ### GP3. Tăng cường xác thực và quản lý tài khoản nhân viên (BUG-03, BUG-04, BUG-08, BUG-09; chỉ số F3)
 
@@ -43,11 +43,11 @@ Chương này trình bày bước 5 của quy trình: các giải pháp cải ti
 - **Biện pháp tạm thời:** dặn lễ tân gọi xác nhận với lịch bị hủy sát giờ (email "Appointment Cancelled" gửi cả lễ tân).
 - **Đo hiệu quả:** TC-M2-03, TC-M2-04, TC-M8-04 đạt.
 
-### GP5. Thông báo lỗi rõ ràng và mã lỗi HTTP đúng (BUG-01, BUG-02, BUG-05; chỉ số U3, R2)
+### GP5. Thông báo lỗi rõ ràng và mã lỗi HTTP đúng (BUG-01, BUG-02, BUG-05, BUG-16; chỉ số U3, R2)
 
-- **Vấn đề:** form đặt lịch chỉ tô đỏ, không nói lỗi gì (TC-M1-05, TC-M9-04); đăng nhập sai định dạng hiện hộp thoại lỗi chung (TC-M7-09, -10); thông báo khóa không nêu thời gian chờ (TC-M7-13); tắt đặt lịch chỉ báo "An Error Was Encountered" (TC-M9-03); lỗi nghiệp vụ trả HTTP 500 (TC-M1-06, TC-M1-07, CL-27).
+- **Vấn đề:** form đặt lịch chỉ tô đỏ, không nói lỗi gì (TC-M1-05, TC-M9-04); đăng nhập sai định dạng hiện hộp thoại lỗi chung (TC-M7-09, -10); thông báo khóa không nêu thời gian chờ (TC-M7-13); tắt đặt lịch chỉ báo "An Error Was Encountered" (TC-M9-03); lỗi nghiệp vụ trả HTTP 500 (TC-M1-06, TC-M1-07, CL-27); API trả HTTP 500 và lộ lỗi SQL với dữ liệu sai (BUG-16).
 - **Nguyên nhân:** `booking.js:702`, `:718` ghi vào `#form-message` không có trên trang; `Login.php:137`, `:148-150` ném HTTP 400 vào hộp thoại chung `app.js:17-45`.
-- **Giải pháp:** thêm vùng thông báo vào view trang đặt lịch và hiện lỗi ngay dưới từng ô ("Vui lòng nhập số điện thoại", "Số điện thoại phải gồm 10 chữ số"); thống nhất phản hồi đăng nhập về một định dạng; thông báo khóa ghi rõ "thử lại sau N phút" và không gia hạn khi đang bị khóa; lỗi nghiệp vụ trả 409 hoặc 422 kèm thông báo, chỉ dùng 500 cho lỗi máy chủ thật.
+- **Giải pháp:** thêm vùng thông báo vào view trang đặt lịch và hiện lỗi ngay dưới từng ô ("Vui lòng nhập số điện thoại", "Số điện thoại phải gồm 10 chữ số"); thống nhất phản hồi đăng nhập về một định dạng; thông báo khóa ghi rõ "thử lại sau N phút" và không gia hạn khi đang bị khóa; lỗi nghiệp vụ trả 409 hoặc 422 kèm thông báo, chỉ dùng 500 cho lỗi máy chủ thật; API kiểm tra body JSON và định dạng tham số trước khi truy vấn, không trả nguyên văn lỗi CSDL.
 - **Đo hiệu quả:** TC-M1-05, TC-M2-03, TC-M7-09, -10, -13 đạt; R2 (phần R2-01 đến R2-12 và 3 quan sát) = 0 phản hồi 5xx.
 
 ### GP6. Bản địa hóa cho phòng khám Việt Nam (chỉ số U4; quan sát múi giờ UTC, tên bác sĩ đảo thứ tự)
@@ -71,10 +71,10 @@ Bảng 5.1. Tổng hợp giải pháp
 | Mã | Giải pháp | Lỗi / chỉ số | Mức ưu tiên | Độ khó | Đặc tính cải thiện |
 | --- | --- | --- | --- | --- | --- |
 | GP1 | Bảo vệ hồ sơ bệnh nhân | BUG-11, BUG-10 | Rất cao | Trung bình | Chức năng (bảo mật) |
-| GP2 | Kiểm tra trùng lịch thống nhất | BUG-06, BUG-13; R3 | Cao | Trung bình | Chức năng, Tin cậy |
+| GP2 | Kiểm tra trùng lịch thống nhất, nguyên tử | BUG-06, BUG-13, BUG-15; R3 | Cao | Trung bình | Chức năng, Tin cậy |
 | GP3 | Xác thực và quản lý tài khoản | BUG-03, 04, 08, 09; F3 | Cao | Cao | Chức năng (bảo mật) |
 | GP4 | Kiểm tra dữ liệu ở máy chủ | BUG-07, 12, 14 | Trung bình | Thấp | Chức năng |
-| GP5 | Thông báo lỗi, mã HTTP | BUG-01, 02, 05; U3, R2 | Trung bình | Thấp | Khả dụng, Tin cậy |
+| GP5 | Thông báo lỗi, mã HTTP | BUG-01, 02, 05, 16; U3, R2 | Trung bình | Thấp | Khả dụng, Tin cậy |
 | GP6 | Bản địa hóa | U4; thử khả dụng (1/5 đặt đúng, 4/5 vướng Timezone); tên bác sĩ | Cao | Trung bình | Khả dụng |
 | GP7 | Hồi quy tự động theo đường vào | Nguyên nhân chung | Cao (làm song song) | Trung bình | Tất cả |
 
