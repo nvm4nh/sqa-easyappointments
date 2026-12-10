@@ -15,8 +15,8 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 
 tpl, out = sys.argv[1:3]
 here = os.path.dirname(os.path.abspath(__file__))
-FILES = ['00-mo-dau.md', '02-chuong-2.md', '03-chuong-3.md', '04-chuong-4.md',
-         '05-chuong-5.md', '06-ket-luan.md', '07-tai-lieu-tham-khao.md']
+FILES = ['00-mo-dau.md', '01-chuong-1.md', '02-chuong-2.md', '03-chuong-3.md', '04-chuong-4.md',
+         '05-chuong-5.md', '06-ket-luan.md', '07-tai-lieu-tham-khao.md', '08-phu-luc.md']
 
 # 1. Ghep Markdown (07 duoc luu voi ky tu thoat \# \* \[ ... nen bo dau \ truoc khi ghep)
 parts = []
@@ -77,12 +77,30 @@ for t in bd.tables:
         e.set(qn('w:space'), '0'); e.set(qn('w:color'), 'auto'); borders.append(e)
     tp.append(borders)
     for el in tp.findall(qn('w:tblW')): tp.remove(el)
-    w = OxmlElement('w:tblW'); w.set(qn('w:type'), 'pct'); w.set(qn('w:w'), '5000'); tp.append(w)
-    lay = OxmlElement('w:tblLayout'); lay.set(qn('w:type'), 'autofit'); tp.append(lay)
+    w = OxmlElement('w:tblW'); w.set(qn('w:type'), 'dxa'); w.set(qn('w:w'), '9070'); tp.append(w)
+    # Do rong cot theo noi dung (truoc day cac cot chia deu, cot ngan bi phi cho, cot dai bi ep hep)
+    lay = OxmlElement('w:tblLayout'); lay.set(qn('w:type'), 'fixed'); tp.append(lay)
     for tc in list(t._tbl.iter(qn('w:tcW'))): tc.getparent().remove(tc)
+    ncol = len(t.columns)
+    TEXT_W = 9070  # 16 cm (A4, le trai 3 cm, le phai 2 cm)
+    base, avg = [], []
+    for j in range(ncol):
+        texts = [r.cells[j].text for r in t.rows if j < len(r.cells)]
+        longest = max([len(w) for x in texts for w in x.split()] or [3])
+        base.append(max(min(longest * 135 + 260, 2600), 700))  # du rong de tu dai nhat khong bi ngat
+        avg.append(sum(len(x) for x in texts) / max(len(texts), 1))
+    if sum(base) >= TEXT_W:
+        widths = [int(b * TEXT_W / sum(base)) for b in base]
+    else:
+        extra = TEXT_W - sum(base)
+        widths = [int(b + extra * a / (sum(avg) or 1)) for b, a in zip(base, avg)]
     grid = t._tbl.find(qn('w:tblGrid'))
     if grid is not None:
-        for g in grid: g.attrib.pop(qn('w:w'), None)
+        for g, wv in zip(grid, widths): g.set(qn('w:w'), str(wv))
+    for r in t.rows:
+        for j, c in enumerate(r.cells[:ncol]):
+            tcPr = c._tc.get_or_add_tcPr()
+            e = OxmlElement('w:tcW'); e.set(qn('w:w'), str(widths[j])); e.set(qn('w:type'), 'dxa'); tcPr.insert(0, e)
     for c in t.rows[0].cells:
         for p in c.paragraphs:
             for r in p.runs: r.bold = True
@@ -103,14 +121,71 @@ for name in (STYLE_FIG, STYLE_TAB):
         st.paragraph_format.space_after = docx.shared.Pt(6)
 n_fig = n_tab = 0
 for p in d.paragraphs:
-    if re.match(r'^Hình \d+\.\d+\. ', p.text):
+    if re.match(r'^Hình (?:\d+|[A-F])\.\d+\. ', p.text):
         p.style = d.styles[STYLE_FIG]; n_fig += 1
-    elif re.match(r'^Bảng \d+\.\d+\. ', p.text):
+    elif re.match(r'^Bảng (?:\d+|[A-F])\.\d+\. ', p.text):
         p.style = d.styles[STYLE_TAB]; n_tab += 1
+        p.paragraph_format.keep_with_next = True  # chu thich bang khong tach khoi bang
 # anh: can giua
 for p in d.paragraphs:
     if p._p.find('.//' + qn('w:drawing')) is not None:
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.keep_with_next = True  # anh khong tach khoi chu thich hinh
+
+# 5. Dinh dang chu theo yeu cau: Times New Roman, co 13, cach dong 1.5 (bang: co 13, cach dong don de bang gon)
+from docx.shared import Pt, RGBColor
+FONT = 'Times New Roman'
+def set_font(el_rpr):
+    rf = el_rpr.find(qn('w:rFonts'))
+    if rf is None:
+        rf = OxmlElement('w:rFonts'); el_rpr.insert(0, rf)
+    for a in list(rf.attrib):
+        if a.endswith('Theme'): del rf.attrib[a]
+    for a in ('ascii', 'hAnsi', 'eastAsia', 'cs'): rf.set(qn('w:' + a), FONT)
+# font mac dinh cua tai lieu
+dd = d.styles.element.find(qn('w:docDefaults'))
+if dd is not None:
+    rpr = dd.find('.//' + qn('w:rPr'))
+    if rpr is not None: set_font(rpr)
+for st in d.styles:
+    if st.type in (WD_STYLE_TYPE.PARAGRAPH, WD_STYLE_TYPE.CHARACTER, WD_STYLE_TYPE.TABLE):
+        set_font(st.element.get_or_add_rPr())
+for st in d.styles:
+    if st.type != WD_STYLE_TYPE.PARAGRAPH: continue
+    n = st.name
+    if n.startswith('Heading'):
+        lvl = int(n.split()[-1]) if n.split()[-1].isdigit() else 3
+        st.font.size = Pt({1: 16, 2: 14}.get(lvl, 13)); st.font.bold = True
+        st.font.color.rgb = RGBColor(0, 0, 0)
+        st.paragraph_format.line_spacing = 1.5
+    elif n == 'Compact':
+        st.font.size = Pt(13); st.paragraph_format.line_spacing = 1.0
+    else:
+        st.font.size = Pt(13); st.paragraph_format.line_spacing = 1.5
+if 'Verbatim Char' in [x.name for x in d.styles]:
+    d.styles['Verbatim Char'].font.size = None
+body_el = d.element.body
+for r in body_el.iter(qn('w:rPr')):
+    if r.find(qn('w:rFonts')) is not None: set_font(r)
+for p in body_el.iter(qn('w:p')):
+    ppr = p.find(qn('w:pPr'))
+    if ppr is None:
+        ppr = OxmlElement('w:pPr'); p.insert(0, ppr)
+    sp = ppr.find(qn('w:spacing'))
+    if sp is None:
+        sp = OxmlElement('w:spacing')
+        after = [qn('w:' + t) for t in ('ind', 'contextualSpacing', 'mirrorIndents', 'suppressOverlap', 'jc',
+                 'textDirection', 'textAlignment', 'textboxTightWrap', 'outlineLvl', 'divId', 'cnfStyle',
+                 'rPr', 'sectPr', 'pPrChange')]
+        nxt = next((c for c in ppr if c.tag in after), None)
+        if nxt is not None: nxt.addprevious(sp)
+        else: ppr.append(sp)
+    in_tc = any(a.tag == qn('w:tc') for a in p.iterancestors())
+    sp.set(qn('w:line'), '240' if in_tc else '360'); sp.set(qn('w:lineRule'), 'auto')
+# trang bia: giu cach dong don nhu mau de bia van vua 1 trang
+for p in d.paragraphs:
+    if p.style.name == 'Heading 1' or p.style.name.lower().startswith('toc'): break
+    p.paragraph_format.line_spacing = 1.0
 
 c.save(out)
 print('saved', out, '| chu thich hinh:', n_fig, '| chu thich bang:', n_tab)

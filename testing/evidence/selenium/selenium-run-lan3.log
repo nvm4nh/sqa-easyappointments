@@ -1,0 +1,22 @@
+Bat dau: 2026-12-10 20:21:48 | selenium-side-runner 4.1.0-beta.3 | Chrome 158.0.8127.108
+(node:13384) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+info: Running test TC-M1-01 Dat lich hop le
+info: Finished test TC-M1-01 Dat lich hop le Success
+info: Running test TC-M1-05 Bo trong SDT
+info: Finished test TC-M1-05 Bo trong SDT Success
+info: Running test TC-M7-01 Dang nhap admin
+info: Finished test TC-M7-01 Dang nhap admin Success
+PASS node_modules/selenium-side-runner/dist/main.test.js (10.59 s)
+  Running project SQA EasyAppointments
+    Running suite Smoke
+      √ Running test TC-M1-01 Dat lich hop le (4353 ms)
+      √ Running test TC-M1-05 Bo trong SDT (4028 ms)
+      √ Running test TC-M7-01 Dang nhap admin (1686 ms)
+System.Management.Automation.RemoteException
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        10.877 s, estimated 13 s
+Ran all test suites within paths "C:\Users\Admin\Downloads\QAQC\_selenium-run\node_modules\selenium-side-runner\dist\main.test.js".
+Ket thuc: 2026-12-10 20:22:03 | Tong thoi gian: 14.6 giay | exit code 0
