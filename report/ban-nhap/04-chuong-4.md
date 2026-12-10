@@ -71,7 +71,7 @@ Nhận xét:
 
 ## 4.5 Kết quả M3 Quản lý lịch hẹn, M4 Loại khám, M5 Bác sĩ và giờ làm việc
 
-Người phụ trách: Phan Tấn Nhật Hoàn. 15 case, đạt 15, không đạt 0, không phát hiện lỗi. Cả 15 case chạy ngày 05/12/2026 từ 20:24:58 đến 20:39:42 trên Docker máy trưởng nhóm (chạy hộ, thao tác bằng script Playwright trên Calendar và các trang quản trị như mô tả ở mục 4.1); kết quả và ảnh minh chứng ở `testing/evidence/ket-qua-chay-2026-12-05.md` (phần "TC-M3-01 … TC-M5-05") và các ảnh `TC-M3-*.png`, `TC-M4-*.png`, `TC-M5-*.png`.
+Người phụ trách: Phan Tấn Nhật Hoàn. 15 case, đạt 15, không đạt 0, không phát hiện lỗi. Cả 15 case chạy ngày 05/12/2026 từ 20:24:58 đến 20:39:42 trên Docker máy trưởng nhóm (chạy hộ, thao tác bằng script Playwright trên Calendar và các trang quản trị như mô tả ở mục 4.1), sau đó Hoàn đã xem và kiểm lại kết quả, đánh dấu hoàn thành trên Sheet "Test case"; kết quả và ảnh minh chứng ở `testing/evidence/ket-qua-chay-2026-12-05.md` (phần "TC-M3-01 … TC-M5-05") và các ảnh `TC-M3-*.png`, `TC-M4-*.png`, `TC-M5-*.png`.
 
 Bảng 4.3. Kết quả M3, M4, M5
 
@@ -106,7 +106,7 @@ Nhận xét:
 - Dữ liệu nhập ở trang quản trị được kiểm tra ở cả trình duyệt và máy chủ: thời lượng, giá loại khám có kiểm tra trong `assets/js/pages/services.js:294-304` và trong `application/models/Services_model.php:117`, `:125`; tên đăng nhập, email trùng kiểm ở `Providers_model.php:137-183`. Mã HTML trong tên loại khám được hiển thị dạng chữ ở mọi trang nhóm kiểm (TC-M4-05), nên không có lỗ hổng XSS ở các vị trí này.
 - Ghi chú khả dụng từ TC-M3-04: hệ thống hỏi "Would you like to send out a notification about this change?" trước khi báo lỗi thời lượng, nên người dùng trả lời xong mới biết lịch không lưu được; khi lỗi, form hiện cùng lúc hộp thoại đúng lý do và dòng "A server communication error occurred, please try again." Hai quan sát này không làm case không đạt; chúng được ghi là quan sát khả dụng ở mục 3.4 và cùng hướng với giải pháp GP5 (thông báo lỗi rõ ràng).
 - Ghi chú khả dụng từ TC-M5-04: xóa ngày ngoại lệ không có bước xác nhận, dễ xóa nhầm lịch làm việc của bác sĩ.
-- Hạn chế: 15 case này do trưởng nhóm chạy hộ trên máy của mình bằng script (mục 4.1); không có lỗi để kiểm thử lại ngày 10/12. Bộ 3 kịch bản Selenium (mục 4.9) chưa phủ M3–M5; đây là việc nên làm tiếp nếu dùng bộ hồi quy lâu dài.
+- Hạn chế: 15 case này do trưởng nhóm chạy hộ trên máy của mình bằng script, chủ module kiểm lại kết quả sau (mục 4.1); vì không có lỗi nên không có gì để kiểm thử lại ngày 10/12. Bộ 3 kịch bản Selenium (mục 4.9) chưa phủ M3–M5; đây là việc nên làm tiếp nếu dùng bộ hồi quy lâu dài.
 
 ## 4.6 Kết quả M6 Bệnh nhân, M7 Tài khoản và phân quyền (TC-M7-01 đến 06), M8 REST API
 
