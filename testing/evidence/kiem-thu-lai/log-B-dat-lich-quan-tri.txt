@@ -1,0 +1,27 @@
+(Phan BUG-06, BUG-11, BUG-07 chep nguyen van tu man hinh chay rB.py luc 10:21-10:22 ngay 10/12/2026; script dung o BUG-03 vi khong bam duoc nut Edit, phan BUG-05, BUG-03, BUG-10 chay lai bang rB2.py ben duoi.)
+10:21:50 ===== BUG-06 (TC-M1-07), bn3, ngay 15/12
+10:22:02 Khám tổng quát An 10:30 am -> HTTP 200 {"appointment_id": 4, "appointment_hash": "lqQ6ydJiP5xC"}
+10:22:14 Khám nhi Bình 10:30 am -> HTTP 500 {"success": false, "message": "This customer already has an appointment during the requested reservation period."}
+10:22:25 Khám nhi Bình 10:45 am -> HTTP 200 {"appointment_id": 5, "appointment_hash": "2yYJqVWTLu7F"}
+10:22:26 CSDL lich bn3 15/12: 4	2026-12-15 10:30:00	2026-12-15 11:00:00	4 | 5	2026-12-15 10:45:00	2026-12-15 11:05:00	5
+10:22:26 ===== BUG-11 (TC-M6-03)
+10:22:26 Ho so bn1 truoc: 7	Một	Bệnh nhân	0900000001
+10:22:38 Dat lich bang email bn1, ten 'Kẻ Mạo Danh' -> HTTP 200 {"appointment_id": 6, "appointment_hash": "z89QRyTaehow"}
+10:22:39 Ho so bn1 sau: 7	Kẻ Mạo	Danh	0999999999
+10:22:39 ===== BUG-07 (TC-M2-03)
+10:22:45 Ly do trong: modal con mo? 1 | class textarea: form-control mt-2 | loi hien: []
+10:22:48 Ly do 3 dau cach: url http://localhost:8888/index.php/booking_cancellation/of/lqQ6ydJiP5xC | trang: Appointment Cancelled Your appointment has been successfully cancelled. Go To Booking Page Powered by Easy!Appointments
+10:22:49 CSDL lich hash lqQ6ydJiP5xC : KHONG CON (da huy)
+---- rB2.py ----
+10:23:44 ===== BUG-05 (TC-M1-05)
+10:23:52 SDT trong: buoc dang hien [3] | class o SDT: required form-control is-invalid | phan tu loi hien: ['text-danger: *', 'text-danger: *', 'text-danger: *', 'text-danger: *']
+10:23:53 SDT 'abc': buoc dang hien [3] | class o SDT: required form-control is-invalid | phan tu loi hien: ['text-danger: *', 'text-danger: *', 'text-danger: *', 'text-danger: *']
+10:23:53 So phan tu #form-message tren trang: 0
+10:23:56 ===== BUG-03 (TC-M7-16)
+10:24:00 Truong trong form them bac si (Details): ['first-name', 'last-name', 'email', 'phone-number', 'mobile-number', 'address', 'city', 'state', 'zip-code', 'username', 'password', 'password-confirm', 'calendar-view', 'language', 'timezone', 'is-private', 'notifications', 'provider-service-2', 'provider-service-3', 'provider-service-4', 'provider-service-5', 'sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'working-plan-exceptions-is-non-working-day']
+10:24:00 Co truong khoa/vo hieu hoa? KHONG
+10:24:00 Cot cua ea_user_settings: caldav_password,caldav_sync,caldav_url,caldav_username,calendar_view,google_calendar,google_sync,google_token,id_users,notifications,password,password_reset_expires,password_reset_token,salt,sync_future_days,sync_past_days,username,working_plan,working_plan_exceptions
+10:24:00 ===== BUG-10 (TC-M6-02)
+10:24:01 Ho so co email bn2@test.local truoc: 8	Hai	Bệnh nhân	0900000002
+10:24:08 Sau Save, thong bao tren trang: []
+10:24:08 Ho so email bn2@test.local sau: 8	Nam	Hoàng	0933333333

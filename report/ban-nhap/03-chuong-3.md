@@ -15,7 +15,8 @@ Bảng 3.1. Nguồn số liệu của từng chỉ số
 | R2 | Quan sát khi chạy test case; 12 request sai qua API trong script đo tin cậy, 09/12 | Nam Anh | Đã có |
 | R3 | TC-M1-06, TC-M8-05; đặt đồng thời 3 trình duyệt × 3 lần, 09/12 | Nam Anh | Đã có |
 | U1 | Thử nghiệm 5 người dùng mới ngày 09/12 (`testing/kha-dung/ket-qua-kha-dung-2026-12-09.md`) | Nam Anh | Đã có |
-| U2, E1 | Lighthouse trang đặt lịch | Phượng | Chưa đo |
+| U2 | Lighthouse 13.5.0 trang đặt lịch `http://localhost:8888/`, 3 lần Mobile và 3 lần Desktop, 09/12 (`testing/evidence/lighthouse-*.html`) | Phượng | Đã có |
+| E1 | Lighthouse trang đặt lịch | Phượng | Chưa đo |
 | U3 | Test case khả dụng TC-M1-05, TC-M2-03, TC-M7-09, TC-M9-04 và các quan sát khi chạy | Nam Anh | Đã có |
 | U4 | Giao diện khi chạy test; thư mục `application/language` | Nam Anh | Đã có |
 | E2, E3 | JMeter `testing/jmeter/availabilities-load.jmx`; `docker stats` | Phượng | Chưa đo |
@@ -89,9 +90,11 @@ Cơ chế chống đặt trùng của trang công khai hoạt động đúng v�
 | Chỉ số | Kết quả | Nguồn |
 | --- | --- | --- |
 | U1 Thời gian người mới đặt xong 1 lịch | Trung vị 135 giây, lâu nhất 200 giây (5 người, 09/12). Chỉ 1/5 người đặt đúng thẻ nhiệm vụ mà không cần trợ giúp; 2/5 đặt nhầm bác sĩ và loại khám; điểm SUS trung bình 68,5 | `testing/kha-dung/ket-qua-kha-dung-2026-12-09.md` |
-| U2 Lighthouse Accessibility | Chưa đo | Đầu việc 13 |
+| U2 Lighthouse Accessibility | 81/100 ở cả 6 lần đo (3 Mobile, 3 Desktop), 09/12 | `testing/evidence/lighthouse-mobile-run1..3.html`, `lighthouse-desktop-run1..3.html` |
 | U3 Thông báo lỗi rõ ràng | Không có ở nhiều chỗ: form đặt lịch chỉ tô đỏ ô sai, không có dòng chữ nào (TC-M1-05, BUG-05; TC-M9-04); hủy lịch bỏ trống lý do chỉ tô đỏ (TC-M2-03, BUG-07); dữ liệu đăng nhập sai định dạng hiện hộp thoại lỗi chung (TC-M7-09, -10, BUG-01); thông báo khóa đăng nhập không nêu thời gian chờ (TC-M7-13, BUG-02); đặt lịch khi đã tắt đặt lịch chỉ báo "An Error Was Encountered" (TC-M9-03) | Kết quả chạy 04–05/12 |
 | U4 Giao diện tiếng Việt | Không có. Khi chạy, toàn bộ trang đặt lịch, email và trang quản trị hiển thị tiếng Anh. Thư mục `application/language/` có 43 ngôn ngữ, không có tiếng Việt (dự đoán từ code) | TC-M1-01 và các case khác |
+
+Điểm U2 lấy từ 6 báo cáo Lighthouse 13.5.0 do Phượng chạy ngày 09/12/2026 (21:21–21:25) trên trang đặt lịch `http://localhost:8888/` của môi trường Docker (Lighthouse là công cụ ngoài bài giảng, giảng viên đồng ý 03/12). Cả 6 lần đều cho 81/100, chỉ vừa qua ngưỡng 80. Lighthouse báo 3 mục không đạt, giống nhau ở cả 6 lần: (1) màu chữ và màu nền không đủ độ tương phản (`color-contrast`); (2) thẻ `<meta name="viewport">` dùng `user-scalable="no"` hoặc `maximum-scale` nhỏ hơn 5, nên người nhìn kém không phóng to được trang trên điện thoại (`meta-viewport`); (3) trang không có vùng nội dung chính `<main>` cho trình đọc màn hình (`landmark-one-main`). Lighthouse chỉ kiểm tra tự động một phần tiêu chí tiếp cận, nên điểm này không thay cho kiểm tra thủ công với trình đọc màn hình.
 
 Thử nghiệm khả dụng ngày 09/12 với 5 người chưa từng dùng hệ thống (20–36 tuổi, 3 người ít dùng tiếng Anh), nhiệm vụ đặt Khám tổng quát với BS. An vào 15/12 theo giờ ghi trên thẻ:
 
@@ -134,7 +137,7 @@ Bảng 3.5. Đánh giá 4 đặc tính chất lượng theo ISO 9126 (cập nh�
 | Tính khả dụng | Usability | U1 Thời gian người mới đặt lịch | ≤ 3 phút | Trung vị 135 giây, lớn nhất 200 giây | Đạt |
 | | | U1b Tỉ lệ đặt đúng, không trợ giúp (bổ sung) | 5/5 | 1/5 | Không đạt |
 | | | U1c Điểm SUS trung bình (bổ sung) | ≥ 68 | 68,5 | Đạt sát ngưỡng |
-| | | U2 Lighthouse Accessibility | ≥ 80 | Chưa đo | |
+| | | U2 Lighthouse Accessibility | ≥ 80 | 81 (6/6 lần đo) | Đạt sát ngưỡng |
 | | | U3 Thông báo lỗi rõ ràng | Có | Thiếu ở 5 tình huống (BUG-01, 02, 05, 07; TC-M9-03) | Không đạt |
 | | | U4 Giao diện tiếng Việt | Có | Không có | Không đạt |
 | Tính hiệu quả | Performance efficiency | E1 Thời gian tải trang đặt lịch | ≤ 3 s | Chưa đo | |
@@ -145,7 +148,7 @@ Kết luận sơ bộ (sẽ chốt khi đủ số đo):
 
 - **Tính chức năng: Không đạt.** Cả ba chỉ số dưới ngưỡng. Nghiệp vụ quản trị (M3–M5, M9) chính xác; lỗi nằm ở bảo vệ hồ sơ bệnh nhân, kiểm tra trùng lịch và cơ chế đăng nhập.
 - **Tính tin cậy: Không đạt.** Phục hồi đạt (R1 100%), nhưng R2 và R3 không đạt: dữ liệu sai làm máy chủ trả lỗi 500, và đặt đồng thời tạo được lịch trùng cho cùng bác sĩ (race condition), ngoài ra REST API bỏ qua kiểm tra trùng lịch.
-- **Tính khả dụng: Không đạt.** Người mới đặt lịch đủ nhanh (trung vị 135 giây) và chấm SUS 68,5, nhưng chỉ 1/5 người đặt đúng lịch mà không cần trợ giúp, 2/5 đặt nhầm bác sĩ và loại khám mà không nhận ra; U3, U4 không đạt; U2 chờ đo. Với phòng khám Việt Nam, thiếu tiếng Việt và ô múi giờ khó hiểu (4/5 người vướng) là hai rào cản lớn nhất.
+- **Tính khả dụng: Không đạt.** Người mới đặt lịch đủ nhanh (trung vị 135 giây) và chấm SUS 68,5, nhưng chỉ 1/5 người đặt đúng lịch mà không cần trợ giúp, 2/5 đặt nhầm bác sĩ và loại khám mà không nhận ra; U2 đạt sát ngưỡng (81/100) nhưng còn 3 lỗi tiếp cận; U3, U4 không đạt. Với phòng khám Việt Nam, thiếu tiếng Việt và ô múi giờ khó hiểu (4/5 người vướng) là hai rào cản lớn nhất.
 - **Tính hiệu quả:** chưa kết luận.
 
 ## 3.7 Phân tích nguyên nhân gốc
@@ -156,7 +159,7 @@ Bảng 3.6. Nhóm nguyên nhân gốc
 
 | Nhóm nguyên nhân | Lỗi | Vị trí trong mã nguồn | Mức chắc chắn |
 | --- | --- | --- | --- |
-| A. Kiểm tra trùng lịch không thống nhất giữa các đường tạo lịch và không nguyên tử | BUG-06, BUG-13, BUG-15 | `application/controllers/Booking.php:504-505` chỉ chặn khi lịch cũ bao trọn lịch mới (`start_datetime **[CẦN BỔ SUNG: = start` và `end_datetime ]**= end`); `application/controllers/api/v1/Appointments_api_v1.php:208-223` gọi thẳng `appointments_model->save()`, không kiểm tra giờ trống; Calendar quản trị thì có kiểm tra `check_provider_conflict` (TC-M3-02 đạt); trang công khai kiểm tra ở `Booking.php:449` rồi lưu ở `:567` không có transaction hay khóa (BUG-15) | Dự đoán từ code, khớp kết quả chạy |
+| A. Kiểm tra trùng lịch không thống nhất giữa các đường tạo lịch và không nguyên tử | BUG-06, BUG-13, BUG-15 | `application/controllers/Booking.php:504-505` chỉ chặn khi lịch cũ bao trọn lịch mới (`start_datetime <= start_mới` và `end_datetime >= end_mới`); `application/controllers/api/v1/Appointments_api_v1.php:208-223` gọi thẳng `appointments_model->save()`, không kiểm tra giờ trống; Calendar quản trị thì có kiểm tra `check_provider_conflict` (TC-M3-02 đạt); trang công khai kiểm tra ở `Booking.php:449` rồi lưu ở `:567` không có transaction hay khóa (BUG-15) | Dự đoán từ code, khớp kết quả chạy |
 | B. Tìm bệnh nhân theo email rồi ghi đè | BUG-10, BUG-11 | `application/models/Customers_model.php:67-69` (`save()` tìm id theo email trước khi kiểm tra, nên bản ghi mới thành bản cập nhật); `application/controllers/Booking.php:498-499` tìm theo email rồi `:553` lưu họ tên, SĐT người đặt nhập vào hồ sơ cũ; trang quản trị gọi ở `application/controllers/Customers.php:276` | Dự đoán từ code, khớp kết quả chạy |
 | C. Quy tắc nghiệp vụ chỉ kiểm ở trình duyệt hoặc chỉ ở một bước | BUG-07, BUG-12, BUG-14 | SĐT chỉ kiểm định dạng ở `assets/js/pages/booking.js:713-716`, server `Customers_model.php:105-128` chỉ kiểm có nhập; lý do hủy so `=== ''` ở `booking.js:585`, server `Booking_cancellation.php:75` kiểm `empty()` trước khi `trim` ở `:83`; giới hạn 30 phút chỉ kiểm khi mở trang đổi lịch (`Booking.php:184`, `:242-250`), hàm hủy `Booking_cancellation.php:49-148` không kiểm | Dự đoán từ code, khớp kết quả chạy |
 | D. Cơ chế xác thực chỉ dựa trên IP, thiếu trạng thái tài khoản | BUG-03, BUG-04, BUG-08, BUG-09 | Giới hạn đăng nhập theo khóa cache `login_attempts_<ip>` (`application/controllers/Login.php:207`, `:218-248`); CSDL không có cột trạng thái khóa tài khoản (migration 001, dòng 323-382); Basic Auth API kiểm tra ở `application/libraries/Api.php:77-90` không qua bộ đếm; tạo tài khoản không kiểm định dạng tên (`Secretaries_model.php:140`) trong khi đăng nhập chỉ nhận `[a-zA-Z0-9_@.-]` (`Login.php:137`) | Dự đoán từ code, khớp kết quả chạy |

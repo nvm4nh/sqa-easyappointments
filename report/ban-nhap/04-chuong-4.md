@@ -82,7 +82,19 @@ Nhóm dùng GitHub Issues của repo riêng tư `nvm4nh/sqa-easyappointments` l�
 - **Milestone** theo giai đoạn, **issue task** giao việc cho từng người (#1–#13).
 - Vòng đời: New → Confirmed (trưởng nhóm chốt mức độ, đặc tính) → phân tích nguyên nhân gốc → Retested → giữ mở với ghi chú "đã xác nhận, chưa sửa" vì nhóm không sửa mã nguồn.
 
-**[CẦN BỔ SUNG: Chèn Hình 4.x: ảnh danh sách issue lọc nhãn `bug` (`testing/evidence/T2.4_1.png`), ảnh milestone (`T2.4_2.png`), ảnh một issue đầy đủ trường (`T2.4_3.png`).]**
+Hình 4.2 là danh sách 16 issue lỗi lọc theo nhãn `bug`, mỗi issue có nhãn mức độ, đặc tính và người phụ trách. Hình 4.3 là hai milestone dùng để theo dõi tiến độ. Hình 4.4 là một bug report đầy đủ trường theo mẫu (BUG-11, mức Critical). Ba ảnh chụp ngày 10/12/2026.
+
+![](../../testing/evidence/T2.4_1_bug-issues.png){width=15.5cm}
+
+Hình 4.2. Danh sách 16 lỗi trên GitHub Issues, lọc nhãn `bug` (`testing/evidence/T2.4_1_bug-issues.png`)
+
+![](../../testing/evidence/T2.4_2_milestone.png){width=15.5cm}
+
+Hình 4.3. Milestone "QC đăng nhập" và "Nộp đồ án 10/12" (`testing/evidence/T2.4_2_milestone.png`)
+
+![](../../testing/evidence/T2.4_3_issue-40.png){width=12cm}
+
+Hình 4.4. Bug report BUG-11 (issue #40) đủ các trường của mẫu (`testing/evidence/T2.4_3_issue-40.png`)
 
 ### 4.7.2 Danh sách lỗi
 
@@ -107,7 +119,7 @@ Bảng 4.3. 16 lỗi phát hiện
 | BUG-15 | #49 | Đo tin cậy R3 | Đặt đồng thời từ 3 trình duyệt tạo được 2 lịch cùng khung giờ của một bác sĩ (race condition) | Major | Tin cậy |
 | BUG-16 | #50 | Đo tin cậy R2 | API trả HTTP 500 với body không phải JSON và tham số API giờ trống sai; lộ lỗi SQL | Minor | Tin cậy |
 
-Nguyên nhân gốc của từng lỗi được phân tích ở mục 3.7. Kiểm thử lại (tái hiện) 16 lỗi trên môi trường sạch: **[CẦN BỔ SUNG: điền ngày và kết quả sau đầu việc 9]**.
+Nguyên nhân gốc của từng lỗi được phân tích ở mục 3.7. Kiểm thử lại (tái hiện) 16 lỗi trên môi trường sạch ngày 10/12/2026 (10:17–10:30): nhóm dựng một bản cài Easy!Appointments 1.6.1 mới từ `env/` với CSDL rỗng, nhập lại dữ liệu mẫu bằng `seed-data.php`, rồi chạy lại các bước tái hiện của từng lỗi bằng script Playwright (`testing/evidence/kiem-thu-lai/`). Kết quả: **16/16 lỗi tái hiện được**. 15 lỗi tái hiện ngay ở lần chạy đầu. BUG-15 (tranh chấp khi đặt đồng thời) tái hiện 1/10 lần thử (lần 8: hai trình duyệt cùng nhận HTTP 200, tạo 2 lịch trùng giờ của BS. An), so với 2/3 lần ngày 09/12; điều này khớp với bản chất lỗi phụ thuộc thời điểm. Ba lỗi đổi cách tái hiện cho phù hợp thời gian: BUG-04 tạo tài khoản qua REST API thay cho form, BUG-02 kiểm tra việc gia hạn khóa qua file bộ đếm sau 65 giây thay cho chờ 4 phút, BUG-14 dùng lịch tạo qua API trong giờ làm thay cho ngoại lệ giờ làm buổi tối. Chi tiết từng lỗi ở `testing/evidence/kiem-thu-lai/ket-qua-kiem-thu-lai-2026-12-10.md`. Vì nhóm không sửa mã nguồn, các issue được giữ mở với trạng thái "đã kiểm thử lại 10/12, chưa sửa".
 
 ## 4.8 Tình huống kiểm soát chất lượng chức năng đăng nhập
 

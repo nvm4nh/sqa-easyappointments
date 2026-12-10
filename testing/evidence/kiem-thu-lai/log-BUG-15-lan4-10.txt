@@ -1,0 +1,190 @@
+10:26:08 ===== R3 lan 4: Kham tong quat, BS. An, 2026-12-17 9:00 am, 3 trinh duyet Chromium doc lap =====
+10:26:11 timezone mac dinh tren trang: UTC
+10:26:13 da chon Asia/Ho_Chi_Minh
+10:26:14 TD1 co 9:00 am? True
+10:26:16 TD1 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 17/12/2026 9:00 am 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 1 dongthoi41@test.
+10:26:19 timezone mac dinh tren trang: UTC
+10:26:21 da chon Asia/Ho_Chi_Minh
+10:26:22 TD2 co 9:00 am? True
+10:26:24 TD2 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 17/12/2026 9:00 am 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 2 dongthoi42@test.
+10:26:27 timezone mac dinh tren trang: UTC
+10:26:29 da chon Asia/Ho_Chi_Minh
+10:26:30 TD3 co 9:00 am? True
+10:26:32 TD3 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 17/12/2026 9:00 am 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 3 dongthoi43@test.
+10:26:32 Thoi diem bam Confirm (giay so voi lan bam dau): [0.03, 0.065, 0.102]
+10:26:38 TD1 register HTTP 200 (phan hoi sau 0.37 s): "KHONG DOC DUOC BODY: Response.text: Protocol error (Network.getResponseBody): No resource with given identifier found\nRes"
+10:26:38 TD1 URL: http://localhost:8888/index.php/booking_confirmation/of/PYqws1bLhZ2C
+10:26:38 TD1 XHR register (ghi trong trinh duyet): {"status":200,"body":"{\"appointment_id\":10,\"appointment_hash\":\"PYqws1bLhZ2C\"}"}
+10:26:38 shot BUG-15_lan4_td1
+10:26:38 TD2 register HTTP 500 (phan hoi sau 0.092 s): {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}
+10:26:38 TD2 URL: http://localhost:8888/
+10:26:38 TD2 XHR register (ghi trong trinh duyet): {"status":500,"body":"{\"success\":false,\"message\":\"The requested appointment is unfortunately not available. Please select a different hour for your appointment.\"}"}
+10:26:38 shot BUG-15_lan4_td2
+10:26:38 TD3 register HTTP 500 (phan hoi sau 0.16 s): {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}
+10:26:38 TD3 URL: http://localhost:8888/
+10:26:38 TD3 XHR register (ghi trong trinh duyet): {"status":500,"body":"{\"success\":false,\"message\":\"The requested appointment is unfortunately not available. Please select a different hour for your appointment.\"}"}
+10:26:38 shot BUG-15_lan4_td3
+10:26:40 DB lich BS. An 2026-12-17 9:00 am : 10	2026-12-17 09:00:00	2026-12-17 09:30:00	dongthoi41@test.local
+10:26:40 ===== R3 lan 5: Kham tong quat, BS. An, 2026-12-17 9:30 am, 3 trinh duyet Chromium doc lap =====
+10:26:43 timezone mac dinh tren trang: UTC
+10:26:45 da chon Asia/Ho_Chi_Minh
+10:26:46 TD1 co 9:30 am? True
+10:26:48 TD1 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 17/12/2026 9:30 am 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 1 dongthoi51@test.
+10:26:51 timezone mac dinh tren trang: UTC
+10:26:53 da chon Asia/Ho_Chi_Minh
+10:26:54 TD2 co 9:30 am? True
+10:26:56 TD2 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 17/12/2026 9:30 am 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 2 dongthoi52@test.
+10:26:59 timezone mac dinh tren trang: UTC
+10:27:01 da chon Asia/Ho_Chi_Minh
+10:27:02 TD3 co 9:30 am? True
+10:27:04 TD3 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 17/12/2026 9:30 am 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 3 dongthoi53@test.
+10:27:04 Thoi diem bam Confirm (giay so voi lan bam dau): [0.051, 0.09, 0.126]
+10:27:10 TD1 register HTTP 200 (phan hoi sau 0.354 s): "KHONG DOC DUOC BODY: Response.text: Protocol error (Network.getResponseBody): No resource with given identifier found\nRes"
+10:27:10 TD1 URL: http://localhost:8888/index.php/booking_confirmation/of/S1N8Jla7eutj
+10:27:10 TD1 XHR register (ghi trong trinh duyet): {"status":200,"body":"{\"appointment_id\":11,\"appointment_hash\":\"S1N8Jla7eutj\"}"}
+10:27:10 shot BUG-15_lan5_td1
+10:27:10 TD2 register HTTP 500 (phan hoi sau 0.116 s): {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}
+10:27:10 TD2 URL: http://localhost:8888/
+10:27:10 TD2 XHR register (ghi trong trinh duyet): {"status":500,"body":"{\"success\":false,\"message\":\"The requested appointment is unfortunately not available. Please select a different hour for your appointment.\"}"}
+10:27:10 shot BUG-15_lan5_td2
+10:27:10 TD3 register HTTP 500 (phan hoi sau 0.188 s): {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}
+10:27:10 TD3 URL: http://localhost:8888/
+10:27:10 TD3 XHR register (ghi trong trinh duyet): {"status":500,"body":"{\"success\":false,\"message\":\"The requested appointment is unfortunately not available. Please select a different hour for your appointment.\"}"}
+10:27:10 shot BUG-15_lan5_td3
+10:27:12 DB lich BS. An 2026-12-17 9:30 am : 10	2026-12-17 09:00:00	2026-12-17 09:30:00	dongthoi41@test.local | 11	2026-12-17 09:30:00	2026-12-17 10:00:00	dongthoi51@test.local
+10:27:12 ===== R3 lan 6: Kham tong quat, BS. An, 2026-12-17 10:00 am, 3 trinh duyet Chromium doc lap =====
+10:27:15 timezone mac dinh tren trang: UTC
+10:27:16 da chon Asia/Ho_Chi_Minh
+10:27:18 TD1 co 10:00 am? True
+10:27:20 TD1 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 17/12/2026 10:00 am 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 1 dongthoi61@test
+10:27:23 timezone mac dinh tren trang: UTC
+10:27:24 da chon Asia/Ho_Chi_Minh
+10:27:26 TD2 co 10:00 am? True
+10:27:28 TD2 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 17/12/2026 10:00 am 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 2 dongthoi62@test
+10:27:31 timezone mac dinh tren trang: UTC
+10:27:32 da chon Asia/Ho_Chi_Minh
+10:27:34 TD3 co 10:00 am? True
+10:27:36 TD3 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 17/12/2026 10:00 am 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 3 dongthoi63@test
+10:27:36 Thoi diem bam Confirm (giay so voi lan bam dau): [0.031, 0.068, 0.101]
+10:27:41 TD1 register HTTP 200 (phan hoi sau 0.364 s): "KHONG DOC DUOC BODY: Response.text: Protocol error (Network.getResponseBody): No resource with given identifier found\nRes"
+10:27:41 TD1 URL: http://localhost:8888/index.php/booking_confirmation/of/a5XOlmFkjRZp
+10:27:41 TD1 XHR register (ghi trong trinh duyet): {"status":200,"body":"{\"appointment_id\":12,\"appointment_hash\":\"a5XOlmFkjRZp\"}"}
+10:27:41 shot BUG-15_lan6_td1
+10:27:41 TD2 register HTTP 500 (phan hoi sau 0.087 s): {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}
+10:27:41 TD2 URL: http://localhost:8888/
+10:27:41 TD2 XHR register (ghi trong trinh duyet): {"status":500,"body":"{\"success\":false,\"message\":\"The requested appointment is unfortunately not available. Please select a different hour for your appointment.\"}"}
+10:27:41 shot BUG-15_lan6_td2
+10:27:41 TD3 register HTTP 500 (phan hoi sau 0.161 s): {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}
+10:27:41 TD3 URL: http://localhost:8888/
+10:27:41 TD3 XHR register (ghi trong trinh duyet): {"status":500,"body":"{\"success\":false,\"message\":\"The requested appointment is unfortunately not available. Please select a different hour for your appointment.\"}"}
+10:27:42 shot BUG-15_lan6_td3
+10:27:43 DB lich BS. An 2026-12-17 10:00 am : 10	2026-12-17 09:00:00	2026-12-17 09:30:00	dongthoi41@test.local | 11	2026-12-17 09:30:00	2026-12-17 10:00:00	dongthoi51@test.local | 12	2026-12-17 10:00:00	2026-12-17 10:30:00	dongthoi61@test.local
+10:27:43 ===== R3 lan 7: Kham tong quat, BS. An, 2026-12-17 10:30 am, 3 trinh duyet Chromium doc lap =====
+10:27:46 timezone mac dinh tren trang: UTC
+10:27:48 da chon Asia/Ho_Chi_Minh
+10:27:49 TD1 co 10:30 am? True
+10:27:51 TD1 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 17/12/2026 10:30 am 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 1 dongthoi71@test
+10:27:54 timezone mac dinh tren trang: UTC
+10:27:55 da chon Asia/Ho_Chi_Minh
+10:27:57 TD2 co 10:30 am? True
+10:27:59 TD2 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 17/12/2026 10:30 am 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 2 dongthoi72@test
+10:28:02 timezone mac dinh tren trang: UTC
+10:28:04 da chon Asia/Ho_Chi_Minh
+10:28:05 TD3 co 10:30 am? True
+10:28:07 TD3 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 17/12/2026 10:30 am 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 3 dongthoi73@test
+10:28:07 Thoi diem bam Confirm (giay so voi lan bam dau): [0.029, 0.065, 0.1]
+10:28:12 TD1 register HTTP 200 (phan hoi sau 0.361 s): "KHONG DOC DUOC BODY: Response.text: Protocol error (Network.getResponseBody): No resource with given identifier found\nRes"
+10:28:12 TD1 URL: http://localhost:8888/index.php/booking_confirmation/of/ehcgy08PiB6G
+10:28:12 TD1 XHR register (ghi trong trinh duyet): {"status":200,"body":"{\"appointment_id\":13,\"appointment_hash\":\"ehcgy08PiB6G\"}"}
+10:28:12 shot BUG-15_lan7_td1
+10:28:12 TD2 register HTTP 500 (phan hoi sau 0.091 s): {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}
+10:28:12 TD2 URL: http://localhost:8888/
+10:28:12 TD2 XHR register (ghi trong trinh duyet): {"status":500,"body":"{\"success\":false,\"message\":\"The requested appointment is unfortunately not available. Please select a different hour for your appointment.\"}"}
+10:28:13 shot BUG-15_lan7_td2
+10:28:13 TD3 register HTTP 500 (phan hoi sau 0.158 s): {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}
+10:28:13 TD3 URL: http://localhost:8888/
+10:28:13 TD3 XHR register (ghi trong trinh duyet): {"status":500,"body":"{\"success\":false,\"message\":\"The requested appointment is unfortunately not available. Please select a different hour for your appointment.\"}"}
+10:28:13 shot BUG-15_lan7_td3
+10:28:15 DB lich BS. An 2026-12-17 10:30 am : 10	2026-12-17 09:00:00	2026-12-17 09:30:00	dongthoi41@test.local | 11	2026-12-17 09:30:00	2026-12-17 10:00:00	dongthoi51@test.local | 12	2026-12-17 10:00:00	2026-12-17 10:30:00	dongthoi61@test.local | 13	2026-12-17 10:30:00	2026-12-17 11:00:00	dongthoi71@test.local
+10:28:15 ===== R3 lan 8: Kham tong quat, BS. An, 2026-12-17 2:00 pm, 3 trinh duyet Chromium doc lap =====
+10:28:17 timezone mac dinh tren trang: UTC
+10:28:19 da chon Asia/Ho_Chi_Minh
+10:28:20 TD1 co 2:00 pm? True
+10:28:22 TD1 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 17/12/2026 2:00 pm 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 1 dongthoi81@test.
+10:28:25 timezone mac dinh tren trang: UTC
+10:28:27 da chon Asia/Ho_Chi_Minh
+10:28:28 TD2 co 2:00 pm? True
+10:28:30 TD2 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 17/12/2026 2:00 pm 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 2 dongthoi82@test.
+10:28:33 timezone mac dinh tren trang: UTC
+10:28:35 da chon Asia/Ho_Chi_Minh
+10:28:36 TD3 co 2:00 pm? True
+10:28:38 TD3 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 17/12/2026 2:00 pm 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 3 dongthoi83@test.
+10:28:38 Thoi diem bam Confirm (giay so voi lan bam dau): [0.025, 0.057, 0.095]
+10:28:44 TD1 register HTTP 200 (phan hoi sau 0.357 s): "KHONG DOC DUOC BODY: Response.text: Protocol error (Network.getResponseBody): No resource with given identifier found\nRes"
+10:28:44 TD1 URL: http://localhost:8888/index.php/booking_confirmation/of/nTZfciMFDd7U
+10:28:44 TD1 XHR register (ghi trong trinh duyet): {"status":200,"body":"{\"appointment_id\":14,\"appointment_hash\":\"nTZfciMFDd7U\"}"}
+10:28:44 shot BUG-15_lan8_td1
+10:28:44 TD2 register HTTP 200 (phan hoi sau 0.368 s): "KHONG DOC DUOC BODY: Response.text: Protocol error (Network.getResponseBody): No resource with given identifier found\nRes"
+10:28:44 TD2 URL: http://localhost:8888/index.php/booking_confirmation/of/rFEtsGlA5QZ9
+10:28:44 TD2 XHR register (ghi trong trinh duyet): {"status":200,"body":"{\"appointment_id\":15,\"appointment_hash\":\"rFEtsGlA5QZ9\"}"}
+10:28:44 shot BUG-15_lan8_td2
+10:28:44 TD3 register HTTP 500 (phan hoi sau 0.155 s): {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}
+10:28:44 TD3 URL: http://localhost:8888/
+10:28:44 TD3 XHR register (ghi trong trinh duyet): {"status":500,"body":"{\"success\":false,\"message\":\"The requested appointment is unfortunately not available. Please select a different hour for your appointment.\"}"}
+10:28:44 shot BUG-15_lan8_td3
+10:28:46 DB lich BS. An 2026-12-17 2:00 pm : 10	2026-12-17 09:00:00	2026-12-17 09:30:00	dongthoi41@test.local | 11	2026-12-17 09:30:00	2026-12-17 10:00:00	dongthoi51@test.local | 12	2026-12-17 10:00:00	2026-12-17 10:30:00	dongthoi61@test.local | 13	2026-12-17 10:30:00	2026-12-17 11:00:00	dongthoi71@test.local | 14	2026-12-17 14:00:00	2026-12-17 14:30:00	dongthoi81@test.local | 15	2026-12-17 14:00:00	2026-12-17 14:30:00	dongthoi82@test.local
+10:28:46 ===== R3 lan 9: Kham tong quat, BS. An, 2026-12-17 2:30 pm, 3 trinh duyet Chromium doc lap =====
+10:28:49 timezone mac dinh tren trang: UTC
+10:28:50 da chon Asia/Ho_Chi_Minh
+10:28:51 TD1 co 2:30 pm? True
+10:28:54 TD1 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 17/12/2026 2:30 pm 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 1 dongthoi91@test.
+10:28:57 timezone mac dinh tren trang: UTC
+10:28:58 da chon Asia/Ho_Chi_Minh
+10:28:59 TD2 co 2:30 pm? True
+10:29:02 TD2 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 17/12/2026 2:30 pm 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 2 dongthoi92@test.
+10:29:05 timezone mac dinh tren trang: UTC
+10:29:06 da chon Asia/Ho_Chi_Minh
+10:29:07 TD3 co 2:30 pm? True
+10:29:10 TD3 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 17/12/2026 2:30 pm 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 3 dongthoi93@test.
+10:29:10 Thoi diem bam Confirm (giay so voi lan bam dau): [0.02, 0.055, 0.096]
+10:29:15 TD1 register HTTP 200 (phan hoi sau 0.318 s): "KHONG DOC DUOC BODY: Response.text: Protocol error (Network.getResponseBody): No resource with given identifier found\nRes"
+10:29:15 TD1 URL: http://localhost:8888/index.php/booking_confirmation/of/x1k6KNqVSOhM
+10:29:15 TD1 XHR register (ghi trong trinh duyet): {"status":200,"body":"{\"appointment_id\":16,\"appointment_hash\":\"x1k6KNqVSOhM\"}"}
+10:29:15 shot BUG-15_lan9_td1
+10:29:15 TD2 register HTTP 500 (phan hoi sau 0.082 s): {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}
+10:29:15 TD2 URL: http://localhost:8888/
+10:29:15 TD2 XHR register (ghi trong trinh duyet): {"status":500,"body":"{\"success\":false,\"message\":\"The requested appointment is unfortunately not available. Please select a different hour for your appointment.\"}"}
+10:29:15 shot BUG-15_lan9_td2
+10:29:15 TD3 register HTTP 500 (phan hoi sau 0.154 s): {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}
+10:29:15 TD3 URL: http://localhost:8888/
+10:29:15 TD3 XHR register (ghi trong trinh duyet): {"status":500,"body":"{\"success\":false,\"message\":\"The requested appointment is unfortunately not available. Please select a different hour for your appointment.\"}"}
+10:29:16 shot BUG-15_lan9_td3
+10:29:17 DB lich BS. An 2026-12-17 2:30 pm : 10	2026-12-17 09:00:00	2026-12-17 09:30:00	dongthoi41@test.local | 11	2026-12-17 09:30:00	2026-12-17 10:00:00	dongthoi51@test.local | 12	2026-12-17 10:00:00	2026-12-17 10:30:00	dongthoi61@test.local | 13	2026-12-17 10:30:00	2026-12-17 11:00:00	dongthoi71@test.local | 14	2026-12-17 14:00:00	2026-12-17 14:30:00	dongthoi81@test.local | 15	2026-12-17 14:00:00	2026-12-17 14:30:00	dongthoi82@test.local | 16	2026-12-17 14:30:00	2026-12-17 15:00:00	dongthoi91@test.local
+10:29:17 ===== R3 lan 10: Kham tong quat, BS. An, 2026-12-17 3:00 pm, 3 trinh duyet Chromium doc lap =====
+10:29:20 timezone mac dinh tren trang: UTC
+10:29:22 da chon Asia/Ho_Chi_Minh
+10:29:23 TD1 co 3:00 pm? True
+10:29:25 TD1 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 17/12/2026 3:00 pm 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 1 dongthoi101@test
+10:29:28 timezone mac dinh tren trang: UTC
+10:29:29 da chon Asia/Ho_Chi_Minh
+10:29:31 TD2 co 3:00 pm? True
+10:29:33 TD2 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 17/12/2026 3:00 pm 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 2 dongthoi102@test
+10:29:36 timezone mac dinh tren trang: UTC
+10:29:37 da chon Asia/Ho_Chi_Minh
+10:29:39 TD3 co 3:00 pm? True
+10:29:41 TD3 buoc xac nhan: Appointment Confirmation Khám tổng quát An Nguyễn Văn 17/12/2026 3:00 pm 30 Minutes Ho Chi Minh (+07:00) 200000.00 VND Contact Info Dong Thoi 3 dongthoi103@test
+10:29:41 Thoi diem bam Confirm (giay so voi lan bam dau): [0.021, 0.058, 0.097]
+10:29:46 TD1 register HTTP 200 (phan hoi sau 0.345 s): "KHONG DOC DUOC BODY: Response.text: Protocol error (Network.getResponseBody): No resource with given identifier found\nRes"
+10:29:46 TD1 URL: http://localhost:8888/index.php/booking_confirmation/of/GtBAUwIWNf23
+10:29:46 TD1 XHR register (ghi trong trinh duyet): {"status":200,"body":"{\"appointment_id\":17,\"appointment_hash\":\"GtBAUwIWNf23\"}"}
+10:29:46 shot BUG-15_lan10_td1
+10:29:46 TD2 register HTTP 500 (phan hoi sau 0.078 s): {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}
+10:29:46 TD2 URL: http://localhost:8888/
+10:29:46 TD2 XHR register (ghi trong trinh duyet): {"status":500,"body":"{\"success\":false,\"message\":\"The requested appointment is unfortunately not available. Please select a different hour for your appointment.\"}"}
+10:29:46 shot BUG-15_lan10_td2
+10:29:47 TD3 register HTTP 500 (phan hoi sau 0.15 s): {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}
+10:29:47 TD3 URL: http://localhost:8888/
+10:29:47 TD3 XHR register (ghi trong trinh duyet): {"status":500,"body":"{\"success\":false,\"message\":\"The requested appointment is unfortunately not available. Please select a different hour for your appointment.\"}"}
+10:29:47 shot BUG-15_lan10_td3
+10:29:48 DB lich BS. An 2026-12-17 3:00 pm : 10	2026-12-17 09:00:00	2026-12-17 09:30:00	dongthoi41@test.local | 11	2026-12-17 09:30:00	2026-12-17 10:00:00	dongthoi51@test.local | 12	2026-12-17 10:00:00	2026-12-17 10:30:00	dongthoi61@test.local | 13	2026-12-17 10:30:00	2026-12-17 11:00:00	dongthoi71@test.local | 14	2026-12-17 14:00:00	2026-12-17 14:30:00	dongthoi81@test.local | 15	2026-12-17 14:00:00	2026-12-17 14:30:00	dongthoi82@test.local | 16	2026-12-17 14:30:00	2026-12-17 15:00:00	dongthoi91@test.local | 17	2026-12-17 15:00:00	2026-12-17 15:30:00	dongthoi101@test.local
+[[4, "9:00 am", 1, 200, "KHONG DOC DUOC BODY: Response.text: Protocol error (Network.getResponseBody): No resource with given identifier found\nRes", 0.37], [4, "9:00 am", 2, 500, {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}, 0.092], [4, "9:00 am", 3, 500, {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}, 0.16], [5, "9:30 am", 1, 200, "KHONG DOC DUOC BODY: Response.text: Protocol error (Network.getResponseBody): No resource with given identifier found\nRes", 0.354], [5, "9:30 am", 2, 500, {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}, 0.116], [5, "9:30 am", 3, 500, {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}, 0.188], [6, "10:00 am", 1, 200, "KHONG DOC DUOC BODY: Response.text: Protocol error (Network.getResponseBody): No resource with given identifier found\nRes", 0.364], [6, "10:00 am", 2, 500, {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}, 0.087], [6, "10:00 am", 3, 500, {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}, 0.161], [7, "10:30 am", 1, 200, "KHONG DOC DUOC BODY: Response.text: Protocol error (Network.getResponseBody): No resource with given identifier found\nRes", 0.361], [7, "10:30 am", 2, 500, {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}, 0.091], [7, "10:30 am", 3, 500, {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}, 0.158], [8, "2:00 pm", 1, 200, "KHONG DOC DUOC BODY: Response.text: Protocol error (Network.getResponseBody): No resource with given identifier found\nRes", 0.357], [8, "2:00 pm", 2, 200, "KHONG DOC DUOC BODY: Response.text: Protocol error (Network.getResponseBody): No resource with given identifier found\nRes", 0.368], [8, "2:00 pm", 3, 500, {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}, 0.155], [9, "2:30 pm", 1, 200, "KHONG DOC DUOC BODY: Response.text: Protocol error (Network.getResponseBody): No resource with given identifier found\nRes", 0.318], [9, "2:30 pm", 2, 500, {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}, 0.082], [9, "2:30 pm", 3, 500, {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}, 0.154], [10, "3:00 pm", 1, 200, "KHONG DOC DUOC BODY: Response.text: Protocol error (Network.getResponseBody): No resource with given identifier found\nRes", 0.345], [10, "3:00 pm", 2, 500, {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}, 0.078], [10, "3:00 pm", 3, 500, {"success": false, "message": "The requested appointment is unfortunately not available. Please select a different hour for your appointment."}, 0.15]]
