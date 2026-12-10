@@ -76,14 +76,14 @@ Bảng 1.3. Các dịch vụ trong môi trường kiểm thử `env/`
 
 ### 1.2.1 Chất lượng phần mềm
 
-Theo bài giảng, chất lượng của một sản phẩm là mức độ sản phẩm đạt được các đặc trưng hay thuộc tính mong muốn, thể hiện qua sự phù hợp với đặc tả. Với phần mềm, chất lượng được nhìn ở hai mặt: **phù hợp với yêu cầu** (mọi sai lệch so với yêu cầu đã nêu là lỗi; sản phẩm chất lượng tốt chứa ít lỗi) và **phù hợp với kỳ vọng của người dùng** (dễ sử dụng, đáp ứng nhu cầu thực). Bài giảng dẫn định nghĩa gắn với ISO 9126: phần mềm chất lượng là phần mềm có số lỗi chấp nhận được, được phân phối đúng thời hạn và trong ngân sách, đáp ứng yêu cầu và/hoặc kỳ vọng, và có thể duy trì được (Nguyễn Quốc Hùng, 2026; Galin, 2004).
+Nhóm hiểu chất lượng phần mềm theo hai góc nhìn được nêu trong học phần (Nguyễn Quốc Hùng, 2026; Galin, 2004). Góc nhìn thứ nhất xuất phát từ đặc tả: một hệ thống đặt lịch khám có chất lượng khi hành vi của nó khớp với các quy tắc đã ghi ra, và mỗi chỗ lệch khỏi quy tắc được coi là một lỗi. Góc nhìn thứ hai xuất phát từ người dùng: bệnh nhân và lễ tân phải dùng được hệ thống một cách thuận tiện, kể cả khi đặc tả không nói gì về điều đó. Trong đồ án, góc nhìn thứ nhất được đo bằng test case và bug report; góc nhìn thứ hai được đo bằng thử nghiệm khả dụng với người dùng mới. Ngoài hai góc nhìn này, chất lượng còn gắn với các ràng buộc của dự án như số lỗi ở mức chấp nhận được, thời hạn, chi phí và khả năng duy trì về sau.
 
-Bài giảng cũng phân biệt chuỗi khái niệm về lỗi, được nhóm dùng thống nhất trong báo cáo:
+Báo cáo dùng thống nhất bốn thuật ngữ về lỗi theo bài giảng và bảng thuật ngữ ISTQB (International Software Testing Qualifications Board, n.d.):
 
-- **Lỗi của con người (error, mistake)**: người phát triển hiểu sai hoặc viết sai.
-- **Khiếm khuyết (fault, bug)**: hệ quả của lỗi con người nằm trong mã, tài liệu hoặc cấu hình (thừa hoặc thiếu). Ví dụ trong đồ án: điều kiện kiểm tra trùng lịch chỉ bắt trường hợp bao trọn (`application/controllers/Booking.php:504-505`, nguyên nhân của BUG-06).
-- **Hỏng hóc (failure)**: khi mã có khiếm khuyết được thực thi, hệ thống làm sai so với mong đợi. Ví dụ: cùng một bệnh nhân đặt được 2 lịch chồng giờ (TC-M1-07 không đạt).
-- **Sự cố (incident)**: hệ quả không mong đợi người dùng gặp phải.
+- **Lỗi của con người (error, mistake)**: một quyết định sai của người làm ra phần mềm, chẳng hạn hiểu nhầm yêu cầu.
+- **Khiếm khuyết (fault, bug)**: dấu vết của quyết định sai đó trong sản phẩm, có thể là một dòng mã, một mục cấu hình hay một đoạn tài liệu bị thiếu hoặc thừa. Ví dụ trong đồ án: điều kiện kiểm tra trùng lịch chỉ bắt trường hợp bao trọn (`application/controllers/Booking.php:504-505`, nguyên nhân của BUG-06).
+- **Hỏng hóc (failure)**: hành vi sai mà người dùng hoặc tester quan sát được khi đoạn mã có khiếm khuyết chạy. Ví dụ: cùng một bệnh nhân đặt được 2 lịch chồng giờ (TC-M1-07 không đạt).
+- **Sự cố (incident)**: sự việc ngoài mong đợi được ghi nhận lại để điều tra, chưa chắc đã do khiếm khuyết của phần mềm.
 
 Kiểm thử phát hiện hỏng hóc; phân tích nguyên nhân gốc (mục 3.7) lần ngược từ hỏng hóc về khiếm khuyết trong mã.
 
@@ -95,36 +95,36 @@ Bảng 1.4. Phân biệt SQA và SQC theo bài giảng
 | --- | --- | --- |
 | Đối tượng | Quy trình (process) | Sản phẩm (product) |
 | Tính chất | Phòng ngừa lỗi | Phát hiện lỗi |
-| Nhiệm vụ chính | Giám sát để các tiêu chuẩn, quy trình được định nghĩa và tuân thủ; bảo đảm yêu cầu được xem xét kỹ và mọi người hiểu giống nhau; tài liệu được kiểm tra trước khi giao | Khảo sát, chạy thử để phần mềm thỏa mãn yêu cầu chức năng và vận hành; báo cáo lỗi để sửa; theo dõi quá trình sửa lỗi; báo cáo kết quả kiểm thử |
+| Câu hỏi trả lời | Nhóm có đang làm đúng cách không: quy trình đã được viết ra chưa, có được làm theo không, yêu cầu có được mọi người hiểu như nhau không | Sản phẩm có đúng không: hệ thống chạy thật có cho kết quả như yêu cầu không, lỗi nào còn tồn tại và đã được sửa chưa |
 | Hoạt động điển hình | Lập kế hoạch chất lượng, rà soát (review), checklist, quy trình và biểu mẫu, phân tích tĩnh, đo lường | Lập kế hoạch kiểm thử, viết test case, chuẩn bị môi trường và dữ liệu, thực thi, mô tả lỗi, kiểm thử lại |
 | Áp dụng trong đồ án | Kế hoạch QA/QC (Chương 2), rà soát chéo test case, rà soát mã nguồn và PHPStan, quy trình QT-DN và biểu mẫu BM-01 đến BM-04 (mục 4.8) | Chạy 59 test case, đo 4 đặc tính, ghi 16 lỗi trên GitHub Issues, kiểm thử lại, Selenium (Chương 3, 4) |
 
-Bài giảng chương 2 trình bày hệ thống các thành phần SQA theo sáu tầng: (1) thành phần trước dự án (đánh giá hợp đồng, kế hoạch phát triển và kế hoạch chất lượng); (2) thành phần trong vòng đời dự án (rà soát, ý kiến chuyên gia, kiểm thử, bảo trì); (3) hạ tầng phòng ngừa và cải thiện lỗi (thủ tục và hướng dẫn công việc, mẫu và checklist, đào tạo, hành động phòng ngừa và khắc phục, quản lý cấu hình, kiểm soát tài liệu); (4) thành phần quản lý SQA (kiểm soát tiến độ, chỉ số chất lượng, chi phí chất lượng); (5) tiêu chuẩn, chứng nhận và đánh giá; (6) tổ chức và con người. Kế hoạch chất lượng phải nêu mục tiêu chất lượng, tiêu chí bắt đầu và kết thúc giai đoạn, danh sách các hoạt động rà soát, kiểm tra, xác minh và thẩm định theo lịch. Đồ án áp dụng các thành phần (1)–(4) ở quy mô nhóm 3 người: kế hoạch chất lượng ở mục 2.4, quy trình và biểu mẫu ở mục 4.8, chỉ số chất lượng ở Bảng 2.3, quản lý cấu hình bằng Git và kiểm soát tài liệu bằng repo GitHub.
+Theo cách phân loại của Galin (2004) được dùng trong bài giảng chương 2, một hệ thống SQA đầy đủ có sáu nhóm thành phần, đi từ trước khi dự án bắt đầu (xem xét hợp đồng, lập kế hoạch) tới trong suốt vòng đời (rà soát, kiểm thử, bảo trì), qua hạ tầng phòng ngừa lỗi (quy trình, biểu mẫu, checklist, quản lý cấu hình), phần quản lý (tiến độ, chỉ số, chi phí chất lượng), tiêu chuẩn và chứng nhận, cho tới con người và tổ chức. Với một nhóm sinh viên kiểm thử một phần mềm có sẵn, phần có ý nghĩa nhất là bản kế hoạch chất lượng: nó phải nói rõ nhóm muốn đạt mức chất lượng nào, khi nào một giai đoạn được coi là bắt đầu và kết thúc, và lịch các lần rà soát, kiểm thử. Đồ án áp dụng các thành phần (1)–(4) ở quy mô nhóm 3 người: kế hoạch chất lượng ở mục 2.4, quy trình và biểu mẫu ở mục 4.8, chỉ số chất lượng ở Bảng 2.3, quản lý cấu hình bằng Git và kiểm soát tài liệu bằng repo GitHub.
 
-Bài giảng chương 3 phân biệt ba khía cạnh sát hạch chất lượng sản phẩm: **xác minh** (verification: sản phẩm của một pha có thỏa điều kiện đặt ra khi bắt đầu pha đó không), **xác nhận / thẩm định** (validation: hệ thống có thỏa yêu cầu đã đặc tả không) và **trình độ chuyên môn** (qualification: có phù hợp để sử dụng không). Trong đồ án, rà soát mã và rà soát chéo test case là hoạt động xác minh; chạy test case và thử nghiệm khả dụng với người dùng thật là hoạt động thẩm định. Rà soát (review) nhằm phát hiện lỗi phân tích, thiết kế, xác định rủi ro mới và sai lệch so với quy ước; nhóm dùng hình thức rà soát ngang hàng (peer review) cho test case ngày 03/12.
+Bài giảng chương 3 tách việc đánh giá sản phẩm thành ba câu hỏi. **Xác minh** (verification) hỏi đầu ra của từng giai đoạn có khớp với điều kiện đã đặt ra cho giai đoạn đó không. **Thẩm định** (validation) hỏi hệ thống hoàn chỉnh có đáp ứng yêu cầu đã đặc tả không. **Đánh giá mức phù hợp** (qualification) hỏi hệ thống có dùng được trong bối cảnh thật không. Trong đồ án, rà soát mã và rà soát chéo test case là hoạt động xác minh; chạy test case và thử nghiệm khả dụng với người dùng thật là hoạt động thẩm định. Rà soát (review) là cách tìm lỗi mà không cần chạy chương trình, bằng cách để người khác đọc sản phẩm; nhóm áp dụng rà soát ngang hàng (peer review) khi các thành viên đọc chéo test case của nhau ngày 03/12.
 
 ### 1.2.3 Mô hình chất lượng ISO 9126
 
-ISO 9126 (ISO/IEC 9126-1:2001) chia chất lượng sản phẩm phần mềm thành 6 đặc tính, mỗi đặc tính có các đặc tính con. Bảng 1.5 tóm tắt theo bài giảng, kèm tên tương ứng trong ISO/IEC 25010:2011, mô hình thay thế ISO 9126.
+Mô hình ISO/IEC 9126-1:2001 mô tả chất lượng sản phẩm phần mềm bằng 6 đặc tính, mỗi đặc tính lại chia thành các đặc tính con. Bảng 1.5 diễn giải từng đặc tính theo cách nhóm áp dụng cho hệ thống đặt lịch khám, kèm tên tương ứng trong ISO/IEC 25010:2011, tiêu chuẩn kế thừa ISO 9126.
 
 Bảng 1.5. Sáu đặc tính chất lượng của ISO 9126
 
-| Đặc tính (ISO 9126) | Định nghĩa theo bài giảng | Đặc tính con | Tương ứng ISO/IEC 25010 | Dùng trong đồ án |
+| Đặc tính (ISO 9126) | Câu hỏi đánh giá (nhóm diễn giải) | Đặc tính con | Tương ứng ISO/IEC 25010 | Dùng trong đồ án |
 | --- | --- | --- | --- | --- |
-| Tính chức năng (Functionality) | Khả năng cung cấp các chức năng đáp ứng nhu cầu khi làm việc trong điều kiện cụ thể | Phù hợp, Chính xác, Khả năng tương tác, Bảo mật / an toàn | Functional suitability; Security; Compatibility (tương tác) | Có (F1–F3) |
-| Tính tin cậy (Reliability) | Khả năng hoạt động ổn định trong điều kiện cụ thể | Hoàn thiện, Chịu lỗi, Phục hồi | Reliability (Maturity, Fault tolerance, Recoverability) | Có (R1–R3) |
-| Tính khả dụng (Usability) | Khả năng được hiểu, học, sử dụng và hấp dẫn người dùng | Dễ hiểu, Dễ học, Dễ vận hành, Hấp dẫn | Usability / Interaction capability | Có (U1–U4) |
-| Tính hiệu quả (Efficiency) | Khả năng hoạt động hợp lý tương ứng với lượng tài nguyên sử dụng | Đáp ứng thời gian, Sử dụng tài nguyên | Performance efficiency | Có (E1–E3) |
-| Khả năng bảo trì (Maintainability) | Khả năng được chỉnh sửa: sửa lỗi, cải tiến, thích nghi | Phân tích được, Thay đổi được, Ổn định, Kiểm thử được | Maintainability | Không đo; chỉ ghi nhận SA-12 (mục 4.8) |
-| Tính khả chuyển (Portability) | Khả năng chuyển từ môi trường này sang môi trường khác | Thích nghi, Cài đặt được, Cùng tồn tại, Thay thế được | Portability / Flexibility | Không đo |
+| Tính chức năng (Functionality) | Hệ thống có làm đúng và đủ những việc người dùng cần, và chỉ cho đúng người truy cập dữ liệu | Phù hợp, Chính xác, Khả năng tương tác, Bảo mật / an toàn | Functional suitability; Security; Compatibility (tương tác) | Có (F1–F3) |
+| Tính tin cậy (Reliability) | Hệ thống có giữ được hoạt động đúng khi gặp dữ liệu sai, tải đồng thời hay khởi động lại | Hoàn thiện, Chịu lỗi, Phục hồi | Reliability (Maturity, Fault tolerance, Recoverability) | Có (R1–R3) |
+| Tính khả dụng (Usability) | Người dùng mới có tự hiểu và thao tác được không, có thấy dễ chịu khi dùng không | Dễ hiểu, Dễ học, Dễ vận hành, Hấp dẫn | Usability / Interaction capability | Có (U1–U4) |
+| Tính hiệu quả (Efficiency) | Thời gian phản hồi và lượng tài nguyên dùng có hợp lý so với công việc không | Đáp ứng thời gian, Sử dụng tài nguyên | Performance efficiency | Có (E1–E3) |
+| Khả năng bảo trì (Maintainability) | Đội phát triển có dễ tìm nguyên nhân lỗi, sửa và kiểm lại không | Phân tích được, Thay đổi được, Ổn định, Kiểm thử được | Maintainability | Không đo; chỉ ghi nhận SA-12 (mục 4.8) |
+| Tính khả chuyển (Portability) | Có dễ cài và chạy trên môi trường khác không | Thích nghi, Cài đặt được, Cùng tồn tại, Thay thế được | Portability / Flexibility | Không đo |
 
 Nhóm chọn 4 đặc tính đầu vì đây là những đặc tính người dùng của một hệ thống đặt lịch khám cảm nhận trực tiếp: đặt đúng lịch và bảo vệ được dữ liệu bệnh nhân (chức năng), không tạo lịch trùng hay lỗi máy chủ (tin cậy), bệnh nhân lớn tuổi tự đặt được (khả dụng), trang mở nhanh (hiệu quả). Khả năng bảo trì và tính khả chuyển chủ yếu liên quan tới đội phát triển; nhóm không sửa mã nguồn nên không có dữ liệu thật để đo hai đặc tính này. Chỉ số và ngưỡng đạt của 4 đặc tính được xác định ở Bảng 2.3.
 
-Bài giảng cũng giới thiệu mô hình McCall với ba nhóm yếu tố: vận hành sản phẩm (chính xác, tin cậy, hiệu quả…), rà soát sản phẩm (bảo trì được, linh động, kiểm thử được) và chuyển giao sản phẩm (lưu động, tái sử dụng, cộng tác). Nhóm dùng ISO 9126 vì đây là mô hình mà đề bài và bài giảng dùng làm chuẩn đánh giá.
+Ngoài ISO 9126, học phần còn giới thiệu mô hình McCall, vốn gom các yếu tố chất lượng theo ba giai đoạn sử dụng sản phẩm (vận hành, sửa đổi, chuyển giao). Nhóm chọn ISO 9126 vì đề bài yêu cầu đánh giá theo các đặc tính của mô hình này.
 
 ### 1.2.4 Quy trình và kỹ thuật kiểm thử
 
-Bài giảng mô tả quy trình kiểm thử gồm: lập kế hoạch test (test plan) → thiết kế test (test case) → chuẩn bị dữ liệu test → chạy ứng dụng với bộ dữ liệu test → so sánh kết quả với test case → báo cáo kết quả (test report). Công việc cụ thể của QC gồm lên kế hoạch, chuẩn bị môi trường, viết test case, thực thi trong các môi trường, mô tả lỗi kèm các bước tái hiện, theo dõi sửa lỗi và báo cáo. Nhóm theo đúng quy trình này (mục 2.4 và 4.1).
+Quy trình kiểm thử nhóm áp dụng đi theo trình tự trong bài giảng: có kế hoạch trước, rồi mới thiết kế test case và dữ liệu, chạy trên hệ thống, đối chiếu kết quả thực tế với kết quả mong đợi và cuối cùng tổng hợp thành báo cáo. Mỗi case không đạt sinh ra một bug report có đủ bước tái hiện để người khác lặp lại được. Cách nhóm cụ thể hóa trình tự này ở mục 2.4 và 4.1.
 
 Các kỹ thuật thiết kế test case nhóm dùng đều là kỹ thuật hộp đen, dựa trên đặc tả và hành vi quan sát được; mã nguồn chỉ dùng để đặt giả thuyết và tìm giá trị biên:
 
@@ -143,7 +143,7 @@ Ngoài kiểm thử chức năng thủ công, nhóm thực hiện kiểm thử b
 
 ### 1.2.5 Công cụ hỗ trợ QA/QC
 
-Bài giảng chương 4 nêu các công cụ hỗ trợ QA/QC: quy trình và hướng dẫn công việc, biểu mẫu, checklist, công cụ CASE, test case và phân tích tĩnh. Các công cụ cần cho QC gồm: công cụ quản lý lỗi (Bugzilla, Mantis), công cụ phân tích mã, công cụ tạo test case (Excel, Word), công cụ kiểm thử tốc độ, thời gian đáp ứng, và công cụ kiểm thử tự động (Quick Test Pro, Selenium).
+Chương 4 của học phần coi sáu thứ là công cụ hỗ trợ QA/QC: quy trình kèm hướng dẫn công việc, biểu mẫu, checklist, công cụ CASE, test case và phân tích tĩnh. Ở mức phần mềm cụ thể, bài giảng nêu ví dụ cho từng nhu cầu: quản lý lỗi (Bugzilla, Mantis), soạn test case (Excel, Word), đo tốc độ phản hồi và kiểm thử tự động (Selenium).
 
 Tương ứng trong đồ án: test case và dashboard trên Google Sheets / Excel; GitHub Issues làm công cụ quản lý lỗi (cùng loại Bugzilla, Mantis, Jira); Selenium IDE cho kiểm thử tự động hồi quy (mục 4.9); đủ 6 công cụ SQA được áp dụng cho tình huống chức năng đăng nhập (mục 4.8). Các công cụ ngoài bài giảng là Postman/curl, JMeter, Lighthouse và PHPStan; nhóm đã hỏi và được giảng viên đồng ý cho dùng ngày 03/12/2026 (Bảng 2.6).
 
