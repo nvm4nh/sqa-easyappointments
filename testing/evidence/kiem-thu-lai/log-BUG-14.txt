@@ -1,0 +1,6 @@
+10:20:58 ===== BUG-14 (TC-M2-04): tao lich cho bn2 qua API, BS. An, bat dau 2026-12-10 10:56:00 id 3 hash SzXM5L1wveEi ; book_advance_timeout = 30
+10:21:01 Mo trang doi lich luc con 35.0 phut; co nut Cancel? 1
+10:27:01 Con 29.0 phut (duoi 30).
+10:27:04 Doi chung: mo LAI link doi lich bay gio -> Modification impossible! The appointment cannot be changed less than 00:30 hours in advance. Powered by Easy!Appointments Login
+10:27:10 Tab cu bam Cancel + Confirm -> url http://localhost:8888/index.php/booking_cancellation/of/SzXM5L1wveEi | trang: Appointment Cancelled Your appointment has been successfully cancelled. Go To Booking Page Powered by Easy!Appointments
+10:27:11 CSDL lich hash SzXM5L1wveEi : KHONG CON (da bi huy)

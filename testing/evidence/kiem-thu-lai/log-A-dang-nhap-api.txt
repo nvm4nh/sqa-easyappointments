@@ -1,0 +1,58 @@
+10:18:33 ===== BUG-01 (TC-M7-09/10)
+10:18:36 'bs an' / Abc@12345 -> HTTP 400 {"success":false,"message":"Invalid credentials provided, please try again."}
+10:18:36 Hop thoai hien: Backend Section Welcome! You will need to login in order to view backend pages. Username Password Login Forgot Your Password? Powered by Easy!Appointments Easy!Appointments The operation could not be 
+10:18:39 'bs.an' / saimatkhau -> HTTP 200 {"success":false,"message":"Invalid credentials provided, please try again."}
+10:18:39 ===== BUG-02 (TC-M7-13)
+10:18:41 sai lan 1: HTTP 200 {"success":false,"message":"Invalid credentials provided, please try again."}
+10:18:43 sai lan 2: HTTP 200 {"success":false,"message":"Invalid credentials provided, please try again."}
+10:18:46 sai lan 3: HTTP 200 {"success":false,"message":"Invalid credentials provided, please try again."}
+10:18:48 sai lan 4: HTTP 200 {"success":false,"message":"Invalid credentials provided, please try again."}
+10:18:50 sai lan 5: HTTP 200 {"success":false,"message":"Invalid credentials provided, please try again."}
+10:18:52 lan 6 dung mat khau: HTTP 429 {"success":false,"message":"Too many login attempts. Please try again in a few minutes."}
+10:18:52 Thong bao tren trang: Backend Section Welcome! You will need to login in order to view backend pages. Username Password Login Forgot Your Password? Powered by Easy!Appointments Easy!Appointments The operation could not be completed. Too many login attempts. Please try aga
+10:18:53 Bo dem sau lan 6: login_attempts_172_20_0_1: a:3:{s:4:"time";i:1796872730;s:3:"ttl";i:300;s:4:"data";i:6;}
+10:20:00 sau 65 s, thu lai dung mat khau: HTTP 429 {"success":false,"message":"Too many login attempts. Please try again in a few minutes."}
+10:20:01 Bo dem sau lan thu lai (so sanh 'time' voi lan truoc): login_attempts_172_20_0_1: a:3:{s:4:"time";i:1796872798;s:3:"ttl";i:300;s:4:"data";i:7;}
+10:20:01 ===== BUG-04 (TC-M7-17)
+10:20:02 Tao le tan username 'le tan' qua API: HTTP 201 {"id":10,"firstName":"Le","lastName":"Tan TC17","email":"letan.tc17@test.local","mobile":null,"phone":"0900000017","address":null,"city":null,"state":null,"zip":null,"notes":null,"providers":[],"timez
+10:20:02 CSDL: 10	le tan
+10:20:05 Dang nhap 'le tan' / Letan@123 -> HTTP 400 {"success":false,"message":"Invalid credentials provided, please try again."}
+10:20:05 ===== BUG-08 (TC-M7-14)
+10:20:08 May A sai lan 1: HTTP 200 {"success":false,"message":"Invalid credentials provided, please try again."}
+10:20:10 May A sai lan 2: HTTP 200 {"success":false,"message":"Invalid credentials provided, please try again."}
+10:20:12 May A sai lan 3: HTTP 200 {"success":false,"message":"Invalid credentials provided, please try again."}
+10:20:15 May A sai lan 4: HTTP 200 {"success":false,"message":"Invalid credentials provided, please try again."}
+10:20:17 May A sai lan 5: HTTP 200 {"success":false,"message":"Invalid credentials provided, please try again."}
+10:20:19 May A dung mat khau (doi chung): HTTP 429 {"success":false,"message":"Too many login attempts. Please try again in a few minutes."}
+10:20:20 Bo dem: login_attempts_172_20_0_1: a:3:{s:4:"time";i:1796872817;s:3:"ttl";i:300;s:4:"data";i:6;}
+10:20:21 IP B (container curl) dang nhap dung mat khau:
+IP B: 172.20.0.5
+GET login HTTP 200
+{"success":true}
+HTTP 200
+GET calendar HTTP 200 -> 
+
+10:20:21 ===== BUG-09 (TC-M7-18)
+10:20:22 API sai lan 1: HTTP 401 'You are not authorized to use the API.'
+10:20:22 API sai lan 2: HTTP 401 'You are not authorized to use the API.'
+10:20:22 API sai lan 3: HTTP 401 'You are not authorized to use the API.'
+10:20:22 API sai lan 4: HTTP 401 'You are not authorized to use the API.'
+10:20:22 API sai lan 5: HTTP 401 'You are not authorized to use the API.'
+10:20:23 API sai lan 6: HTTP 401 'You are not authorized to use the API.'
+10:20:23 API sai lan 7: HTTP 401 'You are not authorized to use the API.'
+10:20:23 API sai lan 8: HTTP 401 'You are not authorized to use the API.'
+10:20:23 API sai lan 9: HTTP 401 'You are not authorized to use the API.'
+10:20:24 API sai lan 10: HTTP 401 'You are not authorized to use the API.'
+10:20:24 Lan 11 dung mat khau: HTTP 200 '[{"id":2,"name":"Kh\\u00e1m t\\u1ed5ng qu\\u00e1t","duration":3'
+10:20:24 Bo dem: (khong co file)
+10:20:24 ===== BUG-12 (TC-M8-04)
+10:20:24 POST customers phone 'abc': HTTP 201 {"id":11,"firstName":"Test","lastName":"API","email":"api1@test.local","phone":"abc","address":null,"city":null,"zip":null,"notes":null,"timezone":"UTC","language":"english","customField1":null,"custo
+10:20:25 CSDL: 11	api1@test.local	abc
+10:20:25 ===== BUG-13 (TC-M8-05)
+10:20:25 Lich 1 (bn1) BS. An 14/12 09:00: HTTP 201 {"id":1,"book":"2026-12-10 10:20:25","start":"2026-12-14 09:00:00","end":"2026-12-14 09:30:00","hash":"hugV6kzye2jM","color":"#7cbae8","status":"","location":nu
+10:20:26 Lich 2 (bn3) trung gio cung bac si: HTTP 201 {"id":2,"book":"2026-12-10 10:20:26","start":"2026-12-14 09:00:00","end":"2026-12-14 09:30:00","hash":"4zvbujYh8aIw","color":"#7cbae8","status":"","location":nu
+10:20:26 CSDL lich BS. An 14/12 09:00: 1	2026-12-14 09:00:00	2026-12-14 09:30:00	7 | 2	2026-12-14 09:00:00	2026-12-14 09:30:00	9
+10:20:26 ===== BUG-16 (R2-03, R2-11, R2-12)
+10:20:27 R2-03 body khong phai JSON: HTTP 500 {"success":false,"message":"An error occurred while processing your request. Please try again later."}
+10:20:27 R2-11 availabilities khong tham so: HTTP 500 {"success":false,"message":"An error occurred while processing your request. Please try again later."}
+10:20:27 R2-12 date=abc: HTTP 500 {"success":false,"message":"Incorrect DATETIME value: 'abc 00:00:00'"}

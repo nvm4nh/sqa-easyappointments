@@ -23,7 +23,7 @@ Chương này trình bày bước 5 của quy trình: các giải pháp cải ti
 
 - **Vấn đề:** bệnh nhân đặt được 2 lịch chồng giờ một phần (TC-M1-07); API tạo được lịch trùng giờ của cùng bác sĩ (TC-M8-05); 3 bệnh nhân bấm xác nhận cùng lúc thì 2/3 lần có 2 người được hẹn cùng khung giờ (đo R3 ngày 09/12). Calendar quản trị thì có cảnh báo (TC-M3-02).
 - **Nguyên nhân:** điều kiện "bao trọn" ở `Booking.php:504-505`; API `Appointments_api_v1.php:208-223` không kiểm tra; trang công khai kiểm tra (`Booking.php:449`) và lưu (`:567`) không nằm trong một transaction.
-- **Giải pháp:** viết một hàm kiểm tra trùng dùng chung ở tầng model, theo điều kiện giao nhau `start_cũ **[CẦN BỔ SUNG:  end_mới AND end_cũ ]** start_mới`, cho cả bác sĩ (theo số người tối đa của loại khám) và bệnh nhân; gọi hàm này ở trang đặt lịch, Calendar và API. API trả HTTP 409 Conflict khi trùng. Đặt bước kiểm tra và bước lưu trong một transaction có khóa (`SELECT … FOR UPDATE` trên lịch của bác sĩ trong khoảng giờ đó) hoặc thêm ràng buộc duy nhất theo (bác sĩ, giờ bắt đầu) cho loại khám 1 người, để hai request đồng thời không cùng qua được bước kiểm tra.
+- **Giải pháp:** viết một hàm kiểm tra trùng dùng chung ở tầng model, theo điều kiện giao nhau `start_cũ < end_mới AND end_cũ > start_mới`, cho cả bác sĩ (theo số người tối đa của loại khám) và bệnh nhân; gọi hàm này ở trang đặt lịch, Calendar và API. API trả HTTP 409 Conflict khi trùng. Đặt bước kiểm tra và bước lưu trong một transaction có khóa (`SELECT … FOR UPDATE` trên lịch của bác sĩ trong khoảng giờ đó) hoặc thêm ràng buộc duy nhất theo (bác sĩ, giờ bắt đầu) cho loại khám 1 người, để hai request đồng thời không cùng qua được bước kiểm tra.
 - **Biện pháp tạm thời:** không cấp quyền API cho hệ thống ngoài; lễ tân xem Calendar dạng ngày trước giờ khám.
 - **Đo hiệu quả:** TC-M1-07, TC-M8-05 đạt; chạy lại kịch bản đặt đồng thời 3 trình duyệt (`testing/tin-cay/script/r3.py`) ít nhất 10 lần, truy vấn R3 trả 0 cặp.
 
@@ -58,7 +58,7 @@ Chương này trình bày bước 5 của quy trình: các giải pháp cải ti
 - **Biện pháp tạm thời:** nhập tên bác sĩ theo dạng hiển thị đúng (ví dụ First name "BS. Nguyễn Văn An", Last name để trống) và ghi hướng dẫn "chọn múi giờ Asia/Ho_Chi_Minh" ở mô tả loại khám.
 - **Bằng chứng từ thử nghiệm khả dụng 09/12:** 4/5 người vướng ở ô Timezone, 3/5 người cần tiếng Việt, 2/5 người đặt nhầm bác sĩ và loại khám mà không nhận ra; chỉ 1/5 đặt đúng không cần trợ giúp; SUS trung bình 68,5.
 - **Giải pháp bổ sung (e):** ở bước xác nhận, tóm tắt lựa chọn nổi bật bằng tiếng Việt ("Bạn đang đặt: Khám tổng quát – BS. Nguyễn Văn An – 09:00 15/12") để người dùng phát hiện chọn nhầm.
-- **Đo hiệu quả:** U4 = có; thử nghiệm khả dụng lặp lại với 5 người mới: tỉ lệ đặt đúng không trợ giúp từ 1/5 lên 5/5, số người vướng ô Timezone từ 4/5 xuống 0/5, SUS trung bình ≥ 68; U1 giữ ≤ 3 phút. **[CẦN BỔ SUNG: điểm Lighthouse Accessibility (U2) trước khi cải tiến.]**
+- **Đo hiệu quả:** U4 = có; thử nghiệm khả dụng lặp lại với 5 người mới: tỉ lệ đặt đúng không trợ giúp từ 1/5 lên 5/5, số người vướng ô Timezone từ 4/5 xuống 0/5, SUS trung bình ≥ 68; U1 giữ ≤ 3 phút. U2 trước cải tiến là 81/100 (Lighthouse 09/12, 6/6 lần đo) với 3 mục không đạt: độ tương phản màu, thẻ viewport chặn phóng to, thiếu vùng `<main>`; khi làm giao diện tiếng Việt, sửa luôn 3 mục này và đo lại, yêu cầu U2 ≥ 80 và không còn 3 mục trên.
 
 ### GP7. Cải tiến quy trình QA: hồi quy tự động theo từng đường vào (nguyên nhân chung mục 3.7)
 

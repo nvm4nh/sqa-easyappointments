@@ -1,0 +1,25 @@
+== Cai dat chung ==
+company_name, default_timezone = Asia/Ho_Chi_Minh
+== Xoa du lieu mau cua trinh cai dat ==
+Da xoa bac si mau janedoe
+Da xoa benh nhan mau james@example.org
+Da xoa dich vu mau "Service"
+== Chuyen khoa ==
+Nội tổng quát (id 1)
+Nhi khoa (id 2)
+== Loai kham ==
+Khám tổng quát: 30 phut, 200000 VND, toi da 1 nguoi (id 2)
+Tái khám: 15 phut, 100000 VND, toi da 1 nguoi (id 3)
+Khám nhi: 20 phut, 150000 VND, toi da 1 nguoi (id 4)
+Tư vấn dinh dưỡng nhóm: 60 phut, 100000 VND, toi da 5 nguoi (id 5)
+== Bac si ==
+BS. Nguyễn Văn An (bs.an, id 4)
+BS. Lê Thị Bình (bs.binh, id 5)
+== Le tan ==
+Le tan Ha (letan.ha, id 6), quan ly lich BS. An
+== Benh nhan ==
+Bệnh nhân Một (bn1@test.local, id 7)
+Bệnh nhân Hai (bn2@test.local, id 8)
+Bệnh nhân Ba (bn3@test.local, id 9)
+
+XONG. Tai khoan: bs.an / bs.binh mat khau Bacsi@123; letan.ha mat khau Letan@123
