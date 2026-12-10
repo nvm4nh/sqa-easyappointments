@@ -67,9 +67,37 @@ Nhận xét:
 
 **[CẦN BỔ SUNG: Hoàn viết: bảng kết quả 15 case theo mẫu Bảng 4.2 (nguồn `testing/evidence/ket-qua-chay-2026-12-05.md`, phần "TC-M3-01 … TC-M5-05") và nhận xét. Lưu ý TC-M3-02: Calendar có hộp thoại cảnh báo trùng lịch, khác với API (BUG-13).]**
 
-## 4.6 Kết quả M6, M7 (TC-M7-01 đến 06), M8
+## 4.6 Kết quả M6 Bệnh nhân, M7 Tài khoản và phân quyền (TC-M7-01 đến 06), M8 REST API
 
-**[CẦN BỔ SUNG: Phượng viết: bảng kết quả 15 case theo mẫu Bảng 4.2 (nguồn `ket-qua-chay-2026-12-04.md` cho M7, `ket-qua-chay-2026-12-05.md` cho M6, M8) và nhận xét. 4 lỗi: BUG-10, BUG-11 (Critical), BUG-12, BUG-13.]**
+Người phụ trách: Trần Yến Phượng. 15 case, đạt 11, không đạt 4, phát hiện 4 lỗi (BUG-10, BUG-11, BUG-12, BUG-13). Sáu case M7 (TC-M7-01 đến 06) chạy ngày 04/12; M6 và M8 chạy ngày 05/12.
+
+Bảng 4.4. Kết quả M6, M7 (TC-M7-01 đến 06), M8
+
+| Mã | Nội dung | Kết quả thực tế tóm tắt | Trạng thái | Lỗi |
+| --- | --- | --- | --- | --- |
+| TC-M6-01 | Thêm bệnh nhân và tìm theo số điện thoại | Thêm "Phạm Thu" 0912345678 (id 20); tìm theo SĐT ra đúng 1 kết quả | Đạt | |
+| TC-M6-02 | Không cho thêm bệnh nhân trùng email | Thêm "Hoàng Nam" với `bn1@test.local`: HTTP 200 `{"success":true}`, không báo trùng; hồ sơ bn1 bị đổi thành Nam Hoàng / 0933333333 | Không đạt | BUG-10 |
+| TC-M6-03 | Đặt lịch bằng email của bệnh nhân khác không được ghi đè hồ sơ | Đặt lịch công khai bằng `bn1@test.local` với tên "Kẻ Mạo Danh" / 0999999999: HTTP 200; hồ sơ bn1 bị đổi thành Kẻ Mạo Danh / 0999999999 | Không đạt | BUG-11 |
+| TC-M6-04 | Xóa bệnh nhân đang có lịch hẹn | Hộp xác nhận chung "This action cannot be undone."; sau khi xóa, lịch của bn2 bị xóa theo, không còn lịch mồ côi, Calendar không lỗi | Đạt | |
+| TC-M7-01 | Đăng nhập đúng tài khoản admin | `POST /login/validate` HTTP 200 `{"success":true}`, vào Calendar, menu quản trị đầy đủ | Đạt | |
+| TC-M7-02 | Thông báo đăng nhập sai không tiết lộ tài khoản có tồn tại | Tài khoản có thật và không có thật cùng nhận HTTP 200, cùng thông báo "Invalid credentials provided" | Đạt | |
+| TC-M7-03 | Khóa tạm sau 5 lần đăng nhập sai | 5 lần sai nhận HTTP 200; lần thứ 6 (dù mật khẩu đúng) HTTP 429 "Too many login attempts"; sau hơn 5 phút đăng nhập lại được | Đạt | |
+| TC-M7-04 | Quên mật khẩu: link đặt lại chỉ dùng được một lần | Link mở lần 1 đặt được mật khẩu mới; mở lần 2 báo "invalid or has expired"; đăng nhập bằng mật khẩu mới thành công | Đạt | |
+| TC-M7-05 | Bác sĩ không vào được trang quản trị bằng URL | `/services`, `/providers`, `/general_settings` đều HTTP 403 "Forbidden", không lộ dữ liệu | Đạt | |
+| TC-M7-06 | Lễ tân chỉ thấy lịch của bác sĩ được giao | Lễ tân chỉ chọn được BS. An, không thấy lịch của BS. Bình; vẫn thấy toàn bộ danh sách bệnh nhân | Đạt | |
+| TC-M8-01 | API từ chối khi không xác thực | `GET /appointments` và `GET /customers` không xác thực: HTTP 401 | Đạt | |
+| TC-M8-02 | API chấp nhận Basic Auth đúng | `GET /appointments`, `/providers`, `/services`, `/customers`: HTTP 200, đủ các trường cần thiết | Đạt | |
+| TC-M8-03 | API giờ trống khớp với trang đặt lịch | Trang đặt lịch 25 khung giờ, API 25 giờ, trùng 100% | Đạt | |
+| TC-M8-04 | API tạo bệnh nhân với số điện thoại không hợp lệ | `POST /customers` với `"phone":"abc"`: HTTP 201, tạo được bệnh nhân | Không đạt | BUG-12 |
+| TC-M8-05 | API tạo lịch hẹn chồng giờ với lịch đã có | `POST /appointments` trùng giờ của BS. An: HTTP 201; Calendar có 2 lịch cùng khung giờ; trường `status` trả về rỗng | Không đạt | BUG-13 |
+
+Nhận xét:
+
+- Nhóm đăng nhập và phân quyền (TC-M7-01 đến 06) đều đạt: thông báo sai không tiết lộ tài khoản, khóa tạm sau 5 lần sai, link đặt lại mật khẩu dùng một lần, trang quản trị trả 403 cho bác sĩ. Điểm yếu của M7 nằm ở các case sau (khóa chỉ theo IP, API không giới hạn số lần sai, tên đăng nhập có dấu cách), thuộc BUG-01 đến BUG-04, BUG-08, BUG-09 và được trình bày ở mục 4.8.
+- Lỗi nặng nhất của M6 là **BUG-11 (Critical)**: chỉ cần biết email của một bệnh nhân là có thể đặt lịch công khai và ghi đè họ tên, số điện thoại trong hồ sơ của người đó. BUG-10 (Major) cùng nguyên nhân: thêm bệnh nhân bằng email đã có cũng ghi đè hồ sơ cũ mà không báo trùng. Cả hai lỗi khớp với dự đoán từ mã nguồn (mục 3.7, nhóm B) và đã được xác nhận bằng chạy thử.
+- REST API (M8) kiểm tra dữ liệu vào yếu hơn giao diện web: nhận số điện thoại "abc" (BUG-12, Minor) và tạo được lịch trùng giờ (BUG-13, Major), trong khi Calendar quản trị có hộp thoại cảnh báo trùng lịch (TC-M3-02 đạt). Cùng một quy tắc nghiệp vụ được cài đặt khác nhau ở các đường vào (mục 3.7, nhóm A và C).
+- TC-M6-04 đạt về dữ liệu (không có lịch mồ côi) nhưng hộp xác nhận không cho người dùng biết đang xóa kèm lịch hẹn; nhóm ghi nhận là quan sát khả dụng ở mục 3.4, không tạo lỗi.
+- Kiểm thử lại để xác nhận tái hiện: Phượng chạy lại TC-M8-04 và TC-M8-05 ngày 09/12, cả hai vẫn trả HTTP 201. Ngày 10/12, trên một bản cài mới hoàn toàn, cả 4 lỗi BUG-10, BUG-11, BUG-12, BUG-13 đều tái hiện (mục 4.7.2 và `testing/evidence/kiem-thu-lai/ket-qua-kiem-thu-lai-2026-12-10.md`).
 
 ## 4.7 Quản lý lỗi bằng GitHub Issues
 
@@ -98,7 +126,7 @@ Hình 4.4. Bug report BUG-11 (issue #40) đủ các trường của mẫu (`test
 
 ### 4.7.2 Danh sách lỗi
 
-Bảng 4.3. 16 lỗi phát hiện
+Bảng 4.5. 16 lỗi phát hiện
 
 | Mã | Issue | Test case | Tiêu đề | Mức độ | Đặc tính |
 | --- | --- | --- | --- | --- | --- |
@@ -125,7 +153,7 @@ Nguyên nhân gốc của từng lỗi được phân tích ở mục 3.7. Kiể
 
 Chức năng đăng nhập được chọn làm tình huống áp dụng đủ 6 công cụ SQA trong bài giảng, vì đây là cửa ngõ bảo vệ dữ liệu bệnh nhân. Bản đầy đủ ở Phụ lục (`docs/06-qc-dang-nhap-xac-thuc.md` và báo cáo Word riêng).
 
-Bảng 4.4. 6 công cụ SQA áp dụng cho chức năng đăng nhập
+Bảng 4.6. 6 công cụ SQA áp dụng cho chức năng đăng nhập
 
 | Công cụ SQA | Sản phẩm | Kết quả chính |
 | --- | --- | --- |

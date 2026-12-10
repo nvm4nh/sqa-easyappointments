@@ -1,6 +1,6 @@
 # Chương 3: PHÂN TÍCH VÀ ĐÁNH GIÁ CHẤT LƯỢNG PHẦN MỀM
 
-Chương này trình bày bước 4 của quy trình: đo các chỉ số đã đặt ở Bảng 2.3, so với ngưỡng, kết luận từng đặc tính chất lượng theo ISO 9126, sau đó phân tích nguyên nhân gốc của các lỗi trong mã nguồn. Mọi số đo trong chương lấy từ các lần chạy thật trên môi trường Docker của nhóm ngày 04/12, 05/12 và 09/12/2026 (`testing/evidence/ket-qua-chay-2026-12-04.md`, `ket-qua-chay-2026-12-05.md`, `testing/evidence/tin-cay/`, `testing/kha-dung/`). Chỉ số nào chưa đo được ghi "Chưa đo", không ước lượng.
+Chương này trình bày bước 4 của quy trình: đo các chỉ số đã đặt ở Bảng 2.3, so với ngưỡng, kết luận từng đặc tính chất lượng theo ISO 9126, sau đó phân tích nguyên nhân gốc của các lỗi trong mã nguồn. Mọi số đo trong chương lấy từ các lần chạy thật trên môi trường Docker của nhóm ngày 04/12, 05/12 và 09/12/2026 (`testing/evidence/ket-qua-chay-2026-12-04.md`, `ket-qua-chay-2026-12-05.md`, `testing/evidence/tin-cay/`, `testing/kha-dung/`). Nhóm không ước lượng số đo nào.
 
 Quy ước khi nêu nguyên nhân: "dự đoán từ code" là kết luận đọc từ mã nguồn 1.6.1; "đã xác nhận bằng chạy thử" là hành vi đã quan sát khi chạy test case. Phần lớn nguyên nhân dưới đây là dự đoán từ code **và** khớp với kết quả chạy thử; nhóm không chạy trình gỡ lỗi (debugger) để theo dõi từng dòng.
 
@@ -16,10 +16,11 @@ Bảng 3.1. Nguồn số liệu của từng chỉ số
 | R3 | TC-M1-06, TC-M8-05; đặt đồng thời 3 trình duyệt × 3 lần, 09/12 | Nam Anh | Đã có |
 | U1 | Thử nghiệm 5 người dùng mới ngày 09/12 (`testing/kha-dung/ket-qua-kha-dung-2026-12-09.md`) | Nam Anh | Đã có |
 | U2 | Lighthouse 13.5.0 trang đặt lịch `http://localhost:8888/`, 3 lần Mobile và 3 lần Desktop, 09/12 (`testing/evidence/lighthouse-*.html`) | Phượng | Đã có |
-| E1 | Lighthouse trang đặt lịch | Phượng | Chưa đo |
+| E1 | Lighthouse 13.5.0 trang đặt lịch, 3 lần Mobile và 3 lần Desktop, 09/12 (`testing/evidence/lighthouse-*.html`) | Phượng | Đã có |
 | U3 | Test case khả dụng TC-M1-05, TC-M2-03, TC-M7-09, TC-M9-04 và các quan sát khi chạy | Nam Anh | Đã có |
 | U4 | Giao diện khi chạy test; thư mục `application/language` | Nam Anh | Đã có |
-| E2, E3 | JMeter `testing/jmeter/availabilities-load.jmx`; `docker stats` | Phượng | Chưa đo |
+| E2 | JMeter 5.6.3 `testing/jmeter/availabilities-load.jmx`, 3 lần chạy không giao diện, 09/12 (`testing/jmeter/ket-qua-jmeter.md`) | Phượng | Đã có |
+| E3 | `docker stats --no-stream`, 3 lần trong lúc JMeter chạy, 09/12 (`testing/evidence/docker-stats-jmeter.png`) | Phượng | Đã có |
 
 ## 3.2 Tính chức năng (Functionality)
 
@@ -114,17 +115,38 @@ Các quan sát khả dụng khác khi chạy test (nhóm quyết định ngày 0
 
 ## 3.5 Tính hiệu quả (Efficiency)
 
-| Chỉ số | Kết quả | Nguồn |
-| --- | --- | --- |
-| E1 Thời gian tải trang đặt lịch | Chưa đo | Lighthouse, đầu việc 13 |
-| E2 p90 API giờ trống, 20 người dùng | Chưa đo | JMeter, đầu việc 12 |
-| E3 RAM container | Chưa đo | `docker stats`, đầu việc 14 |
+| Chỉ số | Ngưỡng | Kết quả | Đạt? | Nguồn |
+| --- | --- | --- | --- | --- |
+| E1 Thời gian tải trang đặt lịch (LCP) | ≤ 3 s | Desktop 0,4 s (3 lần: 0,4 / 0,4 / 0,5 s). Mobile 4,5 s (3 lần: 4,5 / 4,6 / 4,5 s) | Desktop đạt, Mobile không đạt | `testing/evidence/lighthouse-desktop-run1..3.html`, `lighthouse-mobile-run1..3.html` |
+| E2 p90 API giờ trống, 20 người dùng | ≤ 1 s | 592,6 / 400,0 / 543,6 ms (3 lần) | Đạt | `testing/jmeter/ket-qua-jmeter.md`, `report1..3/index.html` |
+| E3 RAM container ứng dụng | < 512 MB | 41,98 MiB (3 lần đo) | Đạt | `testing/evidence/docker-stats-jmeter.png` |
 
-**[CẦN BỔ SUNG: Phượng bổ sung số đo, cấu hình máy, cấu hình JMeter (số luồng, ramp-up, số lần lặp) và ảnh báo cáo sau khi chạy.]**
+Cấu hình đo (09/12/2026, môi trường Docker cục bộ trên máy cá nhân): CPU Intel Core i5-13420H, RAM 16 GB, Docker cấp tối đa 7,6 GiB cho các container.
+
+- **JMeter 5.6.3**, chạy không giao diện (`jmeter -n`), kịch bản `availabilities-load.jmx`: 20 luồng, ramp-up 5 giây, 10 vòng (200 request mỗi lần), gọi `GET /api/v1/availabilities` của BS. An, dịch vụ Khám tổng quát, xác thực Basic Auth, kiểm tra mã 200; chạy 3 lần.
+- **Lighthouse 13.5.0**, trang đặt lịch `http://localhost:8888/`, cửa sổ ẩn danh, Mobile và Desktop mỗi chế độ 3 lần, lấy trung vị.
+- **`docker stats --no-stream`** chạy 3 lần trong lúc JMeter đang chạy.
+
+Bảng 3.5a. Kết quả JMeter 3 lần chạy
+
+| Lần | p90 (ms) | Trung bình (ms) | Tỉ lệ lỗi | Loại lỗi |
+| --- | --- | --- | --- | --- |
+| 1 | 592,6 | 441,5 | 0,0% | không có |
+| 2 | 400,0 | 294,6 | 20,5% (41/200 request) | HTTP 429 |
+| 3 | 543,6 | 418,1 | 0,5% (1/200 request) | HTTP 429 |
+
+Phân tích:
+
+- **E2 đạt với biên an toàn:** p90 cao nhất là 592,6 ms so với ngưỡng 1000 ms, thời gian trung bình 294–441 ms. Lần 1 không có lỗi. Lần 2 và 3 có request trả HTTP 429; vì p90 tính trên cả các request này nên nhóm kết luận E2 dựa trên cả 3 lần chứ không riêng lần 2, và lần 1 (không lỗi, p90 592,6 ms) là số đo sạch nhất. Nhóm không truy được nguyên nhân của mã 429 tới dòng mã nguồn (mục Hạn chế trong Kết luận).
+- **E3 đạt rất rộng:** container ứng dụng `sqa-ea-app-1` dùng 41,98 MiB, bằng 8,2% ngưỡng 512 MB. Các container còn lại trong cùng lần đo: MySQL 439,1 MiB, Mailpit 28,11 MiB, phpMyAdmin 11,58 MiB; tổng bốn container khoảng 520,8 MiB trên giới hạn 7,6 GiB.
+- **E1 không đạt trên Mobile:** LCP 4,5 s so với ngưỡng 3 s; điểm Performance Mobile 80–82. Trên Desktop LCP chỉ 0,4 s. Kết quả Mobile là giả lập điện thoại băng thông hạn chế của Lighthouse, chưa đo trên điện thoại thật, và nhóm chưa phân tích chi tiết tài nguyên nào làm chậm trang.
+- Điểm Accessibility (chỉ số U2) đo cùng 6 lần Lighthouse, đã trình bày ở mục 3.4.
+
+**Kết luận Tính hiệu quả: đạt một phần.** E2 và E3 đạt; E1 đạt trên Desktop nhưng không đạt trên Mobile. Với phòng khám có nhiều bệnh nhân đặt lịch bằng điện thoại, thời gian tải trên Mobile là điểm cần cải thiện.
 
 ## 3.6 Bảng đánh giá chất lượng tổng hợp
 
-Bảng 3.5. Đánh giá 4 đặc tính chất lượng theo ISO 9126 (cập nhật 08/12/2026)
+Bảng 3.5. Đánh giá 4 đặc tính chất lượng theo ISO 9126 (cập nhật 10/12/2026)
 
 | Đặc tính (ISO 9126) | ISO/IEC 25010 | Chỉ số | Ngưỡng | Kết quả đo | Đạt? |
 | --- | --- | --- | --- | --- | --- |
@@ -140,16 +162,16 @@ Bảng 3.5. Đánh giá 4 đặc tính chất lượng theo ISO 9126 (cập nh�
 | | | U2 Lighthouse Accessibility | ≥ 80 | 81 (6/6 lần đo) | Đạt sát ngưỡng |
 | | | U3 Thông báo lỗi rõ ràng | Có | Thiếu ở 5 tình huống (BUG-01, 02, 05, 07; TC-M9-03) | Không đạt |
 | | | U4 Giao diện tiếng Việt | Có | Không có | Không đạt |
-| Tính hiệu quả | Performance efficiency | E1 Thời gian tải trang đặt lịch | ≤ 3 s | Chưa đo | |
-| | | E2 p90 API giờ trống, 20 người dùng | ≤ 1 s | Chưa đo | |
-| | | E3 RAM container | < 512 MB | Chưa đo | |
+| Tính hiệu quả | Performance efficiency | E1 Thời gian tải trang đặt lịch (LCP) | ≤ 3 s | Desktop 0,4 s; Mobile 4,5 s | Không đạt (Mobile) |
+| | | E2 p90 API giờ trống, 20 người dùng | ≤ 1 s | 400,0 – 592,6 ms (3 lần) | Đạt |
+| | | E3 RAM container ứng dụng | < 512 MB | 41,98 MiB | Đạt |
 
-Kết luận sơ bộ (sẽ chốt khi đủ số đo):
+Kết luận từng đặc tính:
 
 - **Tính chức năng: Không đạt.** Cả ba chỉ số dưới ngưỡng. Nghiệp vụ quản trị (M3–M5, M9) chính xác; lỗi nằm ở bảo vệ hồ sơ bệnh nhân, kiểm tra trùng lịch và cơ chế đăng nhập.
 - **Tính tin cậy: Không đạt.** Phục hồi đạt (R1 100%), nhưng R2 và R3 không đạt: dữ liệu sai làm máy chủ trả lỗi 500, và đặt đồng thời tạo được lịch trùng cho cùng bác sĩ (race condition), ngoài ra REST API bỏ qua kiểm tra trùng lịch.
 - **Tính khả dụng: Không đạt.** Người mới đặt lịch đủ nhanh (trung vị 135 giây) và chấm SUS 68,5, nhưng chỉ 1/5 người đặt đúng lịch mà không cần trợ giúp, 2/5 đặt nhầm bác sĩ và loại khám mà không nhận ra; U2 đạt sát ngưỡng (81/100) nhưng còn 3 lỗi tiếp cận; U3, U4 không đạt. Với phòng khám Việt Nam, thiếu tiếng Việt và ô múi giờ khó hiểu (4/5 người vướng) là hai rào cản lớn nhất.
-- **Tính hiệu quả:** chưa kết luận.
+- **Tính hiệu quả: Đạt một phần.** p90 API giờ trống 400–593 ms (ngưỡng 1 s) và container ứng dụng dùng 41,98 MiB RAM (ngưỡng 512 MB) đều đạt; thời gian tải trang đặt lịch đạt trên Desktop (0,4 s) nhưng không đạt trên Mobile (4,5 s, ngưỡng 3 s).
 
 ## 3.7 Phân tích nguyên nhân gốc
 
