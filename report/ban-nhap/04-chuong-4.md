@@ -12,7 +12,7 @@ Những sai khác so với bước viết sẵn đều được ghi lại trong 
 
 ## 4.2 Bộ test case
 
-Bộ test case gồm 59 case: 45 case thiết kế ngày 02/12 (15 case mỗi người) và 14 case đăng nhập TC-M7-07 đến TC-M7-20 bổ sung ngày 03/12 sau khi rà soát mã đăng nhập. Mỗi case có: mã, tiêu đề, module, người phụ trách, đặc tính chất lượng, kỹ thuật thiết kế, điều kiện tiên quyết, các bước, dữ liệu, kết quả mong đợi, kết quả thực tế, trạng thái, mã lỗi, minh chứng. Bản đầy đủ ở Phụ lục và Sheet "Test case".
+Bộ test case gồm 59 case: 45 case thiết kế ngày 02/12 (15 case mỗi người) và 14 case đăng nhập TC-M7-07 đến TC-M7-20 bổ sung ngày 03/12 sau khi rà soát mã đăng nhập. Mỗi case có: mã, tiêu đề, module, người phụ trách, đặc tính chất lượng, kỹ thuật thiết kế, điều kiện tiên quyết, các bước, dữ liệu, kết quả mong đợi, kết quả thực tế, trạng thái, mã lỗi, minh chứng. Bảng tra cứu đủ 59 case kèm trạng thái ở Phụ lục A; bản đầy đủ các trường ở Sheet "Test case".
 
 Bảng 4.1. Phân bố test case
 
@@ -29,9 +29,15 @@ Bảng 4.1. Phân bố test case
 
 ## 4.3 Kết quả thực thi tổng hợp
 
-59/59 case đã chạy: 44 đạt, 15 không đạt, 0 bị chặn (tỉ lệ đạt 74,6%). Kết quả theo module ở Bảng 3.2; dashboard kết quả ở Phụ lục.
+59/59 case đã chạy: 44 đạt, 15 không đạt, 0 bị chặn (tỉ lệ đạt 74,6%). Kết quả theo module ở Bảng 3.2; dashboard ở Hình 4.1.
 
-**[CẦN BỔ SUNG: Hoàn chèn ảnh dashboard (Hình 4.x): số case đạt/không đạt theo module, lỗi theo mức độ.]**
+Hình 4.1 là dashboard kết quả kiểm thử, vẽ từ số liệu thật của hai lần chạy 04/12 và 05/12 (Bảng 3.2) và 16 lỗi trên GitHub Issues (Bảng 3.4). Bên trái là số case đạt / không đạt theo module; bên phải là số lỗi theo mức độ. Script vẽ và số liệu đầu vào lưu ở `testing/evidence/dashboard/` để vẽ lại khi số liệu thay đổi.
+
+![](../../testing/evidence/dashboard/dashboard-ket-qua.png){width=16cm}
+
+Hình 4.1. Dashboard kết quả kiểm thử: test case theo module và lỗi theo mức độ (`testing/evidence/dashboard/dashboard-ket-qua.png`)
+
+Đọc dashboard: các module quản trị (M3, M4, M5) và cài đặt (M9) đạt 100%; case không đạt tập trung ở M7 (7/20, chủ yếu là các case đăng nhập bổ sung sau rà soát mã) và ở các đường vào dành cho bệnh nhân và hệ thống bên ngoài (M1, M2, M6, M8). Về mức độ, 10/16 lỗi ở mức Critical hoặc Major, trong đó lỗi Critical duy nhất (BUG-11) thuộc M6.
 
 ## 4.4 Kết quả M1 Đặt lịch online, M2 Đổi/hủy lịch, M9 Cài đặt đặt lịch
 
@@ -63,9 +69,44 @@ Nhận xét:
 - Các lỗi M1, M2 có chung đặc điểm: quy tắc đúng ở bước chính nhưng thiếu ở bước phụ. Kiểm tra trùng lịch bệnh nhân bắt trường hợp bao trọn nhưng bỏ sót giao nhau một phần (BUG-06); giới hạn 30 phút kiểm khi mở trang nhưng không kiểm khi bấm hủy (BUG-14); lý do hủy kiểm chuỗi rỗng nhưng không cắt dấu cách (BUG-07).
 - Khả dụng của luồng đặt lịch bị ảnh hưởng bởi thiếu thông báo lỗi (BUG-05), múi giờ mặc định UTC, tên bác sĩ đảo thứ tự và giao diện tiếng Anh (mục 3.4).
 
-## 4.5 Kết quả M3, M4, M5
+## 4.5 Kết quả M3 Quản lý lịch hẹn, M4 Loại khám, M5 Bác sĩ và giờ làm việc
 
-**[CẦN BỔ SUNG: Hoàn viết: bảng kết quả 15 case theo mẫu Bảng 4.2 (nguồn `testing/evidence/ket-qua-chay-2026-12-05.md`, phần "TC-M3-01 … TC-M5-05") và nhận xét. Lưu ý TC-M3-02: Calendar có hộp thoại cảnh báo trùng lịch, khác với API (BUG-13).]**
+Người phụ trách: Phan Tấn Nhật Hoàn. 15 case, đạt 15, không đạt 0, không phát hiện lỗi. Cả 15 case chạy ngày 05/12/2026 từ 20:24:58 đến 20:39:42 trên Docker máy trưởng nhóm (chạy hộ, thao tác bằng script Playwright trên Calendar và các trang quản trị như mô tả ở mục 4.1); kết quả và ảnh minh chứng ở `testing/evidence/ket-qua-chay-2026-12-05.md` (phần "TC-M3-01 … TC-M5-05") và các ảnh `TC-M3-*.png`, `TC-M4-*.png`, `TC-M5-*.png`.
+
+Bảng 4.3. Kết quả M3, M4, M5
+
+| Mã | Nội dung | Kết quả thực tế tóm tắt | Trạng thái | Lỗi |
+| --- | --- | --- | --- | --- |
+| TC-M3-01 | Admin tạo lịch hẹn từ Calendar | Lịch 07/12 15:00–15:30, BS. An, bn2 (id 8); trang đặt lịch 07/12 mất khung 2:45, 3:00, 3:15; bn2 nhận email "Your appointment has been successfully booked" | Đạt | |
+| TC-M3-02 | Admin tạo lịch trùng giờ với lịch đã có của cùng bác sĩ | bn3 lúc 15:15: hộp thoại "Scheduling Conflict … Would you like to proceed anyway?" (Cancel / Proceed) trước khi lưu; Cancel thì không lưu. bn3 lúc 15:30 (không trùng): không cảnh báo, lưu được (id 9) | Đạt | |
+| TC-M3-03 | Sửa giờ lịch hẹn | Sửa id 8 thành 16:00–16:30: khung 2:45 và 3:00 mở lại trên trang đặt lịch; bn2 nhận email "Appointment details have changed" | Đạt | |
+| TC-M3-04 | Thời lượng lịch hẹn tối thiểu 5 phút | 10/12 08:00, kết thúc 08:00 và 08:04: HTTP 400, hộp thoại "The appointment duration cannot be less than 5 minutes."; kết thúc 08:05 lưu được (id 10, đã xóa sau khi chạy) | Đạt (ghi chú khả dụng) | |
+| TC-M3-05 | Giờ bận của bác sĩ chặn đặt lịch online | Giờ bận BS. An 08/12 14:00–15:00 (id 11); trang đặt lịch 08/12 buổi chiều có 1:00, 1:15, 1:30 rồi 3:00 … 4:30, không có khung nào giao với giờ bận | Đạt | |
+| TC-M4-01 | Thêm loại khám mới và hiển thị ở trang đặt lịch | "Khám da liễu" 20 phút, 180000, chuyên khoa Nội tổng quát, gán BS. An (id 6); trang đặt lịch 10/12: 30 khung, sáng cuối 11:30, chiều cuối 4:30 | Đạt | |
+| TC-M4-02 | Thời lượng loại khám 4 / 5 phút | 0 và 4 phút: "Invalid duration.", không lưu; 5 phút lưu được | Đạt | |
+| TC-M4-03 | Giá loại khám âm / bằng 0 | Giá -1: "Invalid price."; giá 0 lưu được; trang đặt lịch không hiện dòng giá | Đạt | |
+| TC-M4-04 | Lịch nhóm: đủ 5 người thì khung giờ đóng | Tư vấn dinh dưỡng nhóm, BS. Bình, 09/12 9:00: nhom1…nhom5 đều HTTP 200 (id 12–16); sau người thứ 4 vẫn còn 9:00; sau người thứ 5 chỉ còn 8:00; người thứ 6 không thấy 9:00 | Đạt | |
+| TC-M4-05 | Mã HTML/script trong tên và mô tả loại khám không được thực thi | Tên `Khám <img src=x onerror=alert(1)>`, mô tả `<script>alert('xss')</script>`: Services, Calendar, trang đặt lịch và bước xác nhận đều hiện dạng chữ, không có hộp alert | Đạt | |
+| TC-M5-01 | Thêm bác sĩ thiếu hoặc sai email | Email trống: "Fields with * are required."; `bs.chau@`: "Invalid email address."; email đúng lưu được (id 18) | Đạt | |
+| TC-M5-02 | Mật khẩu bác sĩ 6 / 7 ký tự | `abc123`: "Password must be at least 7 characters long."; `abc1234` lưu được (id 19); `abc1234` / `abc1235`: "Passwords mismatch." | Đạt | |
+| TC-M5-03 | Tên đăng nhập trùng | Username `bs.an`: HTTP 400 "The provided username is already in use…"; `bs.moi` với email `bs.an@test.local`: HTTP 400 "The provided email address is already in use…" | Đạt | |
+| TC-M5-04 | Ngày ngoại lệ: bác sĩ nghỉ cả ngày | Ngoại lệ nghỉ 09/12: không chọn được 09/12, ngày 10/12 đủ 30 khung. Thêm ngoại lệ làm Thứ 7 12/12 08:00–10:00: 7 khung 8:00 … 9:30 | Đạt | |
+| TC-M5-05 | Khoảng thời gian bị khóa (ngày lễ) áp dụng cho mọi bác sĩ | Blocked period cả ngày 11/12: BS. An, BS. Bình và "Any Provider" đều không chọn được 11/12 | Đạt | |
+
+Các điểm lệch so với bước viết sẵn, đã ghi trong file kết quả:
+
+- TC-M5-04: ngày Z dự kiến là ngày trống lịch, nhưng 09/12 BS. An đã có lịch 10:30 từ TC-M1-07; nhóm vẫn chạy vì quy tắc ngày ngoại lệ không phụ thuộc lịch đã có. Nhóm làm thêm trường hợp ngoại lệ ngày làm việc vào Thứ 7. Nút xóa ngoại lệ không hỏi xác nhận.
+- TC-M5-05: không loại khám nào có 2 bác sĩ nên trang đặt lịch không hiện "Any Provider" (`assets/js/pages/booking.js:409`, dự đoán từ code); nhóm gán tạm BS. Bình vào "Khám da liễu" để có lựa chọn này, rồi bỏ gán sau khi chạy.
+- Các bản ghi thử (loại khám "Test thời lượng", "Test giá", loại khám chứa mã HTML, lịch 5 phút, ngoại lệ giờ làm, blocked period) được xóa ngay sau khi chụp minh chứng để không ảnh hưởng case sau.
+
+Nhận xét:
+
+- Ba module quản trị đạt 15/15 (100%), cao nhất trong 9 module (Bảng 3.2). Mọi quy tắc biên đều đúng tại biên: thời lượng lịch hẹn 4 / 5 phút (khớp `EVENT_MINIMUM_DURATION = 5`, `application/config/constants.php:93`, kiểm ở server `application/models/Appointments_model.php:133`), thời lượng loại khám 4 / 5 phút, giá -1 / 0, mật khẩu 6 / 7 ký tự (`MIN_PASSWORD_LENGTH = 7`, `constants.php:83`; kiểm ở server `application/models/Providers_model.php:146`), lịch nhóm 5 / 6 người (`application/libraries/Availability.php:74`). Các quy tắc này là "dự đoán từ code" trước khi chạy và đã được xác nhận bằng chạy thử.
+- **TC-M3-02 khác với API.** Calendar quản trị có hộp thoại "Scheduling Conflict" trước khi lưu lịch trùng (`assets/js/components/appointments_modal.js:220-248` gọi `Calendar::check_provider_conflict`, `application/controllers/Calendar.php:289-319`). Điểm nghi lỗi số 4 trong ghi chú mã nguồn ("admin không được cảnh báo trùng lịch") vì vậy không đúng với Calendar. Tuy nhiên kiểm tra này chỉ nằm ở luồng giao diện quản trị và người dùng vẫn chọn được Proceed để lưu; REST API không gọi kiểm tra này nên tạo được lịch trùng giờ (TC-M8-05, BUG-13). Đây là ví dụ cụ thể cho nhóm nguyên nhân "cùng một quy tắc cài đặt khác nhau ở các đường vào" (mục 3.7).
+- Dữ liệu nhập ở trang quản trị được kiểm tra ở cả trình duyệt và máy chủ: thời lượng, giá loại khám có kiểm tra trong `assets/js/pages/services.js:294-304` và trong `application/models/Services_model.php:117`, `:125`; tên đăng nhập, email trùng kiểm ở `Providers_model.php:137-183`. Mã HTML trong tên loại khám được hiển thị dạng chữ ở mọi trang nhóm kiểm (TC-M4-05), nên không có lỗ hổng XSS ở các vị trí này.
+- Ghi chú khả dụng từ TC-M3-04: hệ thống hỏi "Would you like to send out a notification about this change?" trước khi báo lỗi thời lượng, nên người dùng trả lời xong mới biết lịch không lưu được; khi lỗi, form hiện cùng lúc hộp thoại đúng lý do và dòng "A server communication error occurred, please try again." Hai quan sát này không làm case không đạt; chúng được ghi là quan sát khả dụng ở mục 3.4 và cùng hướng với giải pháp GP5 (thông báo lỗi rõ ràng).
+- Ghi chú khả dụng từ TC-M5-04: xóa ngày ngoại lệ không có bước xác nhận, dễ xóa nhầm lịch làm việc của bác sĩ.
+- Hạn chế: 15 case này do trưởng nhóm chạy hộ trên máy của mình bằng script (mục 4.1); không có lỗi để kiểm thử lại ngày 10/12. Bộ 3 kịch bản Selenium (mục 4.9) chưa phủ M3–M5; đây là việc nên làm tiếp nếu dùng bộ hồi quy lâu dài.
 
 ## 4.6 Kết quả M6 Bệnh nhân, M7 Tài khoản và phân quyền (TC-M7-01 đến 06), M8 REST API
 
@@ -151,7 +192,7 @@ Nguyên nhân gốc của từng lỗi được phân tích ở mục 3.7. Kiể
 
 ## 4.8 Tình huống kiểm soát chất lượng chức năng đăng nhập
 
-Chức năng đăng nhập được chọn làm tình huống áp dụng đủ 6 công cụ SQA trong bài giảng, vì đây là cửa ngõ bảo vệ dữ liệu bệnh nhân. Bản đầy đủ ở Phụ lục (`docs/06-qc-dang-nhap-xac-thuc.md` và báo cáo Word riêng).
+Chức năng đăng nhập được chọn làm tình huống áp dụng đủ 6 công cụ SQA trong bài giảng, vì đây là cửa ngõ bảo vệ dữ liệu bệnh nhân. Quy trình, kết quả checklist và trạng thái phân tích tĩnh ở Phụ lục F; bản đầy đủ ở `docs/06-qc-dang-nhap-xac-thuc.md` và báo cáo Word riêng.
 
 Bảng 4.6. 6 công cụ SQA áp dụng cho chức năng đăng nhập
 
@@ -166,6 +207,62 @@ Bảng 4.6. 6 công cụ SQA áp dụng cho chức năng đăng nhập
 
 Phát hiện quan trọng nhất của tình huống: Easy!Appointments 1.6.1 **không có khóa tài khoản**, chỉ giới hạn đăng nhập theo IP (SA-01). Rà soát mã dự đoán điều này từ ngày 03/12; test case TC-M7-14 xác nhận ngày 05/12: sau 5 lần sai từ IP A, đăng nhập đúng từ IP B vẫn thành công (BUG-08). Tương tự, SA-04 dự đoán API Basic Auth không bị giới hạn và TC-M7-18 xác nhận: 10 lần sai liên tiếp vẫn không bị chặn (BUG-09). Quy trình "đọc mã → đặt giả thuyết → viết test case kiểm chứng" giúp nhóm tìm được lỗi mà kiểm thử hộp đen thông thường dễ bỏ qua.
 
-## 4.9 Kiểm thử tự động
+## 4.9 Kiểm thử tự động bằng Selenium IDE
 
-**[CẦN BỔ SUNG: Hoàn viết: 3 kịch bản Selenium IDE trong `testing/selenium/smoke.side` (nội dung từng kịch bản, lệnh chính), kết quả chạy trên máy nhóm (log, ảnh), thời gian chạy so với chạy tay, cách dùng làm kiểm thử hồi quy.]**
+### 4.9.1 Bộ kịch bản
+
+Bộ kiểm thử tự động là dự án Selenium IDE `testing/selenium/smoke.side` (định dạng `.side` phiên bản 2.0, địa chỉ gốc http://localhost:8888), gồm 3 kịch bản smoke test cho các luồng chính, tự động hóa lại 3 test case thủ công. Nhóm khởi tạo bộ kịch bản ngày 02/12 và giữ nguyên nội dung khi chạy chính thức ngày 10/12.
+
+Bảng 4.7. Ba kịch bản Selenium IDE trong `smoke.side`
+
+| Kịch bản | Test case gốc | Số lệnh | Nội dung | Lệnh chính và điểm kiểm tra |
+| --- | --- | --- | --- | --- |
+| TC-M1-01 Dat lich hop le | TC-M1-01 | 23 | Đặt lịch đi hết 4 bước: Khám tổng quát, BS. An, ngày còn trống đầu tiên, khung giờ đầu tiên, nhập thông tin bệnh nhân, xác nhận | `select id=select-service`, `select id=select-provider`; `click css=.flatpickr-day:not(.flatpickr-disabled)…`; `click css=#available-hours .available-hour`; `executeScript` sinh email mới mỗi lần chạy (`selenium<thời điểm>@test.local`) để không ghi đè hồ sơ cũ (tránh BUG-11); `click id=book-appointment-submit`; kiểm tra `assertText css=h3.text-success` = "Your appointment has been successfully registered!" |
+| TC-M1-05 Bo trong SDT | TC-M1-05 | 19 | Đi tới bước 3, nhập họ tên, email nhưng bỏ trống số điện thoại, bấm Next | `type id=last-name`, `id=first-name`, `id=email`; `click id=button-next-3`; kiểm tra `waitForElementNotVisible id=book-appointment-submit` (không sang bước xác nhận) và `assertElementPresent css=#phone-number.is-invalid` (ô SĐT bị đánh dấu sai) |
+| TC-M7-01 Dang nhap admin | TC-M7-01 | 8 | Đăng nhập trang quản trị bằng tài khoản admin | `type id=username`, `type id=password`, `click id=login`; kiểm tra `waitForElementVisible id=calendar` và `assertElementPresent id=calendar` |
+
+Mật khẩu admin không lưu trong file `.side` (giá trị giữ chỗ `MAT_KHAU_ADMIN`). Script chạy `testing/selenium/chay-smoke.ps1` đọc mật khẩu từ file riêng trên máy chạy, thay vào một bản sao tạm, che mật khẩu thành `***` trong log và xóa bản sao sau khi chạy.
+
+Lưu ý về phạm vi: kịch bản TC-M1-05 kiểm tra hành vi chặn (không sang bước sau, ô SĐT bị đánh dấu), không kiểm tra dòng thông báo lỗi. Vì vậy kịch bản này đạt dù BUG-05 (không có dòng thông báo) vẫn còn; nó bảo vệ quy tắc "bắt buộc SĐT" khỏi bị hỏng khi đổi cấu hình, còn BUG-05 được theo dõi bằng test case thủ công.
+
+### 4.9.2 Cách chạy và môi trường
+
+Bộ kịch bản được chạy bằng `selenium-side-runner` 4.1.0-beta.3, công cụ dòng lệnh chính thức của Selenium IDE để phát lại file `.side` không cần mở giao diện (Selenium Project, n.d.), trên Google Chrome 158.0.8127.108 chế độ headless, cửa sổ 1280×900, chạy tuần tự (`-w 1`), trên Docker `env/` của máy trưởng nhóm (Windows 11). Hệ thống dùng dữ liệu còn lại sau lần kiểm thử lại sáng 10/12 (dữ liệu mẫu nhập bằng `seed.bat`).
+
+Lệnh chạy (trong `testing/selenium/chay-smoke.ps1`):
+
+`npx selenium-side-runner -w 1 --base-url http://localhost:8888 --timeout 60000 -c "browserName=chrome goog:chromeOptions.args=[headless=new,window-size=1280x900]" smoke.tmp.side`
+
+### 4.9.3 Kết quả chạy ngày 10/12/2026
+
+Nhóm chạy cả bộ 3 lần liên tiếp. Log đầy đủ ở `testing/evidence/selenium/selenium-run-lan1..3.log`.
+
+Bảng 4.8. Kết quả 3 lần chạy Selenium (thời gian theo log của `selenium-side-runner`, đơn vị ms)
+
+| Lần chạy | Thời điểm (UTC+7) | TC-M1-01 | TC-M1-05 | TC-M7-01 | Kết quả | Tổng thời gian cả lệnh |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 20:20:57 – 20:21:23 | 13369 | 5160 | 2059 | 3/3 đạt | 26 giây |
+| 2 | 20:21:31 – 20:21:48 | 5363 | 4085 | 1866 | 3/3 đạt | 17 giây |
+| 3 | 20:21:48 – 20:22:03 | 4353 | 4028 | 1686 | 3/3 đạt | 14,6 giây |
+
+"Tổng thời gian cả lệnh" tính từ lúc script bắt đầu tới lúc kết thúc, gồm cả thời gian khởi động Node/Jest và trình duyệt. Lần 1 chậm hơn hai lần sau, nhiều khả năng do khởi động lần đầu (tải trình điều khiển Chrome, nạp trang lần đầu); nhóm không đo riêng nguyên nhân này.
+
+Đối chiếu với CSDL sau khi chạy: mỗi lần chạy kịch bản TC-M1-01 tạo đúng 1 lịch hẹn mới, tổng 3 lịch (id 34, 35, 36) ngày 11/12 lúc 08:00, 08:30, 09:00 với BS. An, Khám tổng quát, mỗi lịch một bệnh nhân `selenium…@test.local` riêng. Kịch bản thứ hai không tạo lịch, đúng như mong đợi. Hình 4.6 là Calendar quản trị chụp ngay sau 3 lần chạy, thấy 3 lịch "Tự Động Selenium" xếp liền nhau (lần chạy sau lấy khung trống đầu tiên còn lại, nên không trùng lịch lần trước).
+
+![](../../testing/evidence/selenium/SEL-log-lan1.png){width=15cm}
+
+Hình 4.5. Log lần chạy 1 của `selenium-side-runner`: 3/3 kịch bản đạt (`testing/evidence/selenium/SEL-log-lan1.png`)
+
+![](../../testing/evidence/selenium/SEL-calendar.png){width=15.5cm}
+
+Hình 4.6. Calendar quản trị sau 3 lần chạy: 3 lịch do kịch bản TC-M1-01 tạo ngày 11/12 (`testing/evidence/selenium/SEL-calendar.png`)
+
+### 4.9.4 So sánh với chạy tay và dùng làm kiểm thử hồi quy
+
+Ở lần chạy ổn định (lần 2 và 3), cả bộ 3 kịch bản chạy hết khoảng 10–11 giây trong trình chạy, 15–17 giây tính cả khởi động; riêng luồng đặt lịch TC-M1-01 mất 4,4–5,4 giây. Nhóm **chưa đo riêng** thời gian một tester chạy tay đúng 3 case này, nên không đưa ra con số so sánh trực tiếp. Số đo chạy tay gần nhất có thật là thời gian người dùng mới đặt xong 1 lịch trong thử nghiệm khả dụng ngày 09/12: trung vị 135 giây, nhanh nhất 107 giây (mục 3.4). Con số này đo người dùng lần đầu, không phải tester quen hệ thống, nên chỉ dùng để thấy bậc độ lớn: chạy tự động một lần đặt lịch nhanh hơn hàng chục lần, và quan trọng hơn là chạy lại được bất kỳ lúc nào với cùng các bước, không phụ thuộc người chạy.
+
+Cách dùng làm kiểm thử hồi quy:
+
+- Chạy `chay-smoke.ps1` sau mỗi lần dựng lại môi trường (`reset.bat`, `seed.bat`), đổi cấu hình đặt lịch (M9), hoặc nâng phiên bản Easy!Appointments; cả bộ dưới 30 giây nên chạy được trước mỗi buổi kiểm thử thủ công như một smoke test.
+- Kịch bản được thiết kế để chạy lặp: email bệnh nhân sinh mới mỗi lần, chọn ngày và khung giờ trống đầu tiên thay vì ngày cố định, nên không phụ thuộc ngày chạy và không ghi đè dữ liệu cũ. Đổi lại, mỗi lần chạy để lại 1 lịch hẹn thử; cần xóa các lịch của bệnh nhân `selenium…@test.local` sau buổi chạy hoặc chạy trên môi trường đã `reset.bat`.
+- Hạn chế: bộ hiện chỉ phủ M1 và M7. Nên bổ sung kịch bản cho các lỗi đã xác nhận (đặt chồng giờ một phần BUG-06, ghi đè hồ sơ BUG-11) để khi phòng khám áp dụng giải pháp ở Chương 5, các kịch bản này chuyển từ "không đạt" sang "đạt" và giữ cho lỗi không quay lại (gắn với GP7).
