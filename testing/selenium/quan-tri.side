@@ -1,0 +1,548 @@
+{
+  "id": "42c7171e-0ee5-4712-8afc-71ed3380029d",
+  "version": "2.0",
+  "name": "EA quan tri M3-M5",
+  "url": "http://localhost:8888",
+  "tests": [
+    {
+      "id": "4dc7c184-dea5-4c34-b309-4af055415450",
+      "name": "TC-M3-04 Thoi luong lich hen 4 phut",
+      "commands": [
+        {
+          "id": "b4a20f00-6f33-4b97-92ca-9c02bacbab64",
+          "comment": "",
+          "command": "open",
+          "target": "/index.php/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0656ae9b-7228-4fd7-a320-b5228f1293f7",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1280x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1634a4e7-3235-4bf2-99c4-8637580eaa7a",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=username",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b2e251dd-6126-4b01-be64-89a53a6f132a",
+          "comment": "",
+          "command": "type",
+          "target": "id=username",
+          "targets": [],
+          "value": "admin"
+        },
+        {
+          "id": "58ccb853-e5ba-4503-9946-8e02a0c4e562",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "MAT_KHAU_ADMIN"
+        },
+        {
+          "id": "37fb21b0-1533-457b-8b1c-7e830a55a818",
+          "comment": "",
+          "command": "click",
+          "target": "id=login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a03f047c-2e6d-45dc-b2a4-0d92cae657dc",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=calendar",
+          "targets": [],
+          "value": "20000"
+        },
+        {
+          "id": "eacd4b7f-56de-45be-9304-b8f7c35cb74f",
+          "comment": "",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b84bca6b-a249-452c-bbba-fc570ad352dc",
+          "comment": "",
+          "command": "executeScript",
+          "target": "$('#insert-appointment').trigger('click');",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3fa7510b-df04-4736-8a6d-b98e99601e72",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=appointments-modal",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "ae675fef-3943-4b3b-aeec-b1836f7a064d",
+          "comment": "",
+          "command": "select",
+          "target": "id=select-service",
+          "targets": [],
+          "value": "label=Khám tổng quát"
+        },
+        {
+          "id": "814a9e02-8f42-487b-a363-3fbdd48f40db",
+          "comment": "",
+          "command": "select",
+          "target": "id=select-provider",
+          "targets": [],
+          "value": "label=An Nguyễn Văn"
+        },
+        {
+          "id": "273f5aa2-5770-4c20-9f39-8fd3d1de5fed",
+          "comment": "",
+          "command": "click",
+          "target": "id=select-customer",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4cb74367-3abf-4d64-8635-f0f67099b736",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=//div[@id='existing-customers-list']/div[normalize-space()='Hai Bệnh nhân']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "698ba271-478f-4bae-9546-04606973db12",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//div[@id='existing-customers-list']/div[normalize-space()='Hai Bệnh nhân']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d8c6667a-0416-425d-ab47-a2ea65de5ae7",
+          "comment": "",
+          "command": "executeScript",
+          "target": "App.Utils.UI.setDateTimePickerValue($('#start-datetime'), new Date(2027,0,20,8,0)); App.Utils.UI.setDateTimePickerValue($('#end-datetime'), new Date(2027,0,20,8,4));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c84d1e95-1b0c-4ec6-8620-1797e671d9c5",
+          "comment": "",
+          "command": "click",
+          "target": "id=save-appointment",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a98cfb71-1628-4bc7-b1cd-23d5590079bc",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=//div[@id='message-modal']//button[normalize-space()='No']",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "5ba4e9ba-233f-4885-a5b1-664482022af0",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//div[@id='message-modal']//button[normalize-space()='No']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5f6835c8-4ab7-4ecc-814b-48437da0e5cf",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=//*[contains(text(),'cannot be less than 5 minutes')]",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "094712e8-9927-441f-a6be-6c0c1591e4ce",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[contains(text(),'The appointment duration cannot be less than 5 minutes')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "7aebe0c9-701b-4782-a9f6-a144686b5940",
+      "name": "TC-M4-02 Thoi luong loai kham 4 phut",
+      "commands": [
+        {
+          "id": "46d76758-6517-486f-9388-db6e493966c1",
+          "comment": "",
+          "command": "open",
+          "target": "/index.php/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "08083bfd-bbe8-4e14-8f5c-3cbd24b8e1d5",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1280x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "42029809-ce13-4f15-9ed5-533f5ed7de63",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=username",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e87ac1e3-faff-4b14-9793-d200e623fd94",
+          "comment": "",
+          "command": "type",
+          "target": "id=username",
+          "targets": [],
+          "value": "admin"
+        },
+        {
+          "id": "edd010fd-7b25-4aa4-b0e1-549109d0e980",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "MAT_KHAU_ADMIN"
+        },
+        {
+          "id": "4c9084e3-2534-4c71-9b41-42c87ac83e6b",
+          "comment": "",
+          "command": "click",
+          "target": "id=login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d16b09b6-63f2-4684-b331-a0d18020d2b5",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=calendar",
+          "targets": [],
+          "value": "20000"
+        },
+        {
+          "id": "371421d2-6e41-48fd-aeff-222b1824ed84",
+          "comment": "",
+          "command": "open",
+          "target": "/index.php/services",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e9fb6228-4b6d-4b0d-9438-0d0f275b6816",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=add-service",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "414b3c2c-1ef0-42b1-81aa-0d1e9ffaff31",
+          "comment": "",
+          "command": "click",
+          "target": "id=add-service",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "49dc362d-6a7a-4453-8b7d-e969389a1855",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "d5db1e56-f3e9-4502-9ad2-02240bd87c81",
+          "comment": "",
+          "command": "type",
+          "target": "id=name",
+          "targets": [],
+          "value": "Selenium thời lượng 4 phút"
+        },
+        {
+          "id": "4054099c-75bf-4c47-9cd6-411b4252b3c8",
+          "comment": "",
+          "command": "type",
+          "target": "id=duration",
+          "targets": [],
+          "value": "4"
+        },
+        {
+          "id": "b610b912-6759-43ce-bdb0-7c849fc9d161",
+          "comment": "",
+          "command": "type",
+          "target": "id=price",
+          "targets": [],
+          "value": "100000"
+        },
+        {
+          "id": "5d74a263-35b9-4941-8784-6d5aa2c57c82",
+          "comment": "",
+          "command": "click",
+          "target": "id=save-service",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7d1a6e37-ff5a-430c-a0a9-1761dd493d20",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=#services .form-message",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c7229c6c-2ec8-472c-87dc-7007d3ff8a51",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=#services .form-message",
+          "targets": [],
+          "value": "Invalid duration."
+        },
+        {
+          "id": "b72f8058-9200-4c9e-87f3-a2bb6e4fb3b4",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=#duration.is-invalid",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c950a713-1885-46f0-a99a-f92d1498f1d4",
+          "comment": "",
+          "command": "click",
+          "target": "id=cancel-service",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "c46123ab-f4e6-495e-a95a-14e12b271770",
+      "name": "TC-M5-03 Ten dang nhap trung",
+      "commands": [
+        {
+          "id": "3d77f34b-0c42-4987-bfa3-158d3dba06a5",
+          "comment": "",
+          "command": "open",
+          "target": "/index.php/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e60ba2b8-1d71-442d-9ea2-0d46664abfcb",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1280x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e330764c-283d-4a0d-a210-fce52a8cf69e",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=username",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "dd40870b-0bfd-4fc3-80e4-54c810a749a2",
+          "comment": "",
+          "command": "type",
+          "target": "id=username",
+          "targets": [],
+          "value": "admin"
+        },
+        {
+          "id": "e9d5e2d5-c4c7-46c9-b3e6-bf44432956e2",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "MAT_KHAU_ADMIN"
+        },
+        {
+          "id": "b1e97a1c-4dd9-4fbc-9ca0-d04feed6dc84",
+          "comment": "",
+          "command": "click",
+          "target": "id=login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "25b2a989-f06a-49d3-a72b-3ef961eea590",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=calendar",
+          "targets": [],
+          "value": "20000"
+        },
+        {
+          "id": "a3d15ed7-17e5-4c30-bd10-d44cf8bbb9ca",
+          "comment": "",
+          "command": "open",
+          "target": "/index.php/providers",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9794a80d-d839-48a0-add8-e8152bb81ae8",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=add-provider",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "14aeeccf-c4f1-42d5-997c-346ef8eeeb38",
+          "comment": "",
+          "command": "click",
+          "target": "id=add-provider",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "570a0350-0f9a-4219-ac1c-a6886e6f6b21",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=first-name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "610cb251-0a70-4b9d-b6f8-a049ee68bf70",
+          "comment": "",
+          "command": "type",
+          "target": "id=first-name",
+          "targets": [],
+          "value": "Selenium"
+        },
+        {
+          "id": "e301e336-6134-42b6-95ba-faaccf0ed841",
+          "comment": "",
+          "command": "type",
+          "target": "id=last-name",
+          "targets": [],
+          "value": "Trùng tên"
+        },
+        {
+          "id": "bb50d448-8eb2-4770-9711-9e04fc3028df",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "selenium.trung@test.local"
+        },
+        {
+          "id": "858ce23c-8c20-4e22-b09e-87450b1eaa73",
+          "comment": "",
+          "command": "type",
+          "target": "id=phone-number",
+          "targets": [],
+          "value": "0901999999"
+        },
+        {
+          "id": "d4693ea2-a568-471b-b879-ba651877394c",
+          "comment": "",
+          "command": "type",
+          "target": "id=username",
+          "targets": [],
+          "value": "bs.an"
+        },
+        {
+          "id": "c36e09dd-ce65-43e5-8b2f-90d47926d889",
+          "comment": "",
+          "command": "click",
+          "target": "id=first-name",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8aacaf0e-ac2d-4ed8-9a5a-78ebf4bc72e3",
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0c6c9280-38e2-4156-861b-490fc7a836f4",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "Selenium123"
+        },
+        {
+          "id": "297d8722-74a5-469c-95d4-2b41b01480c9",
+          "comment": "",
+          "command": "type",
+          "target": "id=password-confirm",
+          "targets": [],
+          "value": "Selenium123"
+        },
+        {
+          "id": "96add512-6008-4ac3-a726-9704728d94f4",
+          "comment": "",
+          "command": "click",
+          "target": "id=save-provider",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d80b366d-45d8-4c2b-91b8-8457f2c592fb",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=//*[contains(text(),'username is already in use')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "810c6f40-f81e-46d6-89fc-4a42cd6e5b65",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[contains(text(),'The provided username is already in use')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "9e1592ba-5add-4b25-89e3-0269b89d8514",
+      "name": "Quan tri M3-M5",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "4dc7c184-dea5-4c34-b309-4af055415450",
+        "7aebe0c9-701b-4782-a9f6-a144686b5940",
+        "c46123ab-f4e6-495e-a95a-14e12b271770"
+      ]
+    }
+  ],
+  "urls": [
+    "http://localhost:8888/"
+  ],
+  "plugins": []
+}

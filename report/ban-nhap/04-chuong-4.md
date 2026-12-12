@@ -200,7 +200,7 @@ Bảng 4.6. 6 công cụ SQA áp dụng cho chức năng đăng nhập
 | --- | --- | --- |
 | Quy trình và hướng dẫn công việc | Quy trình QT-DN 10 bước (B1 xác định yêu cầu → B10 tổng hợp), vai trò, hướng dẫn công việc cho từng bước | Mỗi bước có đầu vào, đầu ra, người thực hiện, điều kiện chuyển bước |
 | Biểu mẫu | BM-01 nhật ký thực thi, BM-02 phiếu báo lỗi, BM-03 phiếu phân tích tĩnh, BM-04 báo cáo tổng hợp | Dùng thật khi chạy 04–05/12 |
-| Checklist | 28 mục kiểm tra bảo mật đăng nhập (CL-01 đến CL-28) | Đạt 14, Đạt một phần 2, Không đạt 11, Chưa kiểm 1 |
+| Checklist | 28 mục kiểm tra bảo mật đăng nhập (CL-01 đến CL-28) | Đạt 14, Đạt một phần 2, Không đạt 12 |
 | Công cụ CASE quản lý lỗi | GitHub Issues: nhãn, mẫu, milestone, vòng đời lỗi | 6 lỗi đăng nhập (BUG-01 đến 04, 08, 09) và 12 phiếu phân tích tĩnh SA-01 đến SA-12 |
 | Test case | 20 case M7 (6 gốc + 14 bổ sung) | Đạt 13, Không đạt 7 |
 | Phân tích tĩnh | Rà soát thủ công theo checklist 9 file mã đăng nhập; PHPStan mức 5 | 12 phát hiện: 10 đã xác nhận bằng chạy thử, 0 bác bỏ, 2 còn dự đoán. PHPStan: 228 cảnh báo thô đều giả; có cấu hình còn 5 (2 lỗi kiểu dữ liệu nhẹ, 3 giả) |

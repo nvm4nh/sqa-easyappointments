@@ -1,0 +1,27 @@
+# CL-12 chay 12/12/2026; gio trong log la gio container (UTC), tuc 22:02 gio Viet Nam
+447:| 'csrf_token_name' = The token name
+448:| 'csrf_cookie_name' = The cookie name
+451:$config['csrf_protection'] = true;
+452:$config['csrf_token_name'] = 'csrf_token';
+453:$config['csrf_cookie_name'] = 'csrf_cookie';
+2026-12-12 15:02:17
+A lan 1: HTTP 200 {"success":false,"message":"Invalid credentials provided, please try again."}
+A lan 2: HTTP 200 {"success":false,"message":"Invalid credentials provided, please try again."}
+A lan 3: HTTP 200 {"success":false,"message":"Invalid credentials provided, please try again."}
+A lan 4: HTTP 200 {"success":false,"message":"Invalid credentials provided, please try again."}
+A lan 5: HTTP 200 {"success":false,"message":"Invalid credentials provided, please try again."}
+A lan 6: HTTP 429 {"success":false,"message":"Too many login attempts. Please try again in a few minutes."}
+A lan 7: HTTP 429 {"success":false,"message":"Too many login attempts. Please try again in a few minutes."}
+A file dem trong cache: 1
+drwxr-xr-x 1 www-data www-data 4096 Dec 12 15:02 storage/cache
+dr-xr-xr-x 1 www-data www-data 4096 Dec 12 15:02 storage/cache
+B lan 1: HTTP 200 {"success":false,"message":"Invalid credentials provided, please try again."}
+B lan 2: HTTP 200 {"success":false,"message":"Invalid credentials provided, please try again."}
+B lan 3: HTTP 200 {"success":false,"message":"Invalid credentials provided, please try again."}
+B lan 4: HTTP 200 {"success":false,"message":"Invalid credentials provided, please try again."}
+B lan 5: HTTP 200 {"success":false,"message":"Invalid credentials provided, please try again."}
+B lan 6: HTTP 200 {"success":false,"message":"Invalid credentials provided, please try again."}
+B lan 7: HTTP 200 {"success":false,"message":"Invalid credentials provided, please try again."}
+B file dem trong cache: 0
+drwxr-xr-x 1 www-data www-data 4096 Dec 12 15:02 storage/cache
+2026-12-12 15:02:20
