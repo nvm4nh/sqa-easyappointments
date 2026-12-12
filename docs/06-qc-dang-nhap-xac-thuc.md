@@ -209,7 +209,7 @@ Cột "Dự đoán từ code" là kết quả đọc mã, **không phải** kế
 | CL-09 | Thông báo rõ khi bị khóa, có thời gian mở khóa | TC-M7-03, TC-M7-13 | `Login.php:73-81` (chuỗi tiếng Anh, không nói thời gian cụ thể) | Đạt một phần | TC-M7-03 | |
 | CL-10 | Giới hạn áp dụng cho mọi đường xác thực (form, API) | TC-M7-18 | `Api.php:78-90` không có bộ đếm | Không đạt | TC-M7-18 | |
 | CL-11 | Có CAPTCHA có thể bật, CAPTCHA dùng một lần | TC-M7-20 | `Login.php:90-128`, `:113-114` | Đạt (khi bật) | TC-M7-20 | |
-| CL-12 | Lỗi hạ tầng (cache) không làm tắt cơ chế giới hạn | Đọc mã | `Login.php:223-225`, `:242-245` | Không đạt (cho qua khi lỗi) | | |
+| CL-12 | Lỗi hạ tầng (cache) không làm tắt cơ chế giới hạn | Đọc mã | `Login.php:223-225`, `:242-245` | Không đạt (cho qua khi lỗi) | Không đạt (chạy 12/12/2026: thư mục cache chỉ đọc thì 7/7 lần sai không bị chặn; `testing/evidence/CL-12/`) | |
 | **C. Thông báo lỗi và dữ liệu vào** | | | | | | |
 | CL-13 | Sai tên đăng nhập và sai mật khẩu cho cùng thông báo | TC-M7-02 | `Login.php:168-171` | Đạt | TC-M7-02 | |
 | CL-14 | Thời gian phản hồi không lộ tên đăng nhập có tồn tại | Đo cột Time trong DevTools, 10 lần mỗi loại | `Accounts.php:58-60` trả về trước bcrypt; `Login.php:166` thêm trễ ngẫu nhiên | Cần kiểm (nghi lộ qua thời gian) | | |

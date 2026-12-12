@@ -411,7 +411,7 @@ Các mục gắn test case lấy kết quả của test case đó (chạy ngày 
 | CL-09 | Thông báo rõ khi bị khóa, có thời gian mở | Không đạt | TC-M7-13, BUG-02 |
 | CL-10 | Giới hạn áp dụng cho cả form và API | Không đạt | TC-M7-18, BUG-09 |
 | CL-11 | CAPTCHA bật được, dùng một lần | Đạt | TC-M7-20 Đạt |
-| CL-12 | Cache lỗi không làm tắt giới hạn | Chưa kiểm | Muốn kiểm phải làm hỏng thư mục cache trong container, tức là thay đổi môi trường, nên không làm. Vẫn là dự đoán từ code (SA-03). |
+| CL-12 | Cache lỗi không làm tắt giới hạn | Không đạt | Kiểm bổ sung 12/12/2026 22:02 (`testing/evidence/CL-12/CL-12_log.txt`): 7 lần đăng nhập sai liên tiếp cùng IP. Cache bình thường: lần 6, 7 bị HTTP 429. Thư mục storage/cache chỉ đọc (chmod 555, mô phỏng cache lỗi): cả 7 lần trả "Invalid credentials", không lần nào bị chặn, không tạo file đếm. Đã trả quyền 755 ngay sau đó. Xác nhận SA-03. |
 | CL-13 | Sai tên và sai mật khẩu cùng thông báo | Đạt | TC-M7-02 Đạt. CL-14 cũng cho thấy cùng thông báo "Invalid credentials provided, please try again." |
 | CL-14 | Thời gian phản hồi không lộ tên đăng nhập | Không đạt | 10 cặp lần thử (xóa bộ đếm trước mỗi cặp). Tên không tồn tại: trung vị 239 ms (129–325 ms). Tên có tồn tại, sai mật khẩu: trung vị 354 ms (271–463 ms). Chênh khoảng 115 ms. Hai khoảng có chồng lên nhau nên một lần đo đơn lẻ chưa đủ phân biệt, nhưng đo lặp nhiều lần thì phân biệt được. |
 | CL-15 | Kiểm tra dữ liệu vào ở server | Đạt | TC-M7-10: server từ chối dữ liệu sai định dạng (HTTP 400). Case Không đạt vì cách hiển thị, xem CL-17. |
@@ -429,7 +429,7 @@ Các mục gắn test case lấy kết quả của test case đó (chạy ngày 
 | CL-27 | Đặt lại mật khẩu hủy phiên cũ | Không đạt | Phiên A đăng nhập bs.binh. Dùng link trong thư để đặt mật khẩu mới (HTTP 200). Sau đó phiên A mở lại /calendar vẫn vào được (`CL-27_1.png`). Mật khẩu bs.binh đã đặt lại về như cũ và đã thử đăng nhập lại thành công. |
 | CL-28 | Ghi log đăng nhập kèm IP, không ghi mật khẩu | Đạt một phần | `log_threshold = 1`, tức chỉ ghi lỗi. Log có 8 dòng "Login rate limit exceeded for IP: 172.19.0.1", không có dòng nào cho đăng nhập thành công hay thất bại thường. Không tìm thấy các mật khẩu thử (saimatkhau, Bacsi@123, Tamthoi@123, 1234567) trong log. |
 
-Tổng: **14 Đạt, 2 Đạt một phần, 11 Không đạt, 1 Chưa kiểm** (28 mục). Dự đoán từ code ban đầu là 12 Đạt, 3 Đạt một phần, 10 Không đạt, 3 Cần kiểm. Chỗ khác chính:
+Tổng: **14 Đạt, 2 Đạt một phần, 12 Không đạt** (28 mục; CL-12 kiểm bổ sung ngày 12/12/2026). Dự đoán từ code ban đầu là 12 Đạt, 3 Đạt một phần, 10 Không đạt, 3 Cần kiểm. Chỗ khác chính:
 - CL-14 thành Không đạt sau khi đo;
 - CL-09 thành Không đạt vì thông báo khóa không nêu thời gian chờ (BUG-02);
 - CL-28 thành Đạt một phần.
@@ -440,7 +440,7 @@ Tổng: **14 Đạt, 2 Đạt một phần, 11 Không đạt, 1 Chưa kiểm** (
 | --- | --- | --- |
 | SA-01 | Đã xác nhận | TC-M7-14 (BUG-08), TC-M7-16 (BUG-03), CL-07, CL-08 |
 | SA-02 | Đã xác nhận | TC-M7-13 (BUG-02): thử lại khi đang bị khóa làm tính lại 5 phút; request HTTP 400 vẫn tăng bộ đếm (BUG-01) |
-| SA-03 | Còn dự đoán | CL-12 chưa kiểm; PHPStan cảnh báo Login.php:201 là cảnh báo giả, không đủ để kết luận |
+| SA-03 | Đã xác nhận | CL-12 (12/12/2026): khi thư mục cache không ghi được, giới hạn 5 lần sai không còn tác dụng. Ghi nhận theo phiếu SA-03, mức Minor; chưa lập issue BUG riêng vì chỉ xảy ra khi máy chủ đã có sự cố ghi cache. |
 | SA-04 | Đã xác nhận | TC-M7-18 (BUG-09), CL-10 |
 | SA-05 | Đã xác nhận | CL-14: chênh trung vị khoảng 115 ms giữa tên có và không tồn tại |
 | SA-06 | Đã xác nhận | TC-M7-17 (BUG-04), CL-18 |
