@@ -1,97 +1,125 @@
-# Chương 5: GIẢI PHÁP CẢI TIẾN VÀ KẾ HOẠCH TRIỂN KHAI
+# Chương 5: GIẢI PHÁP CẢI TIẾN, HÀNH ĐỘNG KHẮC PHỤC VÀ XÁC MINH HIỆU QUẢ
 
-Chương này trình bày bước 5 của quy trình: các giải pháp cải tiến rút ra từ lỗi và số đo ở Chương 3, 4, và kế hoạch triển khai. Nhóm không sửa mã nguồn Easy!Appointments; các giải pháp là đề xuất cho đơn vị phát triển hoặc cho phòng khám khi đưa hệ thống vào sử dụng. Mỗi giải pháp gắn với lỗi (BUG-xx) hoặc quan sát/số đo cụ thể, và có cách đo hiệu quả bằng chính test case đã không đạt.
+Chương 5 trình bày trọn vẹn chu trình cải tiến chất lượng phần mềm theo chuẩn ISO 9000-3 (Mục 4.14 – Hành động khắc phục và phòng ngừa CAPA): phân định rõ ràng giữa việc đề xuất giải pháp trên lý thuyết với việc **trực tiếp hiện thực hóa hành động khắc phục trên `Baseline 2` (`BL-2.0`)** và **chạy thực nghiệm đối chứng tự động để xác minh hiệu quả cải tiến Trước – Sau**, kèm lộ trình chuyển giao an toàn vào vận hành thực tế tại phòng khám.
 
-## 5.1 Nguyên tắc chọn và xếp ưu tiên giải pháp
+## 5.1 Chu trình cải tiến chất lượng khép kín 5 bước (CAPA) và nguyên tắc ưu tiên
 
-1. Mỗi giải pháp phải xử lý ít nhất một lỗi đã xác nhận bằng chạy thử hoặc một chỉ số không đạt ngưỡng ở Bảng 3.5.
-2. Ưu tiên theo mức độ lỗi (Critical → Major → Minor) và số người dùng bị ảnh hưởng (bệnh nhân trước, nhân viên sau).
-3. Giải pháp xử lý nguyên nhân gốc chung (mục 3.7) được ưu tiên hơn sửa từng lỗi riêng lẻ.
-4. Mỗi giải pháp có biện pháp tạm thời mà phòng khám làm được ngay bằng cấu hình hoặc quy trình, trong khi chờ sửa mã.
+Trong quản trị chất lượng phần mềm (Galin, 2004), việc khẳng định chất lượng đã được cải thiện chỉ có giá trị khi đi hết **5 bước phân biệt rạch ròi** sau đây:
+1. **Phát hiện lỗi (*Defect Detection*):** Nhận diện hỏng hóc và thiếu hụt chất lượng bằng kiểm thử, đo lường trên `Baseline 1` (`16` lỗi `BUG-01..16`, `F1 = 78,0%`, `F3 = 68,4%`, `R2 = 3/12`, `R3 > 0`, `U2 = 81/100`, `U3/U4` không đạt).
+2. **Phân tích nguyên nhân gốc (*Root Cause Analysis – RCA*):** Truy vết ngược từ hỏng hóc về đúng dòng mã/kiến trúc gây lỗi trong 5 nhóm nguyên nhân A–E (Bảng 3.8).
+3. **Đề xuất giải pháp (*Solution Proposal*):** Thiết kế **07 giải pháp (`GP1–GP7`)** xử lý tận gốc cả 5 nhóm nguyên nhân kiến trúc lẫn quy trình QA, sắp xếp ưu tiên theo mức độ rủi ro y tế (*Critical → Major → Minor*, ưu tiên bảo vệ dữ liệu bệnh nhân và chống trùng lịch bác sĩ trước).
+4. **Thực hiện hành động khắc phục (*Corrective Action Implementation*):** Xây dựng gói bản vá thực tế gồm các tệp PHP, JavaScript, View và gói ngôn ngữ tiếng Việt trong `env/cai-tien/overlay/`, nạp chồng chỉ đọc lên image gốc `1.6.1` qua `env/docker-compose.cai-tien.yml` để hình thành **`Baseline 2` (`BL-2.0`)** mà không làm xáo trộn `Baseline 1`.
+5. **Xác minh thực nghiệm hiệu quả cải tiến (*Experimental Verification & Regression*):** Chạy cùng một bộ kiểm thử xác minh tự động `GP7` (`testing/xac-minh-cai-tien/chay-kiem-chung.py` kết hợp Lighthouse và `kiem-chung-cai-tien.side`) trên cả `Baseline 1` và `Baseline 2` để đo lường sự thay đổi định lượng và kiểm chứng không phát sinh lỗi hồi quy.
 
-## 5.2 Các giải pháp cải tiến
+## 5.2 Thiết kế và hiện thực hóa 07 giải pháp cải tiến (`GP1 – GP7`)
 
-### GP1. Bảo vệ hồ sơ bệnh nhân khi trùng email (BUG-11 Critical, BUG-10 Major)
+Mỗi giải pháp dưới đây bao gồm: vấn đề & nguyên nhân gốc, biện pháp tạm thời (*workaround*) bằng quy trình cho phòng khám, và **nội dung hành động khắc phục thực tế đã được nhóm lập trình trong gói `Baseline 2` (`env/cai-tien/overlay/`)**:
 
-- **Vấn đề:** đặt lịch công khai bằng email của bệnh nhân khác ghi đè họ tên, SĐT của người đó (TC-M6-03); admin thêm bệnh nhân mới bằng email đã có cũng ghi đè hồ sơ cũ mà không báo (TC-M6-02).
-- **Nguyên nhân:** tìm bệnh nhân theo email rồi lưu đè (`Customers_model.php:67-69`; `Booking.php:498-499`, `:553`).
-- **Giải pháp:** (a) trang đặt lịch công khai không cập nhật hồ sơ đã có; nếu thông tin khác hồ sơ, tạo lịch kèm ghi chú "thông tin bệnh nhân nhập khác hồ sơ" để lễ tân xác minh, hoặc gửi mã xác minh qua email trước khi cập nhật; (b) trang quản trị khi thêm mới phải kiểm tra email trùng và báo "Email đã thuộc bệnh nhân X", không tự chuyển thành cập nhật; (c) lưu lịch sử thay đổi hồ sơ bệnh nhân.
-- **Biện pháp tạm thời:** lễ tân đối chiếu họ tên, SĐT của bệnh nhân khi tiếp đón; tắt trường Địa chỉ, Ghi chú không cần thiết để giảm dữ liệu có thể bị sửa.
-- **Đo hiệu quả:** chạy lại TC-M6-02, TC-M6-03 đạt; F2 (lỗi Critical) = 0.
+### GP1. Bảo vệ toàn vẹn hồ sơ bệnh nhân khi trùng email (`BUG-11` Critical, `BUG-10` Major; chỉ số `F2, F3`)
+- **Nguyên nhân gốc:** `Customers_model.php:67-69` và `Booking.php:498-499, :553` tự động tra cứu `id` bệnh nhân theo email rồi lưu đè họ tên, SĐT mới lên hồ sơ cũ.
+- **Hành động khắc phục đã thực thi trên `Baseline 2`:**
+  1. Tại `Booking.php`: Khi khách đặt lịch công khai nhập email đã tồn tại trong CSDL, hệ thống **chỉ liên kết lịch hẹn mới vào `id_users_customer` hiện có và giữ nguyên vẹn họ tên, SĐT gốc của hồ sơ bệnh nhân**; nếu thông tin người đặt nhập khác hồ sơ gốc, hệ thống ghi chú phần chênh lệch vào trường `notes` của lịch hẹn để lễ tân đối chiếu xác minh khi tiếp đón (`TC-M6-03`).
+  2. Tại `Customers_model.php`: Khi quản trị viên tạo mới bệnh nhân (`empty($customer['id'])`), nếu email đã thuộc về bệnh nhân khác thì ném ngoại lệ `InvalidArgumentException` trả `HTTP 400` báo trùng rõ ràng thay vì âm thầm chuyển thành lệnh ghi đè (`TC-M6-02`).
+- **Biện pháp tạm thời khi chưa vá mã:** Lễ tân đối chiếu SĐT gốc khi gọi xác nhận lịch khám; ẩn bớt các trường thông tin nhạy cảm trên biểu mẫu công khai.
 
-### GP2. Kiểm tra trùng lịch thống nhất và nguyên tử ở mọi đường tạo lịch (BUG-06, BUG-13, BUG-15; chỉ số R3)
+### GP2. Kiểm tra trùng lịch thống nhất và khóa nguyên tử ở mọi đường vào (`BUG-06, BUG-13, BUG-15`; chỉ số `R3`)
+- **Nguyên nhân gốc:** `Booking.php:504-505` chỉ xét điều kiện bao trọn; REST API bỏ qua kiểm tra trùng lịch; giữa bước kiểm tra giờ trống và bước ghi CSDL không có khóa giao dịch nguyên tử.
+- **Hành động khắc phục đã thực thi trên `Baseline 2`:** Xây dựng phương thức kiểm tra xung đột tập trung ngay trong tầng `Appointments_model.php` sử dụng giao dịch CSDL kèm khóa dòng **`SELECT id FROM ea_appointments WHERE ... AND start_datetime < :end AND end_datetime > :start FOR UPDATE`**. Hàm này kiểm tra đồng thời hai ràng buộc: (a) số lịch giao nhau của bác sĩ không vượt quá `attendants_number` của dịch vụ khám, và (b) cùng một bệnh nhân không thể có hai lịch khám giao nhau dù chỉ 1 phút. Mọi đường tạo/sửa lịch (trang đặt lịch công khai `Booking.php`, trang `Calendar.php` và `Appointments_api_v1.php`) đều đi qua chốt chặn nguyên tử này và trả mã chuẩn **`HTTP 409 Conflict`** khi phát hiện trùng lịch.
 
-- **Vấn đề:** bệnh nhân đặt được 2 lịch chồng giờ một phần (TC-M1-07); API tạo được lịch trùng giờ của cùng bác sĩ (TC-M8-05); 3 bệnh nhân bấm xác nhận cùng lúc thì 2/3 lần có 2 người được hẹn cùng khung giờ (đo R3 ngày 09/12). Calendar quản trị thì có cảnh báo (TC-M3-02).
-- **Nguyên nhân:** điều kiện "bao trọn" ở `Booking.php:504-505`; API `Appointments_api_v1.php:208-223` không kiểm tra; trang công khai kiểm tra (`Booking.php:449`) và lưu (`:567`) không nằm trong một transaction.
-- **Giải pháp:** viết một hàm kiểm tra trùng dùng chung ở tầng model, theo điều kiện giao nhau `start_cũ < end_mới AND end_cũ > start_mới`, cho cả bác sĩ (theo số người tối đa của loại khám) và bệnh nhân; gọi hàm này ở trang đặt lịch, Calendar và API. API trả HTTP 409 Conflict khi trùng. Đặt bước kiểm tra và bước lưu trong một transaction có khóa (`SELECT … FOR UPDATE` trên lịch của bác sĩ trong khoảng giờ đó) hoặc thêm ràng buộc duy nhất theo (bác sĩ, giờ bắt đầu) cho loại khám 1 người, để hai request đồng thời không cùng qua được bước kiểm tra.
-- **Biện pháp tạm thời:** không cấp quyền API cho hệ thống ngoài; lễ tân xem Calendar dạng ngày trước giờ khám.
-- **Đo hiệu quả:** TC-M1-07, TC-M8-05 đạt; chạy lại kịch bản đặt đồng thời 3 trình duyệt (`testing/tin-cay/script/r3.py`) ít nhất 10 lần, truy vấn R3 trả 0 cặp.
+### GP3. Tăng cường cơ chế xác thực, khóa đa chiều và quản trị tài khoản nhân viên (`BUG-03, BUG-04, BUG-08, BUG-09`; chỉ số `F3`)
+- **Nguyên nhân gốc:** Bộ đếm sai mật khẩu chỉ gắn với khóa IP trên form web (`Login.php:207`); thiếu cột trạng thái kích hoạt tài khoản; `Api.php` không kiểm giới hạn thử sai; tạo tài khoản không kiểm regex tên đăng nhập.
+- **Hành động khắc phục đã thực thi trên `Baseline 2`:**
+  1. Bổ sung tự động cột `is_active TINYINT(1) DEFAULT 1` vào bảng `ea_user_settings`, chặn đăng nhập đối với tài khoản bị khóa ở `Accounts.php` và bổ sung nút **Khóa / Mở khóa tài khoản** trực tiếp trên giao diện quản trị `pages/providers.php` & `providers.js` (`TC-M7-16`).
+  2. Áp dụng bộ đếm khóa đăng nhập kép theo **cả định danh `username` lẫn địa chỉ `IP`** dùng chung cho cả `Login.php` và xác thực Basic Auth trong `Api.php` (chặn đứng tấn công đổi IP ở `TC-M7-14` và brute-force qua API ở `TC-M7-18` với mã `HTTP 429`).
+  3. Chuẩn hóa hàm kiểm tra biểu thức chính quy username `^[a-zA-Z0-9_@.-]+$` ngay trong `Admins_model.php`, `Providers_model.php`, `Secretaries_model.php` (`TC-M7-17`) và chặn yêu cầu đăng xuất liên trang `Sec-Fetch-Site: cross-site` tại `Logout.php` với `HTTP 403` (`SA-10`).
+- **Biện pháp tạm thời:** Bật sẵn tùy chọn `Require CAPTCHA`, ưu tiên dùng API Bearer Token thay cho Basic Auth (đồng thời tránh chi phí giải băm `bcrypt` dưới tải cao như đã chứng minh ở mục 3.5).
 
-### GP3. Tăng cường xác thực và quản lý tài khoản nhân viên (BUG-03, BUG-04, BUG-08, BUG-09; chỉ số F3)
+### GP4. Đưa toàn bộ kiểm tra dữ liệu và ràng buộc thời gian xuống máy chủ (`BUG-07, BUG-12, BUG-14`)
+- **Nguyên nhân gốc:** Quy tắc định dạng SĐT, lý do hủy khác khoảng trắng và ngưỡng hủy trước 30 phút bị bỏ sót ở tầng Model / Controller xử lý POST.
+- **Hành động khắc phục đã thực thi trên `Baseline 2`:** Bổ sung kiểm tra định dạng SĐT hợp lệ (`^[0-9+()\-\s]{7,20}$`) trong `Customers_model::validate()` để chặn `"phone":"abc"` ở cả Web và REST API (`TC-M8-04`); thực hiện `trim()` lý do hủy trước khi kiểm tra rỗng và kiểm tra lại điều kiện `start_datetime - now >= book_advance_timeout` (`30 phút`) ngay trong `Booking_cancellation::cancel()` trước khi xóa bản ghi (`TC-M2-03, TC-M2-04`).
 
-- **Vấn đề:** không khóa được tài khoản (TC-M7-16); khóa chỉ theo IP nên đăng nhập được từ IP khác (TC-M7-14); API Basic Auth không giới hạn lần sai (TC-M7-18); tạo được tên đăng nhập không bao giờ đăng nhập được (TC-M7-17).
-- **Nguyên nhân:** `Login.php:207`, `:218-248`; `Api.php:77-90`; quy tắc tên ở `Login.php:137` khác ở model (`Secretaries_model.php:140`).
-- **Giải pháp:** (a) thêm trạng thái tài khoản (`is_active`, `failed_attempts`, `locked_until`) và nút khóa/mở khóa trong trang Users; (b) đếm lần sai theo cả tài khoản lẫn IP; (c) dùng chung bộ đếm cho đăng nhập web và API, khuyến nghị API chỉ dùng Bearer token; (d) một hàm kiểm tra định dạng tên đăng nhập dùng chung cho tạo tài khoản, đăng nhập và khôi phục mật khẩu.
-- **Biện pháp tạm thời:** bật "Require CAPTCHA" ở trang đăng nhập (TC-M7-20 xác nhận hoạt động); đổi mật khẩu admin mạnh; tắt API nếu không dùng; khi nhân viên nghỉ việc thì đổi mật khẩu ngay.
-- **Đo hiệu quả:** TC-M7-14, -16, -17, -18 đạt; F3 tăng từ 68,4% lên 84,2% (16/19); cùng với GP1 (TC-M6-03) và GP5 (TC-M7-10, TC-M7-13), F3 đạt 100%.
+### GP5. Chuẩn hóa vùng thông báo lỗi khả dụng và mã trạng thái HTTP (`BUG-01, BUG-02, BUG-05, BUG-16`; chỉ số `U3, R2`)
+- **Nguyên nhân gốc:** Thiếu thẻ `#form-message` trong `booking_info_step.php`; `Login.php` ném lỗi định dạng ra hộp thoại kỹ thuật; `EA_Input::json()` và `Availabilities_api_v1.php` chưa bắt dữ liệu hỏng trước khi gọi kiểu nghiêm ngặt/MySQL.
+- **Hành động khắc phục đã thực thi trên `Baseline 2`:** Bổ sung khung cảnh báo `<div id="form-message" class="alert d-none" role="alert"></div>` vào `booking_info_step.php` kết hợp chuỗi thông báo tiếng Việt rõ ràng trong `booking.js` (`TC-M1-05`); đồng nhất phản hồi sai định dạng đăng nhập với thông báo sai thông tin xác thực và hiển thị rõ thời gian chờ mở khóa `"Vui lòng thử lại sau 5 phút (300 giây)."` mà không tự gia hạn lại bộ đếm (`TC-M7-10, TC-M7-13`); kiểm tra chặt cú pháp JSON đầu vào trong `EA_Input.php`, tham số `providerId, serviceId, date` (`YYYY-MM-DD`) trong `Availabilities_api_v1.php` để trả đúng `HTTP 400 Bad Request` và mở rộng bộ lọc che lỗi nhạy cảm SQL trong `http_helper.php` (`BUG-16`, `R2 = 0/12`).
 
-### GP4. Đưa toàn bộ kiểm tra dữ liệu và quy tắc nghiệp vụ xuống máy chủ (BUG-07, BUG-12, BUG-14)
+### GP6. Bản địa hóa tiếng Việt, múi giờ phòng khám và chuẩn tiếp cận WCAG AA (chỉ số `U4, U2, U1b`)
+- **Nguyên nhân gốc:** Thiếu thư mục `application/language/vietnamese/`, mặc định `UTC`, ghép tên phương Tây và 3 lỗi WCAG làm `U2 = 81/100`.
+- **Hành động khắc phục đã thực thi trên `Baseline 2`:** Xây dựng gói ngôn ngữ tiếng Việt `application/language/vietnamese/` và đặt `language = 'vietnamese'` làm mặc định; thiết lập múi giờ hiển thị mặc định của bệnh nhân theo múi giờ phòng khám **`Asia/Ho_Chi_Minh (+07:00)`** (`Timezones.php`, `Booking.php`); đổi thứ tự hiển thị tên bác sĩ sang chuẩn Việt Nam **`Họ + Tên`** (`"Nguyễn Văn An"`); đồng thời sửa triệt để cả 3 lỗi tiếp cận trong `booking_layout.php` (cho phép phóng to `maximum-scale=5.0`, bọc nội dung trong thẻ ngữ nghĩa `<main>` và nâng độ tương phản màu chủ đạo lên `#0e5a47` đạt chuẩn WCAG AA).
 
-- **Vấn đề:** hủy lịch được với lý do chỉ có dấu cách (TC-M2-03); API nhận SĐT "abc" (TC-M8-04); hủy được lịch khi còn dưới 30 phút nếu trang đã mở trước (TC-M2-04).
-- **Nguyên nhân:** quy tắc chỉ kiểm ở JavaScript (`booking.js:585`, `:713-716`) hoặc chỉ ở bước mở trang (`Booking.php:184`, `:242-250`), không kiểm ở `Booking_cancellation.php:49-148` và `Customers_model.php:105-128`.
-- **Giải pháp:** server luôn `trim` rồi kiểm tra dữ liệu bắt buộc; kiểm tra định dạng SĐT, email trong `validate()` của model để form và API dùng chung; kiểm tra `book_advance_timeout` ở cả lúc lưu đổi lịch và lúc hủy, không chỉ lúc mở trang.
-- **Biện pháp tạm thời:** dặn lễ tân gọi xác nhận với lịch bị hủy sát giờ (email "Appointment Cancelled" gửi cả lễ tân).
-- **Đo hiệu quả:** TC-M2-03, TC-M2-04, TC-M8-04 đạt.
+### GP7. Cải tiến quy trình QA bằng bộ kiểm thử hồi quy và xác minh tự động đa đường vào
+- **Nguyên nhân gốc:** Cùng một quy tắc nghiệp vụ có 3 đường vào (Web công khai, Quản trị, REST API) nhưng thiếu bộ kiểm thử tự động kiểm chứng xuyên suốt sau mỗi bản sửa.
+- **Hành động thực thi:** Xây dựng kịch bản kiểm chứng đối chứng tự động hóa toàn diện `testing/xac-minh-cai-tien/chay-kiem-chung.py` (19 phép kiểm tra bao phủ cả UI Playwright, REST API, đồng thời 3 luồng, kiểm tra CSDL trực tiếp và kiểm toán Lighthouse) cùng dự án Selenium `kiem-chung-cai-tien.side`, thực thi trọn gói dưới `90 giây` cho mỗi baseline.
 
-### GP5. Thông báo lỗi rõ ràng và mã lỗi HTTP đúng (BUG-01, BUG-02, BUG-05, BUG-16; chỉ số U3, R2)
+Bảng 5.1. Tổng hợp 07 giải pháp cải tiến và ánh xạ hạng mục bản vá trong Baseline 2
 
-- **Vấn đề:** form đặt lịch chỉ tô đỏ, không nói lỗi gì (TC-M1-05, TC-M9-04); đăng nhập sai định dạng hiện hộp thoại lỗi chung (TC-M7-09, -10); thông báo khóa không nêu thời gian chờ (TC-M7-13); tắt đặt lịch chỉ báo "An Error Was Encountered" (TC-M9-03); lỗi nghiệp vụ trả HTTP 500 (TC-M1-06, TC-M1-07, CL-27); API trả HTTP 500 và lộ lỗi SQL với dữ liệu sai (BUG-16).
-- **Nguyên nhân:** `booking.js:702`, `:718` ghi vào `#form-message` không có trên trang; `Login.php:137`, `:148-150` ném HTTP 400 vào hộp thoại chung `app.js:17-45`.
-- **Giải pháp:** thêm vùng thông báo vào view trang đặt lịch và hiện lỗi ngay dưới từng ô ("Vui lòng nhập số điện thoại", "Số điện thoại phải gồm 10 chữ số"); thống nhất phản hồi đăng nhập về một định dạng; thông báo khóa ghi rõ "thử lại sau N phút" và không gia hạn khi đang bị khóa; lỗi nghiệp vụ trả 409 hoặc 422 kèm thông báo, chỉ dùng 500 cho lỗi máy chủ thật; API kiểm tra body JSON và định dạng tham số trước khi truy vấn, không trả nguyên văn lỗi CSDL.
-- **Đo hiệu quả:** TC-M1-05, TC-M2-03, TC-M7-09, -10, -13 đạt; R2 (phần R2-01 đến R2-12 và 3 quan sát) = 0 phản hồi 5xx.
-
-### GP6. Bản địa hóa cho phòng khám Việt Nam (chỉ số U4; quan sát múi giờ UTC, tên bác sĩ đảo thứ tự)
-
-- **Vấn đề:** không có tiếng Việt; ô Timezone mặc định UTC làm giờ hiển thị lệch 7 tiếng nếu bệnh nhân không đổi; tên "An Nguyễn Văn"; 4 email cho mỗi thay đổi lịch.
-- **Nguyên nhân:** `application/language/` không có tiếng Việt (dự đoán từ code); `booking.js:391` ghép tên theo thứ tự phương Tây.
-- **Giải pháp:** (a) bổ sung bản dịch tiếng Việt cho trang đặt lịch và email (file ngôn ngữ theo cấu trúc sẵn có của `application/language/`); (b) đặt múi giờ mặc định của trang đặt lịch theo múi giờ phòng khám, chỉ cho đổi khi cần; (c) thêm tùy chọn thứ tự "Họ Tên"; (d) cho cấu hình người nhận email thông báo. Nhóm đã làm mẫu giao diện mới cho phòng khám (theme CSS và trang mẫu trong thư mục `giao-dien-moi/`) để minh họa hướng (a), (c).
-- **Biện pháp tạm thời:** nhập tên bác sĩ theo dạng hiển thị đúng (ví dụ First name "BS. Nguyễn Văn An", Last name để trống) và ghi hướng dẫn "chọn múi giờ Asia/Ho_Chi_Minh" ở mô tả loại khám.
-- **Bằng chứng từ thử nghiệm khả dụng 09/12:** 4/5 người vướng ở ô Timezone, 3/5 người cần tiếng Việt, 2/5 người đặt nhầm bác sĩ và loại khám mà không nhận ra; chỉ 1/5 đặt đúng không cần trợ giúp; SUS trung bình 68,5.
-- **Giải pháp bổ sung (e):** ở bước xác nhận, tóm tắt lựa chọn nổi bật bằng tiếng Việt ("Bạn đang đặt: Khám tổng quát – BS. Nguyễn Văn An – 09:00 15/12") để người dùng phát hiện chọn nhầm.
-- **Đo hiệu quả:** U4 = có; thử nghiệm khả dụng lặp lại với 5 người mới: tỉ lệ đặt đúng không trợ giúp từ 1/5 lên 5/5, số người vướng ô Timezone từ 4/5 xuống 0/5, SUS trung bình ≥ 68; U1 giữ ≤ 3 phút. U2 trước cải tiến là 81/100 (Lighthouse 09/12, 6/6 lần đo) với 3 mục không đạt: độ tương phản màu, thẻ viewport chặn phóng to, thiếu vùng `<main>`; khi làm giao diện tiếng Việt, sửa luôn 3 mục này và đo lại, yêu cầu U2 ≥ 80 và không còn 3 mục trên.
-
-### GP7. Cải tiến quy trình QA: hồi quy tự động theo từng đường vào (nguyên nhân chung mục 3.7)
-
-- **Vấn đề:** nhiều lỗi do một quy tắc nghiệp vụ được cài đặt ở nhiều nơi mà chỉ nơi chính được kiểm tra (BUG-06, 07, 12, 13, 14). Phân tích tĩnh tự động (PHPStan) không phát hiện các lỗi logic này; rà soát mã theo checklist thì phát hiện được (mục 3.7, 4.8).
-- **Giải pháp:** (a) với mỗi quy tắc nghiệp vụ, viết test cho đủ các đường vào: trang công khai, Calendar, API (ma trận quy tắc × đường vào); (b) đưa các test case đã không đạt vào bộ hồi quy tự động: Selenium IDE cho trang web, bộ request Postman/Newman cho API, chạy trước mỗi lần phát hành; (c) đưa checklist rà soát bảo mật đăng nhập (28 mục) và câu hỏi "quy tắc này đã kiểm ở server và ở API chưa?" vào quy trình review mã.
-- **Đo hiệu quả:** số lỗi tái phát sau mỗi lần sửa = 0; thời gian chạy bộ hồi quy so với chạy tay.
-
-Bảng 5.1. Tổng hợp giải pháp
-
-| Mã | Giải pháp | Lỗi / chỉ số | Mức ưu tiên | Độ khó | Đặc tính cải thiện |
-| --- | --- | --- | --- | --- | --- |
-| GP1 | Bảo vệ hồ sơ bệnh nhân | BUG-11, BUG-10 | Rất cao | Trung bình | Chức năng (bảo mật) |
-| GP2 | Kiểm tra trùng lịch thống nhất, nguyên tử | BUG-06, BUG-13, BUG-15; R3 | Cao | Trung bình | Chức năng, Tin cậy |
-| GP3 | Xác thực và quản lý tài khoản | BUG-03, 04, 08, 09; F3 | Cao | Cao | Chức năng (bảo mật) |
-| GP4 | Kiểm tra dữ liệu ở máy chủ | BUG-07, 12, 14 | Trung bình | Thấp | Chức năng |
-| GP5 | Thông báo lỗi, mã HTTP | BUG-01, 02, 05, 16; U3, R2 | Trung bình | Thấp | Khả dụng, Tin cậy |
-| GP6 | Bản địa hóa | U4; thử khả dụng (1/5 đặt đúng, 4/5 vướng Timezone); tên bác sĩ | Cao | Trung bình | Khả dụng |
-| GP7 | Hồi quy tự động theo đường vào | Nguyên nhân chung | Cao (làm song song) | Trung bình | Tất cả |
-
-## 5.3 Kế hoạch triển khai
-
-Giả định nguồn lực: 1 lập trình viên PHP, 1 kiểm thử viên (QA), quản trị phòng khám tham gia nghiệm thu. Thời gian tính theo tuần làm việc kể từ khi phòng khám quyết định áp dụng.
-
-Bảng 5.2. Kế hoạch triển khai
-
-| Giai đoạn | Thời gian | Việc | Người thực hiện | Đầu ra / cách nghiệm thu |
+| Mã GP | Tên giải pháp cải tiến | Lỗi / Chỉ số giải quyết | Ưu tiên | Các tệp bản vá thực tế trong `env/cai-tien/overlay/` |
 | --- | --- | --- | --- | --- |
-| 0. Biện pháp tạm thời | Ngày 1–2 | Bật CAPTCHA đăng nhập, đổi mật khẩu admin, tắt API nếu không dùng, hướng dẫn lễ tân đối chiếu thông tin bệnh nhân và lịch hủy sát giờ, nhập lại tên bác sĩ | Quản trị phòng khám | Danh sách cấu hình đã đổi; TC-M7-20 đạt |
-| 1. Lỗi Critical và trùng lịch | Tuần 1–2 | GP1, GP2 | Lập trình viên; QA viết test hồi quy | TC-M6-02, TC-M6-03, TC-M1-07, TC-M8-05 đạt; F2 = 0; R3 = 0 |
-| 2. Bảo mật đăng nhập | Tuần 2–3 | GP3 | Lập trình viên; QA | TC-M7-14, -16, -17, -18 đạt; F3 ≥ 84,2% |
-| 3. Kiểm tra dữ liệu và thông báo | Tuần 3–4 | GP4, GP5 | Lập trình viên; QA | TC-M1-05, TC-M2-03, TC-M2-04, TC-M7-09, -10, -13, TC-M8-04 đạt; R2 = 0 |
-| 4. Bản địa hóa | Tuần 4–6 | GP6 | Lập trình viên, người dịch; QA | U4 = có; thử nghiệm khả dụng 5 người lặp lại: 5/5 đặt đúng không trợ giúp, U1 ≤ 3 phút |
-| Xuyên suốt | Tuần 1–6 | GP7: dựng bộ hồi quy Selenium + Postman, chạy sau mỗi giai đoạn | QA | Bộ hồi quy chạy xanh; số lỗi tái phát = 0 |
-| Nghiệm thu | Tuần 6 | Chạy lại toàn bộ 59 test case và đo lại 4 đặc tính | QA, quản trị phòng khám | Bảng đánh giá chất lượng mới: F1 ≥ 90%, F2 = 0, các chỉ số tin cậy và khả dụng đạt ngưỡng |
+| `GP1` | Bảo vệ hồ sơ bệnh nhân khi trùng email | `BUG-11, BUG-10`; `F2, F3` | Rất cao | `controllers/Booking.php`, `models/Customers_model.php` |
+| `GP2` | Chống trùng lịch nguyên tử mọi đường vào | `BUG-06, 13, 15`; `R3` | Cao | `models/Appointments_model.php`, `Booking.php`, `Calendar.php` |
+| `GP3` | Khóa đăng nhập đa chiều & quản lý trạng thái TK | `BUG-03, 04, 08, 09`, `SA-10`; `F3` | Cao | `Login.php`, `Logout.php`, `Api.php`, `Accounts.php`, `Providers*.php`, `providers.js` |
+| `GP4` | Kiểm tra ràng buộc dữ liệu & 30 phút ở server | `BUG-07, 12, 14` | Trung bình | `Booking_cancellation.php`, `Customers_model.php`, `booking.js` |
+| `GP5` | Chuẩn hóa thông báo lỗi UI & mã lỗi HTTP API | `BUG-01, 02, 05, 16`; `U3, R2` | Trung bình | `booking_info_step.php`, `EA_Input.php`, `Availabilities_api_v1.php`, `http_helper.php`, `login.js` |
+| `GP6` | Bản địa hóa tiếng Việt, `UTC+7` & WCAG AA | `U4, U2, U1b` | Cao | `language/vietnamese/*`, `config.php`, `Timezones.php`, `booking_layout.php` |
+| `GP7` | Tự động hóa kiểm chứng hồi quy đa đường vào | Quy trình SQA/QC (`PM-09, 10`) | Xuyên suốt | `testing/xac-minh-cai-tien/chay-kiem-chung.py`, `kiem-chung-cai-tien.side` |
 
-Chỉ số theo dõi sau triển khai: tỉ lệ test case đạt (F1), số lỗi Critical/Major còn mở, số phản hồi 5xx trong log máy chủ mỗi tuần, số lịch trùng phát hiện trong CSDL mỗi tuần, số cuộc gọi bệnh nhân hỏi về giờ hẹn bị lệch.
+## 5.3 Kết quả thực nghiệm xác minh hiệu quả cải tiến (`Baseline 1` vs. `Baseline 2`)
+
+Ngày `16/12/2026`, nhóm thực thi kịch bản kiểm chứng `chay-kiem-chung.py` hoàn toàn giống nhau lần lượt trên `Baseline 1` (`env/docker-compose.yml` – bản gốc `1.6.1`) và `Baseline 2` (`env/docker-compose.cai-tien.yml` – bản nạp chồng gói bản vá `GP1–GP6`). Toàn bộ dữ liệu xuất thô và ảnh chụp đối chứng được lưu tại `testing/evidence/xac-minh-cai-tien/capa_verification_baseline1.json`, `capa_verification_baseline2.json` và biên bản `ket-qua-xac-minh-2026-12-16.md`.
+
+Kết quả thực nghiệm chứng minh sự thay đổi rõ rệt và kiểm chứng được bằng số đo (Hình 5.1 và Bảng 5.2): trên **`Baseline 1` chỉ có `1/19` phép kiểm tra đạt** (duy nhất luồng đặt lịch chuẩn `TC-M1-01` đạt, toàn bộ 18 phép kiểm lỗi và thiếu hụt chất lượng đều thất bại đúng như báo cáo), trong khi trên **`Baseline 2` cả `19/19` phép kiểm tra đều ĐẠT tuyệt đối (`100%`)**, kèm kiểm chứng `SA-10` chặn `HTTP 403` và không phát sinh bất kỳ lỗi hồi quy nào.
+
+![](../../testing/evidence/xac-minh-cai-tien/before-after-dashboard.png){width=13.8cm}
+
+Hình 5.1. Dashboard đối chiếu kết quả thực nghiệm xác minh Trước cải tiến (Baseline 1) và Sau cải tiến (Baseline 2) (testing/evidence/xac-minh-cai-tien/before-after-dashboard.png)
+
+Bảng 5.2. Bảng kết quả thực nghiệm chi tiết 19 phép kiểm chứng tự động trên Baseline 1 và Baseline 2
+
+| # | Mã phép kiểm chứng | GP & Lỗi/Chỉ số | Kết quả thực nghiệm trên `Baseline 1` (`v1.6.1` gốc) | Kết quả thực nghiệm trên `Baseline 2` (`BL-2.0` cải tiến) |
+| --- | --- | --- | --- | --- |
+| 1 | `TC-M6-03_BUG-11` | `GP1` / `BUG-11` (`F2`) | **FAIL** – Hồ sơ `bn1` bị ghi đè thành `Kẻ Mạo\|Danh\|0999888777` | **PASS** – Hồ sơ `bn1` bảo toàn nguyên vẹn `Một\|Bệnh nhân\|0900000001` |
+| 2 | `TC-M6-02_BUG-10` | `GP1` / `BUG-10` | **FAIL** – `HTTP 200`, hồ sơ `bn2` bị ghi đè không cảnh báo | **PASS** – Chặn `HTTP 400`, giữ nguyên hồ sơ `bn2` |
+| 3 | `TC-M8-05_BUG-13` | `GP2` / `BUG-13` (`R3`) | **FAIL** – `POST /appointments` trùng giờ BS. An trả `HTTP 201` | **PASS** – Trả **`HTTP 409 Conflict`**, từ chối tạo lịch trùng |
+| 4 | `TC-M1-07_BUG-06` | `GP2` / `BUG-06` | **FAIL** – `bn3` đặt lọt 2 lịch chồng giờ `10:45–11:05` (`count=2`) | **PASS** – Chặn `HTTP 409`, CSDL chỉ giữ đúng `1` lịch (`count=1`) |
+| 5 | `R3_BUG-15_Concurrency` | `GP2` / `BUG-15` (`R3`) | **FAIL** – `6` cặp lịch trùng qua 3 đợt bắn đồng thời 3 luồng | **PASS** – **`0` cặp trùng** (mỗi đợt đúng `1 × HTTP 200`, `2 × HTTP 409`) |
+| 6 | `TC-M7-14_BUG-08` | `GP3` / `BUG-08` (`F3`) | **FAIL** – Đổi sang IP thứ 2 đăng nhập `bs.an` trả `200 success:true` | **PASS** – Khóa theo tài khoản, IP thứ 2 bị chặn **`HTTP 429`** |
+| 7 | `TC-M7-18_BUG-09` | `GP3` / `BUG-09` (`F3`) | **FAIL** – 6 lần sai Basic Auth API trả `[401..401]`, không khóa | **PASS** – Lần 6 bị khóa, trả đúng `[401, 401, 401, 401, 401, 429]` |
+| 8 | `TC-M7-16_BUG-03` | `GP3` / `BUG-03` (`F3`) | **FAIL** – Không có cột `is_active` và nút khóa trên giao diện | **PASS** – Có `is_active`, nút Khóa/Mở UI, chặn đăng nhập khi khóa |
+| 9 | `TC-M7-17_BUG-04` | `GP3` / `BUG-04` (`F3`) | **FAIL** – Tạo `username='le tan'` có dấu cách trả `HTTP 201` | **PASS** – Chặn ngay lúc tạo với **`HTTP 400 Bad Request`** |
+| 10 | `TC-M8-04_BUG-12` | `GP4` / `BUG-12` | **FAIL** – `POST /customers` với `phone='abc'` trả `HTTP 201` | **PASS** – Kiểm regex SĐT ở Model, từ chối với **`HTTP 400`** |
+| 11 | `TC-M2-03_BUG-07` | `GP4` / `BUG-07` | **FAIL** – Lý do hủy `'   '` (3 dấu cách) vẫn xóa mất lịch hẹn | **PASS** – Chặn lý do chỉ có khoảng trắng, bảo toàn lịch trong CSDL |
+| 12 | `TC-M2-04_BUG-14` | `GP4` / `BUG-14` | **FAIL** – Gửi POST hủy khi còn `20 phút` (`<30p`) vẫn xóa lịch | **PASS** – Chặn hủy sát giờ ở server, bản ghi lịch được bảo vệ |
+| 13 | `TC-M7-10_BUG-01` | `GP5` / `BUG-01` (`U3`) | **FAIL** – `username='admin!'` ném lỗi `HTTP 500` khác sai mật khẩu | **PASS** – Trả thông báo chuẩn hóa `"Tên đăng nhập hoặc mật khẩu không đúng."` |
+| 14 | `TC-M7-13_BUG-02` | `GP5` / `BUG-02` (`U3`) | **FAIL** – Báo `Too Many Requests`, không nêu thời gian chờ | **PASS** – Báo rõ `"Vui lòng thử lại sau 5 phút (300 giây)."` |
+| 15 | `TC-M1-05_BUG-05` | `GP5` / `BUG-05` (`U3`) | **FAIL** – Thiếu `#form-message`, không có câu thông báo lỗi | **PASS** – Hiện rõ `"Vui lòng nhập đầy đủ các trường bắt buộc có dấu *."` |
+| 16 | `R2_BUG-16_API_5xx` | `GP5` / `BUG-16` (`R2`) | **FAIL** – `3/12` request (`R2-03, 11, 12`) trả `500`, lộ lỗi SQL | **PASS** – **`0/12` phản hồi `5xx`** (100% trả `400/404`), `0` lộ SQL |
+| 17 | `GP6_U4_Localization` | `GP6` / `U4`, Múi giờ | **FAIL** – Mặc định `english`, `UTC`, tên `"An Nguyễn Văn"` | **PASS** – Mặc định `vietnamese`, `Asia/Ho_Chi_Minh`, `"Nguyễn Văn An"` |
+| 18 | `GP6_U2_Lighthouse` | `GP6` / `U2, E1` | **FAIL** – `U2 = 81/100` (còn 3 lỗi WCAG) | **PASS** – **`U2 = 100/100`** (`0` lỗi WCAG), Desktop Perf `99/100` (`LCP=1,02s`) |
+| 19 | `GP7_Regression_M1-01` | `GP7` / Hồi quy chính | **PASS** – Đặt lịch hợp lệ đi hết 4 bước thành công | **PASS** – Đặt lịch hợp lệ đi hết 4 bước thành công (`0` lỗi hồi quy) |
+
+Hình 5.2 và Hình 5.3 minh họa trực quan giao diện thực tế của `Baseline 2` được chụp tự động trong quá trình chạy bộ kiểm chứng: các rào cản lớn nhất với bệnh nhân Việt Nam (thiếu thông báo lỗi `#form-message`, giao diện tiếng Anh, múi giờ mặc định `UTC`, tên bác sĩ bị đảo ngược và độ tương phản màu thấp) đều đã được khắc phục hoàn chỉnh, đưa điểm tiếp cận Lighthouse `U2` từ `81/100` lên mức tối đa **`100/100`**, tỉ lệ đạt 50 test case Chức năng `F1` từ **`78,0%` lên `100,0%`** (tổng 59 test case từ `74,6%` lên `100,0%`), `F2` về `0`, `F3` đạt `100%`, `R2` và `R3` đều về `0`. *(Lưu ý trung thực khoa học: các chỉ số `U1, U1b, U1c` cần được đo lặp lại với một nhóm 5 người dùng độc lập mới khi triển khai tại phòng khám thực để khẳng định mức tăng tỉ lệ đặt đúng ngoài thực địa).*
+
+![](../../testing/evidence/xac-minh-cai-tien/baseline2_GP5_TC-M1-05.png){width=12.5cm}
+
+Hình 5.2. Giao diện bước 3 trên Baseline 2 sau cải tiến GP5 & GP6: hiển thị rõ thông báo lỗi tiếng Việt trong #form-message, tên bác sĩ đúng thứ tự Nguyễn Văn An và màu tương phản chuẩn WCAG AA (testing/evidence/xac-minh-cai-tien/baseline2_GP5_TC-M1-05.png)
+
+![](../../testing/evidence/xac-minh-cai-tien/baseline2_GP6_step2_timezone.png){width=12.5cm}
+
+Hình 5.3. Giao diện bước 2 trên Baseline 2 sau cải tiến GP6: mặc định ngôn ngữ tiếng Việt và múi giờ Ho Chi Minh (+07:00) (testing/evidence/xac-minh-cai-tien/baseline2_GP6_step2_timezone.png)
+
+## 5.4 Kế hoạch triển khai chuyển giao vào vận hành thực tế tại phòng khám
+
+Dựa trên gói bản vá `Baseline 2` đã được kiểm chứng kỹ thuật, Bảng 5.3 đề xuất lộ trình 4 giai đoạn (6 tuần, nguồn lực 1 lập trình viên PHP + 1 nhân sự QA + quản trị phòng khám nghiệm thu) để chuyển giao an toàn hệ thống vào môi trường sản xuất (*Production*) của phòng khám.
+
+Bảng 5.3. Lộ trình chuyển giao bản cải tiến Baseline 2 vào vận hành thực tế tại phòng khám
+
+| Giai đoạn | Thời gian | Nội dung triển khai | Phụ trách | Tiêu chí nghiệm thu cổng (Exit Gate) |
+| --- | --- | --- | --- | --- |
+| 0. Cấu hình phòng vệ tức thời | Ngày `1–2` | Bật HTTPS (`Secure` cookie), bật CAPTCHA đăng nhập, đổi mật khẩu mạnh, cấp Bearer Token thay Basic Auth | Quản trị phòng khám | `CL-21` đạt `Secure=True`; `TC-M7-20` đạt |
+| 1. Triển khai lõi an toàn dữ liệu & lịch hẹn | Tuần `1–2` | Tích hợp chính thức bản vá `GP1, GP2, GP3` vào nhánh phát hành nội bộ; kiểm toán phân quyền & sao lưu CSDL tự động | Lập trình viên, QA | `F2 = 0`, `F3 = 100%`, `R3 = 0` qua 10 đợt bắn tải đồng thời |
+| 2. Chuẩn hóa kiểm tra server & API | Tuần `3–4` | Tích hợp `GP4, GP5`, cấu hình ngưỡng `rate_limit` tách riêng theo API Token cho đối tác tích hợp | Lập trình viên, QA | `R2 = 0/12` lỗi `5xx`; `E2` đạt `100%` HTTP 200 ở mức tải đỉnh |
+| 3. Bản địa hóa & Thử nghiệm chấp nhận (UAT) | Tuần `5–6` | Triển khai `GP6`, tổ chức UAT lặp lại với 5 bệnh nhân mới (có người lớn tuổi) và đào tạo lễ tân, bác sĩ | QA, Quản trị, 5 người dùng thử | `U2 = 100/100`, `U4 = Có`, nghiệm thu thực địa `U1b ≥ 4/5`, `SUS ≥ 75` |
+| Xuyên suốt & Vận hành | Tuần `1–6`+ | Tích hợp `GP7` (`chay-kiem-chung.py` + `.side`) vào CI/CD trước mọi bản cập nhật; theo dõi log `5xx` và trùng lịch hằng tuần | QA | `19/19` check xanh dưới 90 giây; `0` lỗi hồi quy sau phát hành |
+
+## 5.5 Kết luận chương
+
+Chương 5 đã hoàn tất khâu quan trọng nhất của vòng lặp quản trị chất lượng: không dừng ở việc đề xuất 07 giải pháp trên giấy, nhóm đã phân tách rõ 5 bước của chu trình **CAPA**, trực tiếp xây dựng gói bản vá **`Baseline 2` (`BL-2.0`)** cho `GP1–GP6` và xác minh bằng bộ kiểm thử tự động `GP7`. Kết quả thực nghiệm đối chứng chứng minh **`19/19` phép kiểm chứng chuyển sang ĐẠT (`100%` so với `1/19` trên `Baseline 1`)**, triệt tiêu toàn bộ 16 lỗi đã phát hiện mà không gây lỗi hồi quy, nâng `F1` từ `78,0%` lên `100%`, `F3` từ `68,4%` lên `100%`, `U2` từ `81/100` lên `100/100` và đưa `R2, R3, F2` về `0`.

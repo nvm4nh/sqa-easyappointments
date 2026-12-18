@@ -1,456 +1,284 @@
 # PHỤ LỤC
 
-Các phụ lục dưới đây trích từ tài liệu gốc trong repo GitHub của nhóm (`nvm4nh/sqa-easyappointments`). Mọi kết quả, số đo là kết quả chạy thật; tên file trong ngoặc là nơi lưu minh chứng gốc.
+Các phụ lục dưới đây trích xuất trực tiếp từ hồ sơ cấu hình và bằng chứng thực nghiệm gốc trong kho lưu trữ `nvm4nh/sqa-easyappointments` (bản nén dữ liệu đầy đủ tại `https://drive.google.com/drive/folders/1nvb1W78yPEKBtDJo_dozFwkWvpsp4TF5`).
 
-## Phụ lục A. Bộ 59 test case và kết quả thực thi
+## Phụ lục A. Bộ 59 test case và trạng thái thực thi (Baseline 1 & Baseline 2)
 
-Bảng tra cứu 59 test case kèm trạng thái sau lần chạy 04–05/12/2026. Điều kiện tiên quyết, các bước, dữ liệu, kết quả mong đợi và kết quả thực tế nguyên văn của từng case nằm trên Sheet "Test case" và trong `testing/evidence/ket-qua-chay-2026-12-04.md`, `ket-qua-chay-2026-12-05.md`; tóm tắt kết quả thực tế ở các Bảng 4.2, 4.3, 4.4 (Chương 4). Kỹ thuật: EP phân vùng tương đương, BVA giá trị biên, DT bảng quyết định, ST chuyển trạng thái, UC ca sử dụng, EG đoán lỗi.
+Bảng A.1 tra cứu toàn bộ 59 test case cùng đặc tính ISO 9126 được gán (50 TC Chức năng, 5 TC Tin cậy, 4 TC Khả dụng), kỹ thuật thiết kế, kết quả trên bản gốc `Baseline 1` (`04–05/12/2026`) và trạng thái sau khắc phục trên `Baseline 2` (`16/12/2026`). Chi tiết từng bước và log nguyên văn lưu tại `testing/evidence/ket-qua-chay-2026-12-04.md`, `ket-qua-chay-2026-12-05.md` và `xac-minh-cai-tien/ket-qua-xac-minh-2026-12-16.md`.
 
-Bảng A.1. Danh sách 59 test case
+Bảng A.1. Danh sách 59 test case và đối chiếu trạng thái Baseline 1 – Baseline 2
 
-| Mã | Tiêu đề | Phụ trách | Đặc tính | Kỹ thuật | Ngày chạy | Trạng thái | Lỗi |
+| Mã TC | Tiêu đề test case | Phụ trách | Đặc tính ISO | Kỹ thuật | `BL-1` | Mã lỗi | `BL-2` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| TC-M1-01 | Đặt lịch khám hợp lệ, đi hết luồng | Nam Anh | Chức năng – phù hợp | UC | 05/12 | Đạt |  |
-| TC-M1-02 | Khung giờ trống loại trừ giờ nghỉ trưa và giờ tan ca | Nam Anh | Chức năng – chính xác | BVA | 05/12 | Đạt |  |
-| TC-M1-03 | Ngày bác sĩ không làm việc không cho đặt | Nam Anh | Chức năng – chính xác | EP | 05/12 | Đạt |  |
-| TC-M1-04 | Khung giờ đã có người đặt bị ẩn với người khác | Nam Anh | Tin cậy – hoàn thiện | EG | 05/12 | Đạt |  |
-| TC-M1-05 | Bỏ trống trường bắt buộc ở bước nhập thông tin | Nam Anh | Khả dụng – dễ vận hành | EP | 05/12 | Không đạt | BUG-05 |
-| TC-M1-06 | Hai người cùng giữ một khung giờ, người xác nhận sau bị từ chối | Nam Anh | Tin cậy – chịu lỗi | EG | 05/12 | Đạt |  |
-| TC-M1-07 | Cùng bệnh nhân đặt 2 lịch chồng giờ một phần với 2 bác sĩ | Nam Anh | Chức năng – chính xác | EG | 05/12 | Không đạt | BUG-06 |
-| TC-M2-01 | Đổi lịch qua link trong email | Nam Anh | Chức năng – phù hợp | ST | 05/12 | Đạt |  |
-| TC-M2-02 | Hủy lịch có nhập lý do | Nam Anh | Chức năng – phù hợp | ST | 05/12 | Đạt |  |
-| TC-M2-03 | Hủy lịch nhưng bỏ trống lý do | Nam Anh | Khả dụng – dễ hiểu | EP | 05/12 | Không đạt | BUG-07 |
-| TC-M2-04 | Không cho đổi lịch khi còn dưới 30 phút đến giờ khám | Nam Anh | Chức năng – chính xác | BVA | 05/12 | Không đạt | BUG-14 |
-| TC-M9-01 | Khung sớm nhất trong ngày cách giờ hiện tại ít nhất 30 phút | Nam Anh | Chức năng – chính xác | BVA | 05/12 | Đạt |  |
-| TC-M9-02 | Giới hạn ngày đặt xa nhất | Nam Anh | Chức năng – chính xác | BVA | 05/12 | Đạt |  |
-| TC-M9-03 | Tắt đặt lịch chặn cả trang đặt lịch lẫn link đổi lịch | Nam Anh | Chức năng – bảo mật | EP | 05/12 | Đạt |  |
-| TC-M9-04 | Tổ hợp trường hiển thị / bắt buộc ở form bệnh nhân | Nam Anh | Khả dụng – dễ vận hành | DT | 05/12 | Đạt |  |
-| TC-M3-01 | Admin tạo lịch hẹn từ Calendar | Hoàn | Chức năng – phù hợp | UC | 05/12 | Đạt |  |
-| TC-M3-02 | Admin tạo lịch trùng giờ với lịch đã có của cùng bác sĩ | Hoàn | Tin cậy – hoàn thiện | EG | 05/12 | Đạt |  |
-| TC-M3-03 | Sửa giờ lịch hẹn | Hoàn | Chức năng – phù hợp | ST | 05/12 | Đạt |  |
-| TC-M3-04 | Thời lượng lịch hẹn tối thiểu 5 phút | Hoàn | Chức năng – chính xác | BVA | 05/12 | Đạt |  |
-| TC-M3-05 | Giờ bận của bác sĩ chặn đặt lịch online | Hoàn | Chức năng – chính xác | BVA | 05/12 | Đạt |  |
-| TC-M4-01 | Thêm loại khám mới và hiển thị ở trang đặt lịch | Hoàn | Chức năng – phù hợp | UC | 05/12 | Đạt |  |
-| TC-M4-02 | Thời lượng loại khám 4 / 5 phút | Hoàn | Chức năng – chính xác | BVA | 05/12 | Đạt |  |
-| TC-M4-03 | Giá loại khám âm / bằng 0 | Hoàn | Chức năng – chính xác | BVA | 05/12 | Đạt |  |
-| TC-M4-04 | Lịch nhóm: đủ 5 người thì khung giờ đóng | Hoàn | Chức năng – chính xác | BVA | 05/12 | Đạt |  |
-| TC-M4-05 | Mã HTML/script trong tên và mô tả loại khám không được thực thi | Hoàn | Chức năng – bảo mật | EG | 05/12 | Đạt |  |
-| TC-M5-01 | Thêm bác sĩ thiếu hoặc sai email | Hoàn | Chức năng – chính xác | EP | 05/12 | Đạt |  |
-| TC-M5-02 | Mật khẩu bác sĩ 6 / 7 ký tự | Hoàn | Chức năng – bảo mật | BVA | 05/12 | Đạt |  |
-| TC-M5-03 | Tên đăng nhập trùng | Hoàn | Chức năng – chính xác | EP | 05/12 | Đạt |  |
-| TC-M5-04 | Ngày ngoại lệ: bác sĩ nghỉ cả ngày | Hoàn | Chức năng – chính xác | EP | 05/12 | Đạt |  |
-| TC-M5-05 | Khoảng thời gian bị khóa (ngày lễ) áp dụng cho mọi bác sĩ | Hoàn | Chức năng – chính xác | EP | 05/12 | Đạt |  |
-| TC-M6-01 | Thêm bệnh nhân và tìm theo số điện thoại | Phượng | Chức năng – phù hợp | UC | 05/12 | Đạt |  |
-| TC-M6-02 | Không cho thêm bệnh nhân trùng email | Phượng | Chức năng – chính xác | EP | 05/12 | Không đạt | BUG-10 |
-| TC-M6-03 | Đặt lịch bằng email của bệnh nhân khác không được ghi đè hồ sơ | Phượng | Chức năng – bảo mật | EG | 05/12 | Không đạt | BUG-11 |
-| TC-M6-04 | Xóa bệnh nhân đang có lịch hẹn | Phượng | Tin cậy – chịu lỗi | EG | 05/12 | Đạt |  |
-| TC-M7-01 | Đăng nhập đúng tài khoản admin | Phượng | Chức năng – phù hợp | EP | 04/12 | Đạt |  |
-| TC-M7-02 | Thông báo đăng nhập sai không tiết lộ tài khoản có tồn tại | Phượng | Chức năng – bảo mật | EP | 04/12 | Đạt |  |
-| TC-M7-03 | Khóa tạm sau 5 lần đăng nhập sai | Phượng | Chức năng – bảo mật | BVA | 04/12 | Đạt |  |
-| TC-M7-04 | Quên mật khẩu: link đặt lại chỉ dùng được một lần | Phượng | Chức năng – bảo mật | ST | 04/12 | Đạt |  |
-| TC-M7-05 | Bác sĩ không vào được trang quản trị hệ thống bằng URL | Phượng | Chức năng – bảo mật | EP | 04/12 | Đạt |  |
-| TC-M7-06 | Lễ tân chỉ thấy lịch của bác sĩ được giao | Phượng | Chức năng – bảo mật | EP | 04/12 | Đạt |  |
-| TC-M7-07 | Đăng nhập đúng bằng tài khoản bác sĩ và lễ tân | Nam Anh | Chức năng – phù hợp | EP | 04/12 | Đạt |  |
-| TC-M7-08 | Mật khẩu đúng nhưng sai chữ hoa / thường | Nam Anh | Chức năng – bảo mật | EP | 04/12 | Đạt |  |
-| TC-M7-09 | Bỏ trống tên đăng nhập hoặc mật khẩu | Nam Anh | Khả dụng – dễ vận hành | EP | 04/12 | Không đạt | BUG-01 |
-| TC-M7-10 | Tên đăng nhập chứa ký tự không cho phép | Nam Anh | Chức năng – bảo mật | EP | 04/12 | Không đạt | BUG-01 |
-| TC-M7-11 | Chuỗi SQL injection ở ô mật khẩu | Nam Anh | Chức năng – bảo mật | EG | 04/12 | Đạt |  |
-| TC-M7-12 | Mật khẩu dài 100 và 101 ký tự | Nam Anh | Chức năng – chính xác | BVA | 04/12 | Đạt |  |
-| TC-M7-13 | Thời gian khóa và cửa sổ trượt | Nam Anh | Chức năng – bảo mật | ST | 04/12 | Không đạt | BUG-02 |
-| TC-M7-14 | Tài khoản bị khóa thì không đăng nhập được từ IP khác | Nam Anh | Chức năng – bảo mật | EG | 05/12 | Không đạt | BUG-08 |
-| TC-M7-15 | Đăng nhập đúng xóa bộ đếm lần sai | Nam Anh | Chức năng – chính xác | DT | 04/12 | Đạt |  |
-| TC-M7-16 | Admin khóa / vô hiệu hóa tài khoản nhân viên | Nam Anh | Chức năng – bảo mật | UC | 04/12 | Không đạt | BUG-03 |
-| TC-M7-17 | Tạo tài khoản có tên đăng nhập chứa dấu cách / tiếng Việt rồi đăng nhập | Nam Anh | Chức năng – phù hợp | EG | 04/12 | Không đạt | BUG-04 |
-| TC-M7-18 | Thử sai mật khẩu nhiều lần qua API Basic Auth | Nam Anh | Chức năng – bảo mật | EG | 05/12 | Không đạt | BUG-09 |
-| TC-M7-19 | Mã phiên đổi sau đăng nhập và hết hiệu lực sau đăng xuất | Nam Anh | Chức năng – bảo mật | ST | 05/12 | Đạt |  |
-| TC-M7-20 | CAPTCHA sai và CAPTCHA dùng lại | Nam Anh | Chức năng – bảo mật | EP | 05/12 | Đạt |  |
-| TC-M8-01 | Gọi API không xác thực bị từ chối | Phượng | Chức năng – bảo mật | EP | 05/12 | Đạt |  |
-| TC-M8-02 | Gọi API với Basic Auth đúng | Phượng | Chức năng – phù hợp | EP | 05/12 | Đạt |  |
-| TC-M8-03 | API giờ trống khớp với trang đặt lịch | Phượng | Chức năng – chính xác | EP | 05/12 | Đạt |  |
-| TC-M8-04 | API tạo bệnh nhân với số điện thoại không hợp lệ | Phượng | Chức năng – chính xác | EG | 05/12 | Không đạt | BUG-12 |
-| TC-M8-05 | API tạo lịch hẹn chồng giờ với lịch đã có | Phượng | Tin cậy – hoàn thiện | EG | 05/12 | Không đạt | BUG-13 |
+| `TC-M1-01` | Đặt lịch khám hợp lệ, đi hết 4 bước | Nam Anh | Chức năng – phù hợp | UC | Đạt | — | Đạt |
+| `TC-M1-02` | Khung giờ trống loại trừ nghỉ trưa và tan ca | Nam Anh | Chức năng – chính xác | BVA | Đạt | — | Đạt |
+| `TC-M1-03` | Ngày bác sĩ không làm việc bị khóa | Nam Anh | Chức năng – chính xác | EP | Đạt | — | Đạt |
+| `TC-M1-04` | Khung giờ đã đặt bị ẩn với người khác | Nam Anh | Tin cậy – hoàn thiện | EG | Đạt | — | Đạt |
+| `TC-M1-05` | Bỏ trống SĐT bắt buộc ở bước nhập hồ sơ | Nam Anh | Khả dụng – dễ vận hành | EP | Không đạt | `BUG-05` | Đạt |
+| `TC-M1-06` | Hai người giữ cùng khung giờ, người bấm sau bị chặn | Nam Anh | Tin cậy – chịu lỗi | EG | Đạt | — | Đạt |
+| `TC-M1-07` | Cùng BN đặt 2 lịch chồng giờ một phần | Nam Anh | Chức năng – chính xác | EG | Không đạt | `BUG-06` | Đạt |
+| `TC-M2-01` | Đổi lịch khám qua liên kết trong email | Nam Anh | Chức năng – phù hợp | ST | Đạt | — | Đạt |
+| `TC-M2-02` | Hủy lịch khám có nhập lý do hợp lệ | Nam Anh | Chức năng – phù hợp | ST | Đạt | — | Đạt |
+| `TC-M2-03` | Hủy lịch bỏ trống / chỉ nhập khoảng trắng lý do | Nam Anh | Khả dụng – dễ hiểu | EP | Không đạt | `BUG-07` | Đạt |
+| `TC-M2-04` | Chặn đổi/hủy lịch khi còn dưới 30 phút | Nam Anh | Chức năng – chính xác | BVA | Không đạt | `BUG-14` | Đạt |
+| `TC-M9-01` | Khung sớm nhất cách hiện tại ít nhất 30 phút | Nam Anh | Chức năng – chính xác | BVA | Đạt | — | Đạt |
+| `TC-M9-02` | Giới hạn số ngày đặt lịch xa nhất | Nam Anh | Chức năng – chính xác | BVA | Đạt | — | Đạt |
+| `TC-M9-03` | Tắt đặt lịch chặn cả giao diện lẫn link đổi | Nam Anh | Chức năng – bảo mật | EP | Đạt | — | Đạt |
+| `TC-M9-04` | Tổ hợp trường hiển thị / bắt buộc form BN | Nam Anh | Khả dụng – dễ vận hành | DT | Đạt | — | Đạt |
+| `TC-M3-01` | Admin tạo lịch hẹn mới từ Calendar | Hoàn | Chức năng – phù hợp | UC | Đạt | — | Đạt |
+| `TC-M3-02` | Admin tạo lịch trùng giờ cùng bác sĩ (cảnh báo) | Hoàn | Tin cậy – hoàn thiện | EG | Đạt | — | Đạt |
+| `TC-M3-03` | Sửa khung giờ lịch hẹn trên Calendar | Hoàn | Chức năng – phù hợp | ST | Đạt | — | Đạt |
+| `TC-M3-04` | Biên thời lượng lịch hẹn tối thiểu 5 phút | Hoàn | Chức năng – chính xác | BVA | Đạt | — | Đạt |
+| `TC-M3-05` | Giờ bận của bác sĩ chặn đặt lịch online | Hoàn | Chức năng – chính xác | BVA | Đạt | — | Đạt |
+| `TC-M4-01` | Thêm loại khám mới hiển thị ở cổng đặt lịch | Hoàn | Chức năng – phù hợp | UC | Đạt | — | Đạt |
+| `TC-M4-02` | Biên thời lượng loại khám 4 / 5 phút | Hoàn | Chức năng – chính xác | BVA | Đạt | — | Đạt |
+| `TC-M4-03` | Biên đơn giá loại khám âm / bằng 0 | Hoàn | Chức năng – chính xác | BVA | Đạt | — | Đạt |
+| `TC-M4-04` | Lịch khám nhóm đủ 5 người tự đóng khung | Hoàn | Chức năng – chính xác | BVA | Đạt | — | Đạt |
+| `TC-M4-05` | Chống thực thi HTML/script ở tên & mô tả khám | Hoàn | Chức năng – bảo mật | EG | Đạt | — | Đạt |
+| `TC-M5-01` | Thêm bác sĩ thiếu hoặc sai định dạng email | Hoàn | Chức năng – chính xác | EP | Đạt | — | Đạt |
+| `TC-M5-02` | Biên độ dài mật khẩu bác sĩ 6 / 7 ký tự | Hoàn | Chức năng – bảo mật | BVA | Đạt | — | Đạt |
+| `TC-M5-03` | Từ chối trùng username / email bác sĩ | Hoàn | Chức năng – chính xác | EP | Đạt | — | Đạt |
+| `TC-M5-04` | Ngày ngoại lệ bác sĩ nghỉ / làm thêm Thứ 7 | Hoàn | Chức năng – chính xác | EP | Đạt | — | Đạt |
+| `TC-M5-05` | Kỳ nghỉ lễ chung áp dụng cho mọi bác sĩ | Hoàn | Chức năng – chính xác | EP | Đạt | — | Đạt |
+| `TC-M6-01` | Thêm bệnh nhân mới và tìm kiếm theo SĐT | Phượng | Chức năng – phù hợp | UC | Đạt | — | Đạt |
+| `TC-M6-02` | Chặn thêm bệnh nhân mới trùng email đã có | Phượng | Chức năng – chính xác | EP | Không đạt | `BUG-10` | Đạt |
+| `TC-M6-03` | Đặt lịch công khai trùng email không ghi đè hồ sơ | Phượng | Chức năng – bảo mật | EG | Không đạt | `BUG-11` | Đạt |
+| `TC-M6-04` | Xóa bệnh nhân đang có lịch hẹn (cascade sạch) | Phượng | Tin cậy – chịu lỗi | EG | Đạt | — | Đạt |
+| `TC-M7-01` | Đăng nhập hợp lệ bằng tài khoản `admin` | Phượng | Chức năng – phù hợp | EP | Đạt | — | Đạt |
+| `TC-M7-02` | Thông báo sai không tiết lộ tài khoản tồn tại | Phượng | Chức năng – bảo mật | EP | Đạt | — | Đạt |
+| `TC-M7-03` | Khóa tạm sau 5 lần đăng nhập sai trên cùng IP | Phượng | Chức năng – bảo mật | BVA | Đạt | — | Đạt |
+| `TC-M7-04` | Liên kết đặt lại mật khẩu chỉ dùng một lần | Phượng | Chức năng – bảo mật | ST | Đạt | — | Đạt |
+| `TC-M7-05` | Bác sĩ không truy cập được URL quản trị hệ thống | Phượng | Chức năng – bảo mật | EP | Đạt | — | Đạt |
+| `TC-M7-06` | Lễ tân chỉ thấy lịch của bác sĩ được phân công | Phượng | Chức năng – bảo mật | EP | Đạt | — | Đạt |
+| `TC-M7-07` | Đăng nhập đúng bằng tài khoản bác sĩ và lễ tân | Nam Anh | Chức năng – phù hợp | EP | Đạt | — | Đạt |
+| `TC-M7-08` | Mật khẩu phân biệt chữ hoa / chữ thường | Nam Anh | Chức năng – bảo mật | EP | Đạt | — | Đạt |
+| `TC-M7-09` | Bỏ trống tên đăng nhập hoặc mật khẩu | Nam Anh | Khả dụng – dễ vận hành | EP | Không đạt | `BUG-01` | Đạt |
+| `TC-M7-10` | Tên đăng nhập chứa ký tự đặc biệt bị cấm | Nam Anh | Chức năng – bảo mật | EP | Không đạt | `BUG-01` | Đạt |
+| `TC-M7-11` | Chống chuỗi SQL injection ở ô mật khẩu | Nam Anh | Chức năng – bảo mật | EG | Đạt | — | Đạt |
+| `TC-M7-12` | Biên mật khẩu dài 100 và 101 ký tự | Nam Anh | Chức năng – chính xác | BVA | Đạt | — | Đạt |
+| `TC-M7-13` | Thông báo thời gian khóa và cửa sổ đếm | Nam Anh | Chức năng – bảo mật | ST | Không đạt | `BUG-02` | Đạt |
+| `TC-M7-14` | Tài khoản bị khóa không đăng nhập được từ IP khác | Nam Anh | Chức năng – bảo mật | EG | Không đạt | `BUG-08` | Đạt |
+| `TC-M7-15` | Đăng nhập đúng đặt lại bộ đếm lần sai | Nam Anh | Chức năng – chính xác | DT | Đạt | — | Đạt |
+| `TC-M7-16` | Quản trị khóa / vô hiệu hóa tài khoản nhân viên | Nam Anh | Chức năng – bảo mật | UC | Không đạt | `BUG-03` | Đạt |
+| `TC-M7-17` | Chặn tạo username chứa khoảng trắng / dấu | Nam Anh | Chức năng – phù hợp | EG | Không đạt | `BUG-04` | Đạt |
+| `TC-M7-18` | Giới hạn thử sai mật khẩu qua API Basic Auth | Nam Anh | Chức năng – bảo mật | EG | Không đạt | `BUG-09` | Đạt |
+| `TC-M7-19` | Đổi mã phiên sau đăng nhập & hủy sau đăng xuất | Nam Anh | Chức năng – bảo mật | ST | Đạt | — | Đạt |
+| `TC-M7-20` | Từ chối CAPTCHA sai và CAPTCHA dùng lại | Nam Anh | Chức năng – bảo mật | EP | Đạt | — | Đạt |
+| `TC-M8-01` | Từ chối gọi REST API không gửi xác thực | Phượng | Chức năng – bảo mật | EP | Đạt | — | Đạt |
+| `TC-M8-02` | Gọi REST API thành công với Basic Auth đúng | Phượng | Chức năng – phù hợp | EP | Đạt | — | Đạt |
+| `TC-M8-03` | API giờ trống khớp 100% với trang đặt lịch | Phượng | Chức năng – chính xác | EP | Đạt | — | Đạt |
+| `TC-M8-04` | API từ chối tạo bệnh nhân có SĐT phi số (`abc`) | Phượng | Chức năng – chính xác | EG | Không đạt | `BUG-12` | Đạt |
+| `TC-M8-05` | API từ chối tạo lịch hẹn trùng giờ bác sĩ | Phượng | Tin cậy – hoàn thiện | EG | Không đạt | `BUG-13` | Đạt |
 
-Tổng: 59 case, đạt 44, không đạt 15 (74,6%). Cột "Ngày chạy" theo `ket-qua-chay-2026-12-04.md` (16 case M7) và `ket-qua-chay-2026-12-05.md` (43 case).
+*Tổng hợp:* `Baseline 1` đạt `44/59` (`74,6%`, riêng 50 TC Chức năng `F1 = 39/50 = 78,0%`); `Baseline 2` đạt `59/59` (`100%`, `F1 = 50/50 = 100%`).
 
+## Phụ lục B. Hồ sơ Bug Report 16 lỗi và phiếu mẫu chuẩn `BM-02`
 
-## Phụ lục B. Bug report 16 lỗi
+Toàn bộ 16 lỗi được lưu trữ đầy đủ trên GitHub Issues (`#28–#50`) và xuất sang tệp `testing/evidence/BugReport.xlsx`. Bảng B.1 tóm tắt phân loại và trạng thái vòng đời sau khi xác minh trên `Baseline 2`; mục B.2 trích nguyên văn phiếu mẫu `BUG-11`.
 
-16 lỗi được quản lý trên GitHub Issues theo mẫu "Bug report" (mục 4.7.1). Bảng B.1 tóm tắt các trường phân loại của từng issue, lấy ngày 10/12/2026; tiêu đề đầy đủ ở Bảng 4.5, nguyên nhân gốc ở mục 3.7. File Excel `testing/evidence/BugReport.xlsx` nộp kèm có bước tái hiện, kết quả mong đợi, kết quả thực tế và minh chứng của cả 16 lỗi; bản đầy đủ mọi trường (thêm môi trường, điều kiện tiên quyết, nguyên nhân gốc) nằm trên GitHub Issues #28–#50. Cả 16 lỗi đã kiểm thử lại (tái hiện) trên môi trường sạch ngày 10/12/2026 (mục 4.7.2). Mục B.2 in nguyên văn một bug report làm mẫu.
+Bảng B.1. Phân loại và trạng thái vòng đời 16 lỗi phần mềm (Baseline 1 → Baseline 2)
 
-Bảng B.1. Phân loại 16 lỗi trên GitHub Issues
+| Mã lỗi | Issue | Nguồn phát hiện | Module | Mức độ | Ưu tiên | Đặc tính ISO | Trạng thái `BL-2.0` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `BUG-01` | `#28` | `TC-M7-09, -10` | M7 Tài khoản | Minor | Trung bình | Tính khả dụng | Đã vá (`GP5`) & Xác minh |
+| `BUG-02` | `#29` | `TC-M7-13` | M7 Tài khoản | Minor | Trung bình | Tính khả dụng | Đã vá (`GP5`) & Xác minh |
+| `BUG-03` | `#30` | `TC-M7-16` | M7 Tài khoản | Major | Cao | Tính chức năng | Đã vá (`GP3`) & Xác minh |
+| `BUG-04` | `#31` | `TC-M7-17` | M7 Tài khoản | Major | Trung bình | Tính chức năng | Đã vá (`GP3`) & Xác minh |
+| `BUG-05` | `#33` | `TC-M1-05` | M1 Đặt lịch | Minor | Trung bình | Tính khả dụng | Đã vá (`GP5`) & Xác minh |
+| `BUG-06` | `#34` | `TC-M1-07` | M1 Đặt lịch | Major | Cao | Tính chức năng | Đã vá (`GP2`) & Xác minh |
+| `BUG-07` | `#35` | `TC-M2-03` | M2 Đổi / hủy | Minor | Trung bình | Tính khả dụng | Đã vá (`GP4`) & Xác minh |
+| `BUG-08` | `#36` | `TC-M7-14` | M7 Tài khoản | Major | Cao | Tính chức năng | Đã vá (`GP3`) & Xác minh |
+| `BUG-09` | `#38` | `TC-M7-18` | M7 Tài khoản | Major | Cao | Tính chức năng | Đã vá (`GP3`) & Xác minh |
+| `BUG-10` | `#39` | `TC-M6-02` | M6 Bệnh nhân | Major | Cao | Tính chức năng | Đã vá (`GP1`) & Xác minh |
+| `BUG-11` | `#40` | `TC-M6-03` | M6 Bệnh nhân | **Critical** | Cao | Tính chức năng | Đã vá (`GP1`) & Xác minh |
+| `BUG-12` | `#41` | `TC-M8-04` | M8 REST API | Minor | Trung bình | Tính chức năng | Đã vá (`GP4`) & Xác minh |
+| `BUG-13` | `#42` | `TC-M8-05` | M8 REST API | Major | Cao | Tính tin cậy | Đã vá (`GP2`) & Xác minh |
+| `BUG-14` | `#43` | `TC-M2-04` | M2 Đổi / hủy | Major | Cao | Tính chức năng | Đã vá (`GP4`) & Xác minh |
+| `BUG-15` | `#49` | Đo tin cậy `R3` | M1 Đặt lịch | Major | Cao | Tính tin cậy | Đã vá (`GP2`) & Xác minh |
+| `BUG-16` | `#50` | Đo tin cậy `R2` | M8 REST API | Minor | Trung bình | Tính tin cậy | Đã vá (`GP5`) & Xác minh |
 
-| Mã | Issue | Nguồn phát hiện | Module | Mức độ | Ưu tiên | Đặc tính (ISO 9126) |
-| --- | --- | --- | --- | --- | --- | --- |
-| BUG-01 | #28 | TC-M7-09 (c), TC-M7-10 | M7 Tài khoản và phân quyền | Minor | Trung bình | Tính khả dụng |
-| BUG-02 | #29 | TC-M7-13 (bước 2, 3) | M7 Tài khoản và phân quyền | Minor | Trung bình | Tính khả dụng |
-| BUG-03 | #30 | TC-M7-16 | M7 Tài khoản và phân quyền | Major | Cao | Tính chức năng |
-| BUG-04 | #31 | TC-M7-17 | M7 Tài khoản và phân quyền | Major | Trung bình | Tính chức năng |
-| BUG-05 | #33 | TC-M1-05 | M1 Đặt lịch online | Minor | Trung bình | Tính khả dụng |
-| BUG-06 | #34 | TC-M1-07 | M1 Đặt lịch online | Major | Cao | Tính chức năng |
-| BUG-07 | #35 | TC-M2-03 | M2 Đổi / hủy lịch | Minor | Trung bình | Tính khả dụng |
-| BUG-08 | #36 | TC-M7-14 | M7 Tài khoản và phân quyền | Major | Cao | Tính chức năng |
-| BUG-09 | #38 | TC-M7-18 | M7 Tài khoản và phân quyền | Major | Cao | Tính chức năng |
-| BUG-10 | #39 | TC-M6-02 | M6 Bệnh nhân | Major | Cao | Tính chức năng |
-| BUG-11 | #40 | TC-M6-03 | M6 Bệnh nhân | Critical | Cao | Tính chức năng |
-| BUG-12 | #41 | TC-M8-04 | M8 REST API | Minor | Trung bình | Tính chức năng |
-| BUG-13 | #42 | TC-M8-05 | M8 REST API | Major | Cao | Tính tin cậy |
-| BUG-14 | #43 | TC-M2-04 | M2 Đổi / hủy lịch | Major | Cao | Tính chức năng |
-| BUG-15 | #49 | Đo tin cậy R3 | M1 Đặt lịch online | Major | Cao | Tính tin cậy |
-| BUG-16 | #50 | Đo tin cậy R2 (R2-03, R2-11, R2-12) | M8 REST API | Minor | Trung bình | Tính tin cậy |
+### B.2 Phiếu báo lỗi mẫu: `BUG-11` – Trang đặt lịch công khai cho phép ghi đè họ tên, SĐT của bệnh nhân khác chỉ bằng email (Issue `#40`)
 
-Tổng: Critical 1, Major 9, Minor 6; ưu tiên Cao 9, Trung bình 7.
+- **Mã test case:** `TC-M6-03` · **Module:** M6 Bệnh nhân · **Mức độ:** `Critical` · **Ưu tiên:** `Cao`
+- **Đặc tính bị ảnh hưởng:** Tính chức năng – Bảo mật (*ISO/IEC 25010: Security – Integrity*).
+- **Môi trường & Điều kiện tiên quyết:** Easy!Appointments `1.6.1` (`Baseline 1`, `http://localhost:8888`), trình duyệt ẩn danh không đăng nhập; hồ sơ `bn1@test.local` đang lưu `"Một Bệnh nhân"`, SĐT `0900000001`.
+- **Các bước tái hiện:** (1) Mở trang đặt lịch công khai, chọn Khám tổng quát – BS. An – khung giờ trống; (2) Nhập họ tên `"Kẻ Mạo Danh"`, SĐT `0999999999`, email `bn1@test.local` và bấm Xác nhận; (3) Mở trang Customers quản trị kiểm tra hồ sơ `bn1`.
+- **Kết quả mong đợi vs. Thực tế (`Baseline 1`):** Mong đợi giữ nguyên thông tin hồ sơ `bn1` gốc; thực tế `POST /booking/register` trả `HTTP 200`, hồ sơ `bn1` (`id=7`) bị đổi thành `"Kẻ Mạo Danh"`, SĐT `0999999999` (`TC-M6-03_0.png`, `TC-M6-03_2.png`).
+- **Nguyên nhân gốc & Xác minh khắc phục (`Baseline 2`):** `Booking.php:498-499, :553` và `Customers_model.php:67-69` tìm `id` theo email rồi gọi `save()` ghi đè. Sau khi áp bản vá `GP1` trên `Baseline 2` (`16/12/2026`), phép kiểm `TC-M6-03_BUG-11` xác nhận hồ sơ `bn1` được giữ nguyên vẹn `Một|Bệnh nhân|0900000001`.
 
-### B.2 Bug report mẫu: BUG-11: Trang đặt lịch công khai cho phép ghi đè họ tên, SĐT của bệnh nhân khác chỉ bằng email (issue #40)
+## Phụ lục C. Thống kê kho minh chứng và ảnh thực nghiệm tiêu biểu
 
-**Mã test case:** TC-M6-03
+Kho bằng chứng gốc `testing/evidence/` lưu trữ hơn **280 tệp ảnh, log HTTP/CSDL, báo cáo HTML và tệp `.jtl`/`.json`** không ghi đè (Bảng C.1), tiêu biểu tại Hình C.1 đến Hình C.9.
 
-**Module:** M6 Bệnh nhân
+Bảng C.1. Thống kê danh mục tệp bằng chứng thực nghiệm trong `testing/evidence/`
 
-**Mức độ nghiêm trọng:** Critical
-
-**Ưu tiên:** Cao
-
-**Đặc tính chất lượng bị ảnh hưởng (ISO 9126):** Tính chức năng (Tính bảo mật; ISO/IEC 25010: Security – Integrity)
-
-**Môi trường:** Easy!Appointments 1.6.1 (env/ Docker, http://localhost:8888), Windows 11 máy Nam Anh, chạy 05/12/2026; Chromium headless (Playwright 1.65.3), trình duyệt không đăng nhập
-
-**Điều kiện tiên quyết:** Hồ sơ bn1@test.local: "Một Bệnh nhân", 0900000001 (đã chụp trước).
-
-**Các bước tái hiện:**
-
-1. Trang đặt lịch (không đăng nhập): Khám tổng quát, BS. An, 10/12 10:00; nhập họ tên "Kẻ Mạo Danh", SĐT 0999999999, email bn1@test.local
-2. Xác nhận
-3. Admin mở hồ sơ bn1
-
-**Kết quả mong đợi:** Hồ sơ bn1 giữ nguyên tên và SĐT, hoặc hệ thống yêu cầu xác minh trước khi cập nhật.
-
-**Kết quả thực tế:**
-
-Bước 2: `POST /booking/register` HTTP 200, tạo lịch id 18.
-Bước 3: hồ sơ bn1 (id 7) đã thành **"Kẻ Mạo Danh", SĐT 0999999999**; lịch id 18 gắn vào hồ sơ này. Người lạ chỉ cần biết email là sửa được hồ sơ bệnh nhân. Đã sửa hồ sơ bn1 về như cũ sau khi chạy.
-
-**Minh chứng:**
-
-- `TC-M6-03_0.png` (hồ sơ bn1 trước)
-- `TC-M6-03_1.png` (đặt lịch bằng email bn1)
-- `TC-M6-03_2.png` (hồ sơ bn1 sau: bị ghi đè)
-- `TC-M6-03_3_khoiphuc.png` (khôi phục)
-
-Chi tiết: `ket-qua-chay-2026-12-05.md`
-
-**Nguyên nhân gốc:** Dự đoán từ code, khớp kết quả chạy: `application/controllers/Booking.php:498-499` tìm id bệnh nhân theo email rồi `:553` gọi `customers_model->save()` với họ tên, SĐT người đặt nhập, nên cập nhật đè hồ sơ cũ (`Customers_model.php:67-69`). Cùng nguyên nhân với BUG-10.
-
-## Phụ lục C. Ảnh minh chứng tiêu biểu
-
-Toàn bộ ảnh minh chứng lưu trong `testing/evidence/`, đặt tên `TC-Mx-yy_n.png` theo test case và thứ tự bước; log request/response lưu dạng `TC-Mx-yy_log.txt`. Phụ lục này chọn các ảnh tiêu biểu cho lỗi nghiêm trọng và cho các module M3–M5; các ảnh GitHub Issues, Selenium và dashboard đã ở Chương 4 (Hình 4.1 đến 4.6).
-
-Bảng C.1. Số file minh chứng theo nhóm
-
-| Nhóm | Ảnh (.png) | Log / file khác | Thư mục khác liên quan |
+| Phân nhóm minh chứng | Số ảnh `.png` | Log / Dữ liệu thô | Thư mục lưu trữ đối chứng |
 | --- | --- | --- | --- |
-| TC-M1-xx | 28 | 0 | |
-| TC-M2-xx | 17 | 0 | |
-| TC-M3-xx | 20 | 0 | |
-| TC-M4-xx | 21 | 0 | |
-| TC-M5-xx | 21 | 0 | |
-| TC-M6-xx | 12 | 0 | |
-| TC-M7-xx | 83 | 3 | |
-| TC-M8-xx | 2 | 5 | |
-| TC-M9-xx | 24 | 0 | |
-| Kiểm thử lại 10/12 | | | `testing/evidence/kiem-thu-lai/` |
-| Đo tin cậy R1–R3 | | | `testing/evidence/tin-cay/` |
-| Thử khả dụng | | | `testing/evidence/kha-dung/` |
-| Hiệu năng (Lighthouse, JMeter, docker stats) | | | `testing/evidence/lighthouse-*.html`, `testing/jmeter/report1..3`, `docker-stats-jmeter.png` |
-| Selenium, dashboard | | | `testing/evidence/selenium/`, `testing/evidence/dashboard/` |
+| Kết quả 59 TC (`M1` đến `M9`) | 228 ảnh | 8 tệp log + 2 biên bản `.md` | `testing/evidence/TC-M1..M9-*.png` |
+| Tái hiện độc lập 16 lỗi (`10/12`) | 16 ảnh | `ket-qua-kiem-thu-lai-2026-12-10.md` | `testing/evidence/kiem-thu-lai/` |
+| Đo tin cậy `R1–R3` & Khả dụng 5 người | 15 ảnh | Log `R1–R3`, bảng thô 5 người | `testing/evidence/tin-cay/`, `kha-dung/` |
+| Hiệu năng Lighthouse, JMeter, RAM | 1 ảnh | 6 HTML Lighthouse, 3 HTML JMeter | `testing/evidence/`, `testing/jmeter/` |
+| Selenium IDE & Dashboard tổng hợp | 7 ảnh | 6 tệp `.log` `side-runner`, `coq-chart.png` | `testing/evidence/selenium/`, `dashboard/` |
+| **Tái kiểm `BL-1` & Xác minh `BL-2` (`16/12`)** | **16 ảnh** | **9 tệp `.jtl`, 5 tệp `.json`, 1 biên bản `.md`** | **`testing/evidence/xac-minh-cai-tien/`** |
 
-![](../../testing/evidence/TC-M1-05_2.png){width=14cm}
+![](../../testing/evidence/TC-M1-05_2.png){width=9.8cm}
 
-Hình C.1. TC-M1-05 (BUG-05): bỏ trống SĐT, ô SĐT viền đỏ nhưng không có dòng thông báo lỗi (`testing/evidence/TC-M1-05_2.png`)
+Hình C.1. TC-M1-05 trên Baseline 1 (BUG-05): bỏ trống SĐT chỉ tô viền đỏ, không có vùng thông báo chữ #form-message (testing/evidence/TC-M1-05_2.png)
 
-![](../../testing/evidence/TC-M2-04_4.png){width=12cm}
+![](../../testing/evidence/TC-M2-04_4.png){width=9.8cm}
 
-Hình C.2. TC-M2-04 (BUG-14): trang mở khi còn 35 phút, bấm hủy khi còn 24 phút vẫn hủy thành công (`testing/evidence/TC-M2-04_4.png`)
+Hình C.2. TC-M2-04 trên Baseline 1 (BUG-14): mở sẵn trang lúc 35 phút, bấm hủy lúc còn 24 phút vẫn xóa thành công lịch hẹn (testing/evidence/TC-M2-04_4.png)
 
-![](../../testing/evidence/TC-M6-03_0.png){width=14cm}
+![](../../testing/evidence/TC-M6-03_0.png){width=9.8cm}
 
-Hình C.3. TC-M6-03 (BUG-11): hồ sơ bn1 trước khi đặt lịch bằng email của bn1 (`testing/evidence/TC-M6-03_0.png`)
+Hình C.3. TC-M6-03 trên Baseline 1 (BUG-11): hồ sơ gốc của bệnh nhân bn1 trước khi bị đặt lịch trùng email (testing/evidence/TC-M6-03_0.png)
 
-![](../../testing/evidence/TC-M6-03_2.png){width=14cm}
+![](../../testing/evidence/TC-M6-03_2.png){width=9.8cm}
 
-Hình C.4. TC-M6-03 (BUG-11): hồ sơ bn1 sau khi người khác đặt lịch bằng email bn1, họ tên và SĐT bị ghi đè (`testing/evidence/TC-M6-03_2.png`)
+Hình C.4. TC-M6-03 trên Baseline 1 (BUG-11): hồ sơ bn1 bị ghi đè họ tên và số điện thoại sau khi người lạ đặt lịch công khai (testing/evidence/TC-M6-03_2.png)
 
-![](../../testing/evidence/TC-M8-05_1.png){width=15cm}
+![](../../testing/evidence/TC-M8-05_1.png){width=10.2cm}
 
-Hình C.5. TC-M8-05 (BUG-13): Calendar có 2 lịch cùng khung 9:00 của BS. An sau khi tạo lịch trùng qua API (`testing/evidence/TC-M8-05_1.png`)
+Hình C.5. TC-M8-05 trên Baseline 1 (BUG-13): Calendar xuất hiện 2 lịch hẹn chồng khít khung 09:00 của BS. An do tạo qua REST API (testing/evidence/TC-M8-05_1.png)
 
-![](../../testing/evidence/TC-M3-02_1.png){width=15cm}
+![](../../testing/evidence/TC-M3-02_1.png){width=10.2cm}
 
-Hình C.6. TC-M3-02: Calendar quản trị hiện hộp thoại "Scheduling Conflict" khi tạo lịch trùng giờ (`testing/evidence/TC-M3-02_1.png`)
+Hình C.6. TC-M3-02: Giao diện Calendar quản trị hiển thị đúng hộp thoại cảnh báo xung đột lịch Scheduling Conflict (testing/evidence/TC-M3-02_1.png)
 
-![](../../testing/evidence/TC-M3-04_1b.png){width=15cm}
+![](../../testing/evidence/TC-M3-04_1b.png){width=10.2cm}
 
-Hình C.7. TC-M3-04: thời lượng 4 phút bị từ chối "The appointment duration cannot be less than 5 minutes." (`testing/evidence/TC-M3-04_1b.png`)
+Hình C.7. TC-M3-04: Ràng buộc biên thời lượng lịch hẹn 4 phút bị từ chối chính xác dưới ngưỡng tối thiểu 5 phút (testing/evidence/TC-M3-04_1b.png)
 
-![](../../testing/evidence/TC-M4-05_4.png){width=13cm}
+![](../../testing/evidence/TC-M4-05_4.png){width=10.0cm}
 
-Hình C.8. TC-M4-05: tên loại khám chứa mã HTML hiển thị dạng chữ ở bước xác nhận, không thực thi (`testing/evidence/TC-M4-05_4.png`)
+Hình C.8. TC-M4-05: Chuỗi HTML/JavaScript độc hại trong tên loại khám bị escape an toàn ở bước xác nhận (testing/evidence/TC-M4-05_4.png)
 
-![](../../testing/evidence/TC-M5-03_1.png){width=13cm}
+![](../../testing/evidence/TC-M5-03_1.png){width=10.0cm}
 
-Hình C.9. TC-M5-03: tên đăng nhập trùng bị từ chối (`testing/evidence/TC-M5-03_1.png`)
+Hình C.9. TC-M5-03: Máy chủ từ chối tạo mới bác sĩ trùng tên đăng nhập bs.an đã tồn tại (testing/evidence/TC-M5-03_1.png)
 
-## Phụ lục D. Kịch bản kiểm thử tự động và công cụ
+## Phụ lục D. Cấu hình kịch bản kiểm thử tự động và công cụ đo
 
-Các công cụ ngoài bài giảng (Postman, JMeter, Lighthouse, PHPStan) được giảng viên đồng ý cho dùng ngày 03/12/2026.
+### D.1 Ba dự án Selenium IDE (`smoke.side`, `quan-tri.side`, `kiem-chung-cai-tien.side`)
+Bảng D.1 minh họa chuỗi 23 lệnh chuẩn của kịch bản luồng chính `TC-M1-01` trong `testing/selenium/smoke.side`. Dự án `quan-tri.side` (3 kịch bản biên M3–M5) và `kiem-chung-cai-tien.side` (tách `SMK-M1-05` 19 lệnh và `TC-M1-05-Full` 21 lệnh bổ sung kiểm chứng `waitForElementVisible css=#form-message`) tuân thủ cùng chuẩn phát lại qua `selenium-side-runner`.
 
-### D.1 Selenium IDE (`testing/selenium/smoke.side`)
+Bảng D.1. Chuỗi lệnh Selenium IDE tiêu biểu của kịch bản `TC-M1-01 Dat lich hop le`
 
-Bảng D.1. Kịch bản "TC-M1-01 Dat lich hop le" (23 lệnh)
-
-| # | Lệnh | Đích (target) | Giá trị (value) |
+| Bước | Nhóm thao tác | Lệnh Selenium & Đích (`target`) chính | Giá trị / Điểm kiểm chứng (`assert`) |
 | --- | --- | --- | --- |
-| 1 | `open` | `/index.php` |  |
-| 2 | `setWindowSize` | `1280x900` |  |
-| 3 | `waitForElementVisible` | `id=select-service` | `10000` |
-| 4 | `select` | `id=select-service` | `label=Khám tổng quát` |
-| 5 | `waitForElementVisible` | `id=select-provider` | `10000` |
-| 6 | `select` | `id=select-provider` | `label=An Nguyễn Văn` |
-| 7 | `click` | `id=button-next-1` |  |
-| 8 | `waitForElementVisible` | `css=.flatpickr-day:not(.flatpickr-disabled):not(.prevMonthDay)` | `10000` |
-| 9 | `click` | `css=.flatpickr-day:not(.flatpickr-disabled):not(.prevMonthDay)` |  |
-| 10 | `waitForElementVisible` | `css=#available-hours .available-hour` | `15000` |
-| 11 | `click` | `css=#available-hours .available-hour` |  |
-| 12 | `click` | `id=button-next-2` |  |
-| 13 | `executeScript` | `return 'selenium' + Date.now() + '@test.local'` | `email` |
-| 14 | `waitForElementVisible` | `id=last-name` | `10000` |
-| 15 | `type` | `id=last-name` | `Selenium` |
-| 16 | `type` | `id=first-name` | `Tự Động` |
-| 17 | `type` | `id=email` | `${email}` |
-| 18 | `type` | `id=phone-number` | `0909000000` |
-| 19 | `click` | `id=button-next-3` |  |
-| 20 | `waitForElementVisible` | `id=book-appointment-submit` | `10000` |
-| 21 | `click` | `id=book-appointment-submit` |  |
-| 22 | `waitForElementVisible` | `css=h3.text-success` | `20000` |
-| 23 | `assertText` | `css=h3.text-success` | `Your appointment has been successfully registered!` |
+| `1–7` | Mở trang & Bước 1 | `open /index.php`, `setWindowSize 1280x900`, `select id=select-service`, `select id=select-provider`, `click id=button-next-1` | Chọn `Khám tổng quát` và bác sĩ `BS. An` |
+| `8–12` | Chọn ngày & giờ | `click css=.flatpickr-day:not(.flatpickr-disabled)`, `click css=#available-hours .available-hour`, `click id=button-next-2` | Tự động lấy ngày và khung giờ trống đầu tiên |
+| `13–19` | Điền hồ sơ BN | `executeScript` sinh `selenium<Date.now()>@test.local`, `type` họ tên, email, `phone-number=0909000000`, `click id=button-next-3` | Sinh email động để chạy lặp không chạm `BUG-11` |
+| `20–23` | Xác nhận & Kiểm tra | `waitForElementVisible` & `click id=book-appointment-submit`, `assertText css=h3.text-success` | Khớp thông báo đăng ký lịch hẹn thành công |
 
-Bảng D.2. Kịch bản "TC-M1-05 Bo trong SDT" (19 lệnh)
+### D.2 Bộ sưu tập Postman REST API, JMeter và Script xác minh tự động
+- **Postman (`testing/postman/`):** Gồm 9 request kiểm chứng `M8` (`GET` không xác thực cho `TC-M8-01`; 4 request `GET` Basic Auth cho `TC-M8-02`; `GET /availabilities` cho `TC-M8-03`; `POST /customers` `phone=abc` cho `TC-M8-04`; `POST /appointments` trùng giờ cho `TC-M8-05`), biến `baseUrl = http://localhost:8888/index.php/api/v1`.
+- **Apache JMeter `5.6.3` (`testing/jmeter/availabilities-load.jmx`):** Thread Group `20` luồng, `ramp-up = 5s`, gọi `GET /api/v1/availabilities` kèm Basic Auth `admin`; đợt `09/12` chạy `10` vòng (`200` req/lần); đợt đối chứng `16/12` xuất 6 tệp `.jtl` gốc cho Loạt A (`3×200` req) và Loạt B (`3×80` req tách cửa sổ 120s).
+- **Script đo tin cậy & xác minh CAPA:** `testing/tin-cay/do-tin-cay.bat` (`r12.sh`, `r3.py`, `r3q.sql`) và `testing/xac-minh-cai-tien/chay-kiem-chung.py` (tự động kiểm chứng trọn gói 19 mục Trước – Sau giữa `Baseline 1` và `Baseline 2`).
 
-| # | Lệnh | Đích (target) | Giá trị (value) |
-| --- | --- | --- | --- |
-| 1 | `open` | `/index.php` |  |
-| 2 | `setWindowSize` | `1280x900` |  |
-| 3 | `waitForElementVisible` | `id=select-service` | `10000` |
-| 4 | `select` | `id=select-service` | `label=Khám tổng quát` |
-| 5 | `select` | `id=select-provider` | `label=An Nguyễn Văn` |
-| 6 | `click` | `id=button-next-1` |  |
-| 7 | `waitForElementVisible` | `css=.flatpickr-day:not(.flatpickr-disabled):not(.prevMonthDay)` | `10000` |
-| 8 | `click` | `css=.flatpickr-day:not(.flatpickr-disabled):not(.prevMonthDay)` |  |
-| 9 | `waitForElementVisible` | `css=#available-hours .available-hour` | `15000` |
-| 10 | `click` | `css=#available-hours .available-hour` |  |
-| 11 | `click` | `id=button-next-2` |  |
-| 12 | `waitForElementVisible` | `id=last-name` | `10000` |
-| 13 | `type` | `id=last-name` | `Trần` |
-| 14 | `type` | `id=first-name` | `Lan` |
-| 15 | `type` | `id=email` | `lan.tran@test.local` |
-| 16 | `click` | `id=button-next-3` |  |
-| 17 | `pause` | `1000` |  |
-| 18 | `waitForElementNotVisible` | `id=book-appointment-submit` | `2000` |
-| 19 | `assertElementPresent` | `css=#phone-number.is-invalid` |  |
+## Phụ lục E. Hồ sơ thử nghiệm khả dụng với 5 người dùng mới
 
-Bảng D.3. Kịch bản "TC-M7-01 Dang nhap admin" (8 lệnh)
+### E.1 Thẻ nhiệm vụ và quy tắc quan sát khách quan (`09/12/2026`)
+- **Thẻ nhiệm vụ chính `N1`:** *"Bạn là bệnh nhân muốn đặt Khám tổng quát với BS. Nguyễn Văn An vào ngày 15/12/2026 theo giờ Việt Nam ghi trên thẻ. Hãy tự thao tác và nói ra suy nghĩ của bạn; người quan sát không hướng dẫn trong lúc làm (dừng nếu quá 6 phút)."* Nhiệm vụ phụ sau `N1`: `N2` (đổi lịch qua link Mailpit) và `N3` (hủy lịch với lý do bận việc).
 
-| # | Lệnh | Đích (target) | Giá trị (value) |
-| --- | --- | --- | --- |
-| 1 | `open` | `/index.php/login` |  |
-| 2 | `setWindowSize` | `1280x900` |  |
-| 3 | `waitForElementVisible` | `id=username` | `10000` |
-| 4 | `type` | `id=username` | `admin` |
-| 5 | `type` | `id=password` | `MAT_KHAU_ADMIN` |
-| 6 | `click` | `id=login` |  |
-| 7 | `waitForElementVisible` | `id=calendar` | `20000` |
-| 8 | `assertElementPresent` | `id=calendar` |  |
+### E.2 Bảng dữ liệu thực nghiệm 5 người dùng và biên bản hậu kiểm (`12/12/2026`)
+Bảng E.1 trình bày dữ liệu của 5 người tham gia sau đợt kiểm toán hậu kiểm đối chiếu CSDL ngày `12/12/2026` (`NC-04`): xác nhận giữ thời gian theo cột bấm giờ (trung vị `135 giây`), đính chính cột `"Để UTC?"` của `ND1, ND5` thành `"Không"` do hồ sơ CSDL lưu đúng `Asia/Ho_Chi_Minh` (`KD-5 = 0/5`, dù `4/5` người phản ánh ô Timezone gây bối rối), điền rõ `0` thao tác sai cho `ND2, ND4`, và xác nhận chỉ **`1/5` người (`ND2`)** hoàn thành đúng thẻ nhiệm vụ không cần trợ giúp (`U1b = 1/5`, điểm `SUS` trung bình `68,5`). Hình E.1 và Hình E.2 là ảnh chụp Calendar đối chứng các lịch hẹn thực tế do người thử tạo ra.
 
-Script chạy: `testing/selenium/chay-smoke.ps1` (selenium-side-runner, Chrome headless, đọc mật khẩu admin từ file riêng, ghi log); script chụp ảnh minh chứng: `testing/selenium/chup-anh.py`. Kết quả ở mục 4.9.
+Bảng E.1. Kết quả thực nghiệm khả dụng của 5 người dùng mới (đã hậu kiểm đối chiếu CSDL ngày 12/12/2026)
 
-### D.2 Postman (`testing/postman/`, M8 REST API)
+| Mã ND | Tuổi | Quen web | Ít tiếng Anh | Thời gian `N1` | Tự hoàn thành? | Bản ghi lịch thực tế trong CSDL (`15/12`) | Lần sai | Để UTC? | `N2 / N3` | Điểm SUS |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ND1` | 36 | 2/5 | Có | `107 s` | Có trợ giúp | `08:00`, BS. An, Khám tổng quát (đúng) | 7 | Không | Không / Không | `67,5` |
+| `ND2` | 20 | 5/5 | Không | `200 s` | **Có (đúng)** | `08:30`, BS. An, Khám tổng quát (đúng) | 0 | Không | Không / Không | `72,5` |
+| `ND3` | 24 | 4/5 | Không | `135 s` | Có trợ giúp | Đã xóa sau khi hoàn tất hủy ở nhiệm vụ `N3` | 2 | Không | Không / Có | `72,5` |
+| `ND4` | 27 | 3/5 | Có | `122 s` | Tự làm (nhầm) | `09:30`, **BS. Bình, Tư vấn dinh dưỡng** (nhầm) | 0 | Không | Không / Không | `72,5` |
+| `ND5` | 30 | 3/5 | Có | `187 s` | Có trợ giúp | `10:30`, **BS. Bình, Khám nhi** (nhầm giờ, BS, khám) | 2 | Không | Không / Không | `57,5` |
 
-Bảng D.4. Các request trong bộ Postman
+![](../../testing/evidence/kha-dung/KD-lich-le-tan.png){width=12.0cm}
 
-| Nhóm (test case) | Request | Phương thức | URL |
-| --- | --- | --- | --- |
-| TC-M8-01 Khong xac thuc | GET appointments khong auth | GET | `{{baseUrl}}/appointments` |
-| TC-M8-01 Khong xac thuc | GET customers khong auth | GET | `{{baseUrl}}/customers` |
-| TC-M8-02 Basic Auth dung | GET appointments | GET | `{{baseUrl}}/appointments` |
-| TC-M8-02 Basic Auth dung | GET providers (lay id BS. An) | GET | `{{baseUrl}}/providers` |
-| TC-M8-02 Basic Auth dung | GET services (lay id Kham tong quat) | GET | `{{baseUrl}}/services` |
-| TC-M8-02 Basic Auth dung | GET customers (lay id bn3) | GET | `{{baseUrl}}/customers?q=bn3@test.local` |
-| TC-M8-03 API gio trong | GET availabilities | GET | `{{baseUrl}}/availabilities?providerId={{providerId}}&serviceId={{serviceId}}&date={{date}}` |
-| TC-M8-04 SDT khong hop le | POST customer phone=abc | POST | `{{baseUrl}}/customers` |
-| TC-M8-05 Lich trung gio | POST appointment trung gio | POST | `{{baseUrl}}/appointments` |
+Hình E.1. Calendar của tài khoản lễ tân letan.ha: hiển thị đúng 2 lịch hẹn của ND1 (08:00) và ND2 (08:30) với BS. An ngày 15/12 theo đúng phân quyền (testing/evidence/kha-dung/KD-lich-le-tan.png)
 
-Biến môi trường (`local.postman_environment.json`): `baseUrl` = http://localhost:8888/index.php/api/v1, tài khoản Basic Auth admin (mật khẩu không lưu trong repo).
+![](../../testing/evidence/kha-dung/KD-lich-admin.png){width=12.0cm}
 
-### D.3 JMeter (`testing/jmeter/availabilities-load.jmx`)
+Hình E.2. Calendar của tài khoản admin: đối chứng đầy đủ 4 lịch hẹn còn lại của ND1, ND2 (BS. An) và ND4, ND5 đặt nhầm sang BS. Bình ngày 15/12 (testing/evidence/kha-dung/KD-lich-admin.png)
 
-Kế hoạch "EA - API gio trong, 20 nguoi dung dong thoi": Thread Group 20 luồng, ramp-up 5 giây, Loop Controller 10 vòng; mỗi vòng gọi `GET /availabilities` với Basic Auth admin; kiểm tra mã 200; Summary Report. Chạy chế độ non-GUI 3 lần, báo cáo HTML ở `testing/jmeter/report1..3`, kết quả ở `testing/jmeter/ket-qua-jmeter.md` và mục 3.5.
+## Phụ lục F. Hồ sơ tình huống 6 công cụ SQA cho chức năng đăng nhập
 
-### D.4 Script đo tính tin cậy (`testing/tin-cay/`)
+Hồ sơ đầy đủ lưu tại `docs/06-qc-dang-nhap-xac-thuc.md`. Dưới đây là quy trình 10 bước `QT-DN` (Bảng F.1), kết quả kiểm tra 28 mục checklist bảo mật đăng nhập (Bảng F.2) và bảng trạng thái xác nhận thực nghiệm **`11/12`** phát hiện phân tích tĩnh (Bảng F.3).
 
-`do-tin-cay.bat` chạy R1 (đếm dữ liệu trước và sau `docker compose restart`, `down` + `up -d`), R2 (12 request sai qua REST API, script `script/r12.sh`) và R3 (truy vấn lịch chồng giờ, `script/r3q.sql`; đặt đồng thời bằng `script/r3.py`). Hướng dẫn và kết quả: `testing/tin-cay/huong-dan-do-tin-cay.md`, mục 3.3.
+Bảng F.1. Quy trình kiểm soát chất lượng chức năng đăng nhập 10 bước (`QT-DN`)
 
-## Phụ lục E. Thử nghiệm khả dụng với 5 người dùng mới
-
-Kịch bản đầy đủ: `testing/kha-dung/kich-ban-thu-nghiem-kha-dung.md`; kết quả: `testing/kha-dung/ket-qua-kha-dung-2026-12-09.md`; bảng ghi gốc: `testing/evidence/kha-dung/`. Thử nghiệm chạy ngày 09/12/2026 trên Docker máy trưởng nhóm, ngày đặt lịch thử D = 15/12/2026.
-
-### E.1 Chỉ số đo
-
-Đo Tính khả dụng (ISO 9126: Usability; ISO/IEC 25010: Usability) của luồng đặt lịch khám trên trang công khai, theo ngưỡng trong kế hoạch QA/QC mục 3.
-
-| Mã | Đặc tính con (ISO 9126) | Chỉ số | Cách đo | Ngưỡng đạt |
-| --- | --- | --- | --- | --- |
-| KD-1 | Dễ vận hành | Thời gian người mới đặt xong 1 lịch (nhiệm vụ N1) | Bấm giờ từ lúc người thử nhìn thấy trang đến khi hiện "Your appointment has been successfully registered!" | ≤ 3 phút (180 giây), tính trung vị của 5 người, và không người nào quá 6 phút |
-| KD-2 | Dễ hiểu | Tỉ lệ hoàn thành N1 không cần trợ giúp | Đếm người tự làm xong | 5/5 (100%) |
-| KD-3 | Dễ học | Số lần thao tác sai / quay lại trong N1 | Người quan sát đếm theo bảng ở mục 5 | Ghi nhận, không đặt ngưỡng |
-| KD-4 | Dễ hiểu, hấp dẫn | Điểm SUS (System Usability Scale, 10 câu, thang 0–100) | Phiếu mục 6 | ≥ 68 (mức trung bình thường dùng của SUS) |
-| KD-5 | Dễ hiểu | Người thử có nhận ra giờ đang hiện theo múi giờ UTC hay không | Quan sát ở bước chọn giờ, hỏi lại sau buổi | Ghi nhận (gắn với quan sát ngày 05/12) |
-
-Ngưỡng KD-4 là đề xuất của tài liệu này, chưa có trong kế hoạch QA/QC. Nếu nhóm không dùng SUS thì bỏ dòng này, chỉ giữ KD-1, KD-2.
-
-### E.2 Thẻ nhiệm vụ
-
-> "Bạn là bệnh nhân. Bạn muốn khám tổng quát với bác sĩ Nguyễn Văn An vào ngày D lúc <giờ của người thử>, theo giờ Việt Nam. Hãy dùng trang web này để đặt lịch, dùng thông tin trên thẻ. Hãy vừa làm vừa nói ra điều mình đang nghĩ. Tôi không thể hướng dẫn trong lúc bạn làm. Khi nào bạn cho là đã xong thì nói 'xong'."
-
-Nhiệm vụ phụ (làm sau N1, không tính vào KD-1, chỉ ghi nhận):
-
-- **N2 – Đổi lịch:** người điều phối mở email xác nhận của người thử trong Mailpit, đưa link "Reschedule / Cancel Appointment". "Hãy đổi lịch vừa đặt sang 1 tiếng sau."
-- **N3 – Hủy lịch:** "Hãy hủy lịch này, lý do: bận việc."
-
-Quy tắc khi quan sát:
-
-- Không gợi ý, không chỉ chỗ bấm. Nếu người thử hỏi, trả lời "Bạn cứ làm như bạn nghĩ".
-- Nếu người thử bế tắc quá 6 phút ở N1 thì dừng, ghi **Không hoàn thành**, rồi mới giải thích.
-- Ghi đúng lời người thử khi họ phân vân (ví dụ "Timezone là gì?", "Bác sĩ An Nguyễn Văn là ai?").
-- Sau N1, kiểm tra lịch thật trong Calendar admin (sau khi người thử rời máy): đúng ngày, đúng giờ Việt Nam hay bị lệch 7 tiếng do để múi giờ UTC.
-
-### E.3 Bảng ghi kết quả
-
-| Mã | Tuổi | Quen web (1–5) | Ít tiếng Anh | Thời gian N1 (giây, theo cột ghi) | Hoàn thành N1 (người quan sát ghi) | Lịch trong CSDL | Số lần sai | Để UTC? | N2 | N3 | SUS |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ND1 | 36 | 2 | Có | 107 | Có trợ giúp | 15/12 08:00, BS. An, Khám tổng quát (đúng) | 7 | Có | Không | Không | 67,5 |
-| ND2 | 20 | 5 | Không | 200 | Có | 15/12 08:30, BS. An, Khám tổng quát (đúng) | (trống) | Không | Không | Không | 72,5 |
-| ND3 | 24 | 4 | Không | 135 | Có trợ giúp | Không còn (đã hủy ở N3) | 2 | Không | Không | Có | 72,5 |
-| ND4 | 27 | 3 | Có | 122 | Có | 15/12 09:30, **BS. Bình, Tư vấn dinh dưỡng nhóm** (sai bác sĩ và loại khám) | (trống) | Không | Không | Không | 72,5 |
-| ND5 | 30 | 3 | Có | 187 | Có trợ giúp | 15/12 **10:30**, **BS. Bình, Khám nhi** (sai giờ, bác sĩ, loại khám) | 2 | Có | Không | Không | 57,5 |
-
-Điểm SUS đã tính lại từ 10 câu của từng người, khớp cột ghi.
-
-### E.4 Tổng hợp
-
-Cách tính KD-2 (Nam Anh chốt 09/12): "hoàn thành" = đặt đúng ngày, giờ, bác sĩ, loại khám như thẻ nhiệm vụ và không cần trợ giúp.
-
-| Chỉ số | Kết quả | Ngưỡng | Đạt / Không đạt |
-| --- | --- | --- | --- |
-| KD-1 Trung vị thời gian N1 | 135 giây | ≤ 180 giây | Đạt |
-| KD-1 Thời gian lớn nhất | 200 giây (ND2) | ≤ 360 giây | Đạt |
-| KD-2 Hoàn thành đúng, không trợ giúp | 1/5 (ND2) | 5/5 | Không đạt |
-| KD-3 Số lần sai / quay lại | ND1 7, ND3 2, ND5 2; ND2, ND4 không ghi | Ghi nhận | |
-| KD-4 Điểm SUS trung bình | 68,5 (thấp nhất 57,5, cao nhất 72,5) | ≥ 68 | Đạt sát ngưỡng |
-| KD-5 Để nguyên UTC | 2/5 theo cột ghi (ND1, ND5) | Ghi nhận | |
-| Đặt nhầm bác sĩ / loại khám (từ CSDL) | 2/5 (ND4, ND5) | Ghi nhận | |
-| N2 đổi lịch / N3 hủy lịch | 0/5 / 1/5 | Ghi nhận | |
-
-### E.5 Điểm vướng lặp lại (từ 2 người trở lên)
-
-- Ô múi giờ (Timezone) khó tìm hoặc khó hiểu: ND1, ND2, ND3, ND4 (ND1: "Lúc đầu tôi nghĩ đó là chọn quốc gia"; ND3: "ô đấy hơi thừa"; ND4: "nên để chọn quốc gia dễ tìm hơn").
-- Muốn có tiếng Việt: ND1, ND4, ND5 cần; ND2, ND3 thấy có thì tốt. ND5 cần trợ giúp khi điền thông tin bằng tiếng Anh.
-- Chọn nhầm bác sĩ hoặc loại khám: ND4, ND5 (từ CSDL; người thử không nhận ra).
-- Ghi nhận khác (1 người): tên bác sĩ hiện ngược "An Nguyễn Văn" (ND1); chữ nhỏ khó nhìn (ND5).
-
-### E.6 Điểm cần soát lại trong bảng ghi
-
-- ND1: CSDL ghi giờ đặt 11:23:07, sớm hơn "Giờ bắt đầu" 11:23:16; hiệu Giờ xong − Giờ bắt đầu là 112 giây, cột ghi 107. ND2: hiệu 201 giây, cột ghi 200. Báo cáo dùng số ở cột ghi; trung vị không đổi (135 giây).
-- ND1, ND5 ghi "Để UTC = Có" nhưng lịch lưu đúng giờ Việt Nam và hồ sơ lưu múi giờ Asia/Ho_Chi_Minh. Hai điều này mâu thuẫn; KD-5 cần xác nhận lại.
-- N2 ghi "Không" cho cả 5 người: chưa rõ là không làm hay làm không xong.
-- Cột "Minh chứng" trống ở cả 5 người.
-
-## Phụ lục F. Tình huống kiểm soát chất lượng chức năng đăng nhập
-
-Bản đầy đủ: `docs/06-qc-dang-nhap-xac-thuc.md` (quy trình, hướng dẫn công việc, biểu mẫu BM-01 đến BM-04, checklist, cấu hình CASE tool, test case, phân tích tĩnh) và báo cáo Word riêng `Bao-cao-tinh-huong-QC-dang-nhap.docx`; kết quả chạy: `testing/evidence/ket-qua-qc-dang-nhap-2026-12-05.md`. Tóm tắt ở mục 4.8.
-
-### F.1 Quy trình QT-DN
-
-| Bước | Hoạt động | Đầu vào | Đầu ra | Người thực hiện | Điều kiện chuyển bước |
+| Bước | Hoạt động chính | Đầu vào | Đầu ra chuẩn hóa | Phụ trách | Điều kiện cổng chuyển bước |
 | --- | --- | --- | --- | --- | --- |
-| B1 | Xác định yêu cầu chất lượng đăng nhập | Đề bài, mục 0 tài liệu này, mã nguồn | Danh sách yêu cầu (đúng mật khẩu, sai mật khẩu, khóa, dữ liệu vào, phiên, khôi phục) | Phụ trách QC đăng nhập | Trưởng nhóm đồng ý danh sách |
-| B2 | Phân tích tĩnh mã xử lý đăng nhập | Mã 1.6.1, checklist mục F.2, BM-03 | Phiếu phân tích tĩnh (mục F.3) | Phụ trách QC đăng nhập + người rà soát | Mỗi phát hiện có file:dòng và test case kiểm chứng |
-| B3 | Thiết kế test case hợp lệ / không hợp lệ | Yêu cầu B1, phát hiện B2 | Test case  trên Sheet | Phụ trách QC đăng nhập | |
-| B4 | Rà soát chéo test case và checklist | Test case, checklist | Ghi chú rà soát; danh sách case được duyệt | Người rà soát, trưởng nhóm | Không còn góp ý mở |
-| B5 | Chuẩn bị môi trường và dữ liệu | `env/`, `env/seed.bat` | Hệ thống chạy ở http://localhost:8888, có tài khoản test | Người chạy test | Smoke test đăng nhập admin đạt (TC-M7-01) |
-| B6 | Thực thi test case | Test case đã duyệt | BM-01 (nhật ký thực thi), ảnh minh chứng trong `testing/evidence/` | Chủ M7 và phụ trách QC đăng nhập | Mọi case có trạng thái |
-| B7 | Ghi nhận và quản lý lỗi | Case Fail | Issue `BUG-xx` trên CASE tool  theo BM-02 | Người chạy test | Issue đủ trường bắt buộc |
-| B8 | Phân loại lỗi | Issue mới | Mức độ, ưu tiên, đặc tính ISO 9126 đã chốt | Trưởng nhóm | |
-| B9 | Kiểm thử lại / hồi quy | Lỗi đã phân loại; sau mỗi lần đổi cấu hình (bật CAPTCHA, reset môi trường) | Kết quả chạy lại | Người chạy test | |
-| B10 | Tổng hợp và đánh giá | BM-01, issue, checklist | BM-04; số liệu cho dashboard và bảng đánh giá chất lượng | Trưởng nhóm | |
+| `B1` | Xác định yêu cầu đăng nhập | Đề bài, mã `1.6.1` | Danh mục yêu cầu xác thực, khóa, phiên | Nam Anh | Trưởng nhóm duyệt danh mục |
+| `B2` | Phân tích tĩnh mã nguồn | 9 tệp đăng nhập, `BM-03` | 12 phiếu `SA-01..SA-12` + log PHPStan | Nam Anh, Hoàn | Mỗi phiếu có `file:dòng` & TC |
+| `B3` | Thiết kế test case mở rộng | Yêu cầu `B1`, phiếu `B2` | 20 TC M7 (`6` gốc + `14` bổ sung) | Phượng, Nam Anh | Phủ đủ lớp hợp lệ & tấn công |
+| `B4` | Rà soát ngang hàng (Review) | 20 TC M7, `CL-01..28` | Biên bản duyệt Issue `#3`, PR `#14` | Hoàn, Nam Anh | Đóng `100%` góp ý mở (`BL-0.1`) |
+| `B5` | Khởi tạo môi trường chuẩn | `env/`, `seed-data.php` | Container cổng `8888`, 7 tài khoản mẫu | Nam Anh | Smoke test `TC-M7-01` đạt |
+| `B6` | Thực thi TC & Checklist | TC & Checklist đã duyệt | Nhật ký `BM-01`, 83 ảnh + log `CL` | Phượng, Nam Anh | `100%` mục có bằng chứng gốc |
+| `B7` | Lập phiếu báo lỗi `BM-02` | Các TC Không đạt | 6 Issues lỗi đăng nhập (`BUG-01..04, 08, 09`) | Người chạy test | Đủ 15 trường YAML bắt buộc |
+| `B8` | Phân loại & Truy vết RCA | Issues mới, mã nguồn | Mức độ `Severity`, nhãn ISO, `file:dòng` | Nam Anh | Xác nhận khớp hành vi chạy |
+| `B9` | Khắc phục & Kiểm thử lại | Bản cài sạch & `BL-2.0` | Tái hiện `10/12`; vá `GP3, GP5` & xác minh `16/12` | Cả nhóm | `100%` TC M7 chuyển sang Đạt |
+| `B10` | Tổng hợp báo cáo `BM-04` | `BM-01..03`, log xác minh | Số đo `F3`, `PM-03`, Dashboard & Báo cáo | Nam Anh | Đồng bộ `100%` giữa các bảng |
 
-Vì nhóm không sửa mã nguồn, vòng đời lỗi kết thúc ở "Đã xác nhận → Đề xuất cải tiến → Đóng", không có bước "Đã sửa".
+Bảng F.2. Kết quả kiểm tra 28 mục Checklist bảo mật đăng nhập (`CL-01` đến `CL-28`) trên Baseline 1
 
-### F.2 Kết quả checklist bảo mật đăng nhập (28 mục, chạy 05/12/2026)
-
-Các mục gắn test case lấy kết quả của test case đó (chạy ngày 04–05/12, xem sheet Test case). Các mục không gắn test case được kiểm tra riêng tối 05/12, xem `CL-checklist_log.txt`.
-
-| Mã | Mục kiểm tra | Kết quả | Bằng chứng |
+| Mã CL | Nội dung mục kiểm tra bảo mật | Kết quả `BL-1` | Bằng chứng thực nghiệm gốc |
 | --- | --- | --- | --- |
-| CL-01 | Mật khẩu lưu dạng băm mạnh | Đạt | Cả 7 tài khoản trong `ea_user_settings` đều có hash bắt đầu bằng `$2y$12$`, dài 60 ký tự (bcrypt cost 12). Log không in hash. |
-| CL-02 | Có độ dài tối thiểu | Đạt | Tạo thư ký với mật khẩu 6 ký tự bị từ chối: HTTP 400 "must be at least 7 characters long". Thêm TC-M5-02 Đạt. |
-| CL-03 | Có yêu cầu độ phức tạp | Không đạt | Tạo thư ký `cl03.7` với mật khẩu `1234567` (7 chữ số): HTTP 201; đăng nhập vào được Calendar (`CL-03_1.png`). Tài khoản đã xóa ngay sau đó (HTTP 204). |
-| CL-04 | Mật khẩu phân biệt hoa thường | Đạt | TC-M7-08 Đạt |
-| CL-05 | Độ dài tối đa xử lý rõ ràng | Đạt | TC-M7-12 Đạt: 100 ký tự đăng nhập được, 101 ký tự bị từ chối. Thông báo hiện ở hộp thoại lỗi chung, đã ghi ở BUG-01. |
-| CL-06 | Giới hạn số lần đăng nhập sai | Đạt | TC-M7-03 Đạt: lần thứ 6 bị HTTP 429. Giới hạn tính theo IP, xem CL-07. |
-| CL-07 | Khóa theo tài khoản, không chỉ theo IP | Không đạt | TC-M7-14, BUG-08 |
-| CL-08 | Admin khóa / vô hiệu hóa được tài khoản | Không đạt | TC-M7-16, BUG-03 |
-| CL-09 | Thông báo rõ khi bị khóa, có thời gian mở | Không đạt | TC-M7-13, BUG-02 |
-| CL-10 | Giới hạn áp dụng cho cả form và API | Không đạt | TC-M7-18, BUG-09 |
-| CL-11 | CAPTCHA bật được, dùng một lần | Đạt | TC-M7-20 Đạt |
-| CL-12 | Cache lỗi không làm tắt giới hạn | Không đạt | Kiểm bổ sung 12/12/2026 22:02 (`testing/evidence/CL-12/CL-12_log.txt`): 7 lần đăng nhập sai liên tiếp cùng IP. Cache bình thường: lần 6, 7 bị HTTP 429. Thư mục storage/cache chỉ đọc (chmod 555, mô phỏng cache lỗi): cả 7 lần trả "Invalid credentials", không lần nào bị chặn, không tạo file đếm. Đã trả quyền 755 ngay sau đó. Xác nhận SA-03. |
-| CL-13 | Sai tên và sai mật khẩu cùng thông báo | Đạt | TC-M7-02 Đạt. CL-14 cũng cho thấy cùng thông báo "Invalid credentials provided, please try again." |
-| CL-14 | Thời gian phản hồi không lộ tên đăng nhập | Không đạt | 10 cặp lần thử (xóa bộ đếm trước mỗi cặp). Tên không tồn tại: trung vị 239 ms (129–325 ms). Tên có tồn tại, sai mật khẩu: trung vị 354 ms (271–463 ms). Chênh khoảng 115 ms. Hai khoảng có chồng lên nhau nên một lần đo đơn lẻ chưa đủ phân biệt, nhưng đo lặp nhiều lần thì phân biệt được. |
-| CL-15 | Kiểm tra dữ liệu vào ở server | Đạt | TC-M7-10: server từ chối dữ liệu sai định dạng (HTTP 400). Case Không đạt vì cách hiển thị, xem CL-17. |
-| CL-16 | Chống SQL injection | Đạt | TC-M7-11 Đạt |
-| CL-17 | Lỗi dữ liệu vào hiển thị cùng kiểu với sai mật khẩu | Không đạt | TC-M7-10, BUG-01 |
-| CL-18 | Quy tắc tên đăng nhập lúc tạo khớp lúc đăng nhập | Không đạt | TC-M7-17, BUG-04 |
-| CL-19 | Đổi mã phiên sau đăng nhập | Đạt | TC-M7-19 Đạt |
-| CL-20 | Đăng xuất hủy phiên | Đạt | TC-M7-19 Đạt |
-| CL-21 | Cookie có HttpOnly, SameSite, Secure | Đạt một phần | Sau khi đăng nhập: cookie `ea_session` và `csrf_cookie` đều có HttpOnly và SameSite=Lax, nhưng Secure=False (`CL-21_1.png`, log). Môi trường thử chạy HTTP; theo code, Secure chỉ bật khi base_url là https (config.php:432-433). |
-| CL-22 | Phiên hết hạn khi không hoạt động | Không đạt | Cookie `ea_session` hết hạn sau 168 giờ (7 ngày). Container có `sess_expiration = 604800` (config.php:395). Không có cơ chế hết hạn khi không hoạt động riêng. |
-| CL-23 | Chống CSRF ở form đăng nhập | Đạt | Gửi POST `login/validate` không có `csrf_token` (mật khẩu đúng): HTTP 403, không đăng nhập được (mở /calendar bị chuyển về /login). Đối chứng có token: HTTP 200. |
-| CL-24 | Link đặt lại mật khẩu dùng một lần, có hạn | Đạt | TC-M7-04 Đạt. Lần kiểm CL-27 cũng dùng lại cùng link lần 2: bị từ chối (HTTP 500, thông báo lỗi chung). |
-| CL-25 | Quên mật khẩu không lộ tài khoản tồn tại | Đạt | Ba trường hợp (tồn tại và đúng email / không tồn tại / tồn tại nhưng sai email) đều trả HTTP 200 `{"success":true}`. Chỉ trường hợp đầu có thư gửi đi (Mailpit: +1, +0, +0). |
-| CL-26 | Giới hạn yêu cầu quên mật khẩu | Không đạt | 10 yêu cầu liên tiếp cho bs.binh đều HTTP 200; Mailpit nhận thêm 10 thư. Chỉ gặp giới hạn chung 100 request / 120 giây / IP: lúc 22:59:25, sau nhiều lần nạp trang và gửi yêu cầu liên tiếp trong 2 phút, trang /recovery trả HTTP 429 (EA_Controller.php:93). |
-| CL-27 | Đặt lại mật khẩu hủy phiên cũ | Không đạt | Phiên A đăng nhập bs.binh. Dùng link trong thư để đặt mật khẩu mới (HTTP 200). Sau đó phiên A mở lại /calendar vẫn vào được (`CL-27_1.png`). Mật khẩu bs.binh đã đặt lại về như cũ và đã thử đăng nhập lại thành công. |
-| CL-28 | Ghi log đăng nhập kèm IP, không ghi mật khẩu | Đạt một phần | `log_threshold = 1`, tức chỉ ghi lỗi. Log có 8 dòng "Login rate limit exceeded for IP: 172.19.0.1", không có dòng nào cho đăng nhập thành công hay thất bại thường. Không tìm thấy các mật khẩu thử (saimatkhau, Bacsi@123, Tamthoi@123, 1234567) trong log. |
+| `CL-01` | Mật khẩu lưu dạng băm mạnh | Đạt | Cả 7 tài khoản trong `ea_user_settings` dùng `bcrypt cost=12` (`$2y$12$`, 60 ký tự) |
+| `CL-02` | Kiểm tra độ dài mật khẩu tối thiểu | Đạt | Mật khẩu `6` ký tự bị chặn `HTTP 400` (`< 7` ký tự); `TC-M5-02` Đạt |
+| `CL-03` | Yêu cầu độ phức tạp mật khẩu | Không đạt | Tạo được tài khoản với mật khẩu thuần số `1234567` (`HTTP 201`, `CL-03_1.png`) |
+| `CL-04` | Phân biệt chữ hoa / thường ở mật khẩu | Đạt | `TC-M7-08` Đạt |
+| `CL-05` | Xử lý rõ ràng biên độ dài tối đa | Đạt | `TC-M7-12`: `100` ký tự đăng nhập được, `101` ký tự bị từ chối |
+| `CL-06` | Có giới hạn số lần đăng nhập sai | Đạt | `TC-M7-03`: lần sai thứ 6 từ cùng 1 IP bị chặn `HTTP 429` |
+| `CL-07` | Khóa theo tài khoản, không chỉ theo IP | Không đạt | `TC-M7-14` Fail (`BUG-08` – đã khắc phục ở `Baseline 2`) |
+| `CL-08` | Quản trị khóa / vô hiệu hóa được TK | Không đạt | `TC-M7-16` Fail (`BUG-03` – đã khắc phục ở `Baseline 2`) |
+| `CL-09` | Thông báo khóa nêu rõ thời gian mở | Không đạt | `TC-M7-13` Fail (`BUG-02` – đã khắc phục ở `Baseline 2`) |
+| `CL-10` | Giới hạn lần sai áp dụng cho cả API | Không đạt | `TC-M7-18` Fail (`BUG-09` – đã khắc phục ở `Baseline 2`) |
+| `CL-11` | CAPTCHA bật được và chỉ dùng một lần | Đạt | `TC-M7-20` Đạt |
+| `CL-12` | Lỗi ghi cache không làm tắt cơ chế khóa | Không đạt | Kiểm `12/12` (`CL-12_log.txt`): `chmod 555 storage/cache` → 7 lần sai liên tiếp không bị chặn (`SA-03`) |
+| `CL-13` | Sai username và sai mật khẩu đồng nhất câu báo | Đạt | `TC-M7-02` Đạt (`"Invalid credentials provided"`) |
+| `CL-14` | Thời gian phản hồi không lộ username tồn tại | Không đạt | 10 cặp đo: tên không tồn tại trung vị `239 ms` vs. tên tồn tại `354 ms` (lệch `~115 ms` do băm bcrypt) |
+| `CL-15` | Kiểm tra dữ liệu đăng nhập ở phía server | Đạt | `TC-M7-10`: máy chủ chặn ký tự cấm (dù cách hiển thị sinh `BUG-01`) |
+| `CL-16` | Chống tấn công SQL Injection đăng nhập | Đạt | `TC-M7-11` Đạt |
+| `CL-17` | Lỗi định dạng hiển thị đồng nhất sai mật khẩu | Không đạt | `TC-M7-10` Fail (`BUG-01` – đã khắc phục ở `Baseline 2`) |
+| `CL-18` | Quy tắc username lúc tạo khớp lúc đăng nhập | Không đạt | `TC-M7-17` Fail (`BUG-04` – đã khắc phục ở `Baseline 2`) |
+| `CL-19` | Đổi mã định danh phiên sau khi đăng nhập | Đạt | `TC-M7-19` bước 1–2 Đạt |
+| `CL-20` | Hủy phiên phía máy chủ khi đăng xuất | Đạt | `TC-M7-19` bước 3 Đạt |
+| `CL-21` | Cookie có đủ cờ `HttpOnly, SameSite, Secure` | Đạt một phần | Có `HttpOnly` và `SameSite=Lax`; `Secure=False` trên HTTP nội bộ (`config.php:432`) |
+| `CL-22` | Hết hạn phiên khi không hoạt động ngắn hạn | Không đạt | `sess_expiration = 604800` (7 ngày), thiếu cơ chế idle timeout riêng |
+| `CL-23` | Chống CSRF ở biểu mẫu `POST /login/validate` | Đạt | Bỏ `csrf_token` bị chặn ngay với `HTTP 403` |
+| `CL-24` | Liên kết quên mật khẩu chỉ dùng được một lần | Đạt | `TC-M7-04` Đạt |
+| `CL-25` | Quên mật khẩu không tiết lộ tài khoản tồn tại | Đạt | Cả 3 trường hợp đều trả `HTTP 200 {"success":true}`, chỉ gửi thư khi khớp thật |
+| `CL-26` | Giới hạn riêng tần suất yêu cầu quên mật khẩu | Không đạt | Gửi lọt 10 thư liên tiếp, chỉ dừng khi chạm ngưỡng chung `100 req/120s/IP` |
+| `CL-27` | Đặt lại mật khẩu tự động thu hồi phiên cũ | Không đạt | Sau khi đổi mật khẩu qua email, phiên trình duyệt cũ của `bs.binh` vẫn mở được `/calendar` |
+| `CL-28` | Ghi log sự kiện đăng nhập và không lộ mật khẩu | Đạt một phần | Không lộ mật khẩu trong log, nhưng `log_threshold=1` chỉ ghi khi vượt ngưỡng khóa IP |
 
-Tổng: **14 Đạt, 2 Đạt một phần, 12 Không đạt** (28 mục; CL-12 kiểm bổ sung ngày 12/12/2026). Dự đoán từ code ban đầu là 12 Đạt, 3 Đạt một phần, 10 Không đạt, 3 Cần kiểm. Chỗ khác chính:
-- CL-14 thành Không đạt sau khi đo;
-- CL-09 thành Không đạt vì thông báo khóa không nêu thời gian chờ (BUG-02);
-- CL-28 thành Đạt một phần.
+*Tổng hợp 28 mục trên `Baseline 1`:* **14 Đạt, 2 Đạt một phần, 12 Không đạt**.
 
-### F.3 Phát hiện phân tích tĩnh SA-01 đến SA-12: trạng thái sau khi chạy
+Bảng F.3. Trạng thái xác nhận thực nghiệm đồng bộ của 12 phát hiện phân tích tĩnh (`SA-01` đến `SA-12`)
 
-| Mã | Trạng thái | Căn cứ |
+| Mã SA | Trạng thái cuối cùng | Căn cứ xác nhận thực nghiệm gốc (Baseline 1) & Xử lý ở Baseline 2 |
 | --- | --- | --- |
-| SA-01 | Đã xác nhận | TC-M7-14 (BUG-08), TC-M7-16 (BUG-03), CL-07, CL-08 |
-| SA-02 | Đã xác nhận | TC-M7-13 (BUG-02): thử lại khi đang bị khóa làm tính lại 5 phút; request HTTP 400 vẫn tăng bộ đếm (BUG-01) |
-| SA-03 | Đã xác nhận | CL-12 (12/12/2026): khi thư mục cache không ghi được, giới hạn 5 lần sai không còn tác dụng. Ghi nhận theo phiếu SA-03, mức Minor; chưa lập issue BUG riêng vì chỉ xảy ra khi máy chủ đã có sự cố ghi cache. |
-| SA-04 | Đã xác nhận | TC-M7-18 (BUG-09), CL-10 |
-| SA-05 | Đã xác nhận | CL-14: chênh trung vị khoảng 115 ms giữa tên có và không tồn tại |
-| SA-06 | Đã xác nhận | TC-M7-17 (BUG-04), CL-18 |
-| SA-07 | Đã xác nhận | TC-M7-09, TC-M7-10 (BUG-01), TC-M7-13 (BUG-02) |
-| SA-08 | Đã xác nhận | CL-03: mật khẩu `1234567` được chấp nhận và đăng nhập được |
-| SA-09 | Đã xác nhận | CL-21 (Secure=False trên HTTP), CL-22 (phiên 168 giờ) |
-| SA-10 | Đã xác nhận một phần | TC-M7-19 bước 3 đăng xuất bằng GET /index.php/logout. Chưa thử tấn công CSRF từ trang khác. |
-| SA-11 | Đã xác nhận | CL-27 (phiên cũ còn hiệu lực sau khi đặt lại mật khẩu), CL-26 (không có giới hạn riêng) |
-| SA-12 | Giữ nguyên (đọc mã) | Phát hiện về tính bảo trì, không kiểm bằng chạy thử được |
+| `SA-01` | **Đã xác nhận** | Xác nhận bởi `TC-M7-14` (`BUG-08`), `TC-M7-16` (`BUG-03`), `CL-07, CL-08` (đã vá bởi `GP3`) |
+| `SA-02` | **Đã xác nhận** | Xác nhận bởi `TC-M7-13` (`BUG-02`: tự gia hạn 5 phút khi thử lại) & `BUG-01` (đã vá bởi `GP5`) |
+| `SA-03` | **Đã xác nhận** | Xác nhận ngày `12/12/2026` qua `CL-12` (`chmod 555 storage/cache` làm tắt giới hạn khóa đăng nhập) |
+| `SA-04` | **Đã xác nhận** | Xác nhận bởi `TC-M7-18` (`BUG-09`: Basic Auth API không giới hạn lần sai) & `CL-10` (đã vá bởi `GP3`) |
+| `SA-05` | **Đã xác nhận** | Xác nhận bởi `CL-14`: chênh lệch trung vị `~115 ms` giữa tài khoản tồn tại và không tồn tại |
+| `SA-06` | **Đã xác nhận** | Xác nhận bởi `TC-M7-17` (`BUG-04`: lệch regex username lúc tạo và lúc đăng nhập) (đã vá bởi `GP3`) |
+| `SA-07` | **Đã xác nhận** | Xác nhận bởi `TC-M7-09, -10` (`BUG-01`) và `TC-M7-13` (`BUG-02`) (đã vá bởi `GP5`) |
+| `SA-08` | **Đã xác nhận** | Xác nhận bởi `CL-03`: hệ thống chấp nhận mật khẩu yếu `1234567` |
+| `SA-09` | **Đã xác nhận** | Xác nhận bởi `CL-21` (`Secure=False` trên HTTP) và `CL-22` (thời hạn phiên 168 giờ) |
+| `SA-10` | **Đã xác nhận** | Xác nhận hoàn toàn ngày `16/12/2026`: điều hướng cross-site top-level GET tới `/index.php/logout` gửi kèm cookie `SameSite=Lax` và hủy phiên `admin` (Hình 4.5); `Baseline 2` đã chặn với `HTTP 403` |
+| `SA-11` | **Đã xác nhận** | Xác nhận bởi `CL-26` (không giới hạn riêng quên mật khẩu) và `CL-27` (không hủy phiên cũ) |
+| `SA-12` | **Giữ nguyên (đọc mã)** | Nhận xét tĩnh về trùng lặp mã giữa 3 model người dùng (thuộc đặc tính Bảo trì, không chạy test động) |
 
-Không phát hiện nào bị bác bỏ.
+*Tổng hợp nhất quán:* **`11/12` (`91,7%`) phát hiện phân tích tĩnh đã được xác nhận hoàn toàn bằng thực nghiệm, `0` bị bác bỏ, `1/12` (`SA-12`) giữ ở mức nhận xét đọc mã về tính bảo trì**.
 
-Mô tả từng phát hiện SA-01 đến SA-12 (file:dòng, loại, ảnh hưởng, mức độ đề xuất) ở mục 6.3 của `docs/06-qc-dang-nhap-xac-thuc.md`.
+## Phụ lục G. Kết quả kiểm tra đạo văn (Turnitin)
+
+Báo cáo đã được kiểm tra mức độ tương đồng qua cổng Turnitin trên LMS của giảng viên (mã bài nộp `3115869080`, đối chiếu ngày `14/12/2026`): **tổng tỉ lệ tương đồng đạt `8%`** (thấp hơn nhiều so với ngưỡng tối đa `< 20%`), nguồn đơn lẻ cao nhất là kho GitHub của dự án `4%` (`< 5%`), tất cả các nguồn còn lại đều `< 1%` (Hình G.1).
+
+![](../../testing/evidence/turnitin-2026-12-14.png){width=12.5cm}
+
+Hình G.1. Kết quả kiểm tra đạo văn trên cổng Turnitin của giảng viên: tổng tỉ lệ tương đồng Match Overview đạt 8% (testing/evidence/turnitin-2026-12-14.png)

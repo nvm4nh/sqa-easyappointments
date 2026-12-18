@@ -1,0 +1,139 @@
+{
+  "ids": {
+    "providerId": "4",
+    "serviceId": "2"
+  },
+  "SA_10": {
+    "before_url": "http://localhost:8888/index.php/calendar",
+    "after_subresource_img_url": "http://localhost:8888/index.php/calendar",
+    "after_toplevel_get_nav_url": "http://localhost:8888/index.php/login",
+    "confirmed_toplevel_csrf_logout": true
+  },
+  "TC_M1_05_baseline1": {
+    "cond1_submit_hidden": true,
+    "cond2_phone_is_invalid": true,
+    "cond3_form_message_count": 0,
+    "cond3_visible_error_texts": [],
+    "smoke_partial_verdict": "PASS",
+    "full_tc_verdict": "FAIL"
+  },
+  "jmeter_seriesA_200_consecutive": [
+    {
+      "total": 200,
+      "ok_200": 100,
+      "errors": 100,
+      "success_pct": 50.0,
+      "error_pct": 50.0,
+      "codes": {
+        "200": 100,
+        "429": 100
+      },
+      "all_mean": 607.23,
+      "all_p90": 1605.3,
+      "all_min": 8.0,
+      "all_max": 2311.0,
+      "ok200_mean": 1192.46,
+      "ok200_p90": 1747.5,
+      "err429_mean": 22.0,
+      "err429_p90": 37.2,
+      "run": 1
+    },
+    {
+      "total": 200,
+      "ok_200": 0,
+      "errors": 200,
+      "success_pct": 0.0,
+      "error_pct": 100.0,
+      "codes": {
+        "429": 200
+      },
+      "all_mean": 10.44,
+      "all_p90": 12.0,
+      "all_min": 8.0,
+      "all_max": 68.0,
+      "ok200_mean": null,
+      "ok200_p90": null,
+      "err429_mean": 10.44,
+      "err429_p90": 12.0,
+      "run": 2
+    },
+    {
+      "total": 200,
+      "ok_200": 0,
+      "errors": 200,
+      "success_pct": 0.0,
+      "error_pct": 100.0,
+      "codes": {
+        "429": 200
+      },
+      "all_mean": 10.54,
+      "all_p90": 12.0,
+      "all_min": 8.0,
+      "all_max": 69.0,
+      "ok200_mean": null,
+      "ok200_p90": null,
+      "err429_mean": 10.54,
+      "err429_p90": 12.0,
+      "run": 3
+    }
+  ],
+  "jmeter_seriesB_80_clean": [
+    {
+      "total": 80,
+      "ok_200": 80,
+      "errors": 0,
+      "success_pct": 100.0,
+      "error_pct": 0.0,
+      "codes": {
+        "200": 80
+      },
+      "all_mean": 640.0,
+      "all_p90": 936.1,
+      "all_min": 310.0,
+      "all_max": 1037.0,
+      "ok200_mean": 640.0,
+      "ok200_p90": 936.1,
+      "err429_mean": null,
+      "err429_p90": null,
+      "run": 1
+    },
+    {
+      "total": 80,
+      "ok_200": 80,
+      "errors": 0,
+      "success_pct": 100.0,
+      "error_pct": 0.0,
+      "codes": {
+        "200": 80
+      },
+      "all_mean": 646.26,
+      "all_p90": 880.7,
+      "all_min": 310.0,
+      "all_max": 1050.0,
+      "ok200_mean": 646.26,
+      "ok200_p90": 880.7,
+      "err429_mean": null,
+      "err429_p90": null,
+      "run": 2
+    },
+    {
+      "total": 80,
+      "ok_200": 80,
+      "errors": 0,
+      "success_pct": 100.0,
+      "error_pct": 0.0,
+      "codes": {
+        "200": 80
+      },
+      "all_mean": 666.81,
+      "all_p90": 917.1,
+      "all_min": 318.0,
+      "all_max": 975.0,
+      "ok200_mean": 666.81,
+      "ok200_p90": 917.1,
+      "err429_mean": null,
+      "err429_p90": null,
+      "run": 3
+    }
+  ]
+}

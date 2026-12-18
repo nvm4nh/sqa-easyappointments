@@ -1,0 +1,71 @@
+{
+  "id": "c7a1f812-54c3-4b99-9a0e-16122026capa",
+  "version": "2.0",
+  "name": "SQA EasyAppointments - Kiem chung TC-M1-05 (Partial vs Full Assertion)",
+  "url": "http://localhost:8888",
+  "tests": [
+    {
+      "id": "a1050001-0000-4000-8000-000000000001",
+      "name": "SMK-M1-05 Kiem tra chan buoc 3 khi bo trong SDT (Smoke - Partial Assertion)",
+      "commands": [
+        {"id": "c01", "comment": "Chỉ kiểm tra hành vi chặn chuyển bước và viền đỏ (không kiểm tra dòng thông báo)", "command": "open", "target": "/index.php", "targets": [], "value": ""},
+        {"id": "c02", "comment": "", "command": "setWindowSize", "target": "1280x900", "targets": [], "value": ""},
+        {"id": "c03", "comment": "", "command": "waitForElementVisible", "target": "id=select-service", "targets": [], "value": "10000"},
+        {"id": "c04", "comment": "", "command": "select", "target": "id=select-service", "targets": [], "value": "label=Khám tổng quát"},
+        {"id": "c05", "comment": "", "command": "click", "target": "id=button-next-1", "targets": [], "value": ""},
+        {"id": "c06", "comment": "", "command": "waitForElementVisible", "target": "css=.flatpickr-day:not(.flatpickr-disabled):not(.prevMonthDay)", "targets": [], "value": "10000"},
+        {"id": "c07", "comment": "", "command": "click", "target": "css=.flatpickr-day:not(.flatpickr-disabled):not(.prevMonthDay)", "targets": [], "value": ""},
+        {"id": "c08", "comment": "", "command": "waitForElementVisible", "target": "css=#available-hours .available-hour", "targets": [], "value": "15000"},
+        {"id": "c09", "comment": "", "command": "click", "target": "css=#available-hours .available-hour", "targets": [], "value": ""},
+        {"id": "c10", "comment": "", "command": "click", "target": "id=button-next-2", "targets": [], "value": ""},
+        {"id": "c11", "comment": "", "command": "waitForElementVisible", "target": "id=last-name", "targets": [], "value": "10000"},
+        {"id": "c12", "comment": "", "command": "type", "target": "id=last-name", "targets": [], "value": "Trần"},
+        {"id": "c13", "comment": "", "command": "type", "target": "id=first-name", "targets": [], "value": "Lan"},
+        {"id": "c14", "comment": "", "command": "type", "target": "id=email", "targets": [], "value": "lan.tran@test.local"},
+        {"id": "c15", "comment": "", "command": "click", "target": "id=button-next-3", "targets": [], "value": ""},
+        {"id": "c16", "comment": "Điều kiện 1: Không sang bước 4", "command": "waitForElementNotVisible", "target": "id=book-appointment-submit", "targets": [], "value": "2000"},
+        {"id": "c17", "comment": "Điều kiện 2: Ô SĐT có lớp is-invalid", "command": "assertElementPresent", "target": "css=#phone-number.is-invalid", "targets": [], "value": ""}
+      ]
+    },
+    {
+      "id": "a1050002-0000-4000-8000-000000000002",
+      "name": "TC-M1-05-Full Bo trong SDT va kiem tra thong bao loi (Full Assertion)",
+      "commands": [
+        {"id": "f01", "comment": "Kiểm tra đầy đủ cả hành vi chặn LẪN hiển thị thông báo lỗi văn bản (#form-message) theo đặc tả TC-M1-05", "command": "open", "target": "/index.php", "targets": [], "value": ""},
+        {"id": "f02", "comment": "", "command": "setWindowSize", "target": "1280x900", "targets": [], "value": ""},
+        {"id": "f03", "comment": "", "command": "waitForElementVisible", "target": "id=select-service", "targets": [], "value": "10000"},
+        {"id": "f04", "comment": "", "command": "select", "target": "id=select-service", "targets": [], "value": "label=Khám tổng quát"},
+        {"id": "f05", "comment": "", "command": "click", "target": "id=button-next-1", "targets": [], "value": ""},
+        {"id": "f06", "comment": "", "command": "waitForElementVisible", "target": "css=.flatpickr-day:not(.flatpickr-disabled):not(.prevMonthDay)", "targets": [], "value": "10000"},
+        {"id": "f07", "comment": "", "command": "click", "target": "css=.flatpickr-day:not(.flatpickr-disabled):not(.prevMonthDay)", "targets": [], "value": ""},
+        {"id": "f08", "comment": "", "command": "waitForElementVisible", "target": "css=#available-hours .available-hour", "targets": [], "value": "15000"},
+        {"id": "f09", "comment": "", "command": "click", "target": "css=#available-hours .available-hour", "targets": [], "value": ""},
+        {"id": "f10", "comment": "", "command": "click", "target": "id=button-next-2", "targets": [], "value": ""},
+        {"id": "f11", "comment": "", "command": "waitForElementVisible", "target": "id=last-name", "targets": [], "value": "10000"},
+        {"id": "f12", "comment": "", "command": "type", "target": "id=last-name", "targets": [], "value": "Trần"},
+        {"id": "f13", "comment": "", "command": "type", "target": "id=first-name", "targets": [], "value": "Lan"},
+        {"id": "f14", "comment": "", "command": "type", "target": "id=email", "targets": [], "value": "lan.tran@test.local"},
+        {"id": "f15", "comment": "", "command": "click", "target": "id=button-next-3", "targets": [], "value": ""},
+        {"id": "f16", "comment": "Điều kiện 1: Không sang bước 4", "command": "waitForElementNotVisible", "target": "id=book-appointment-submit", "targets": [], "value": "2000"},
+        {"id": "f17", "comment": "Điều kiện 2: Ô SĐT có lớp is-invalid", "command": "assertElementPresent", "target": "css=#phone-number.is-invalid", "targets": [], "value": ""},
+        {"id": "f18", "comment": "Điều kiện 3 (bắt buộc cho Khả dụng U3): Vùng #form-message hiện rõ thông báo lỗi (FAIL trên Baseline 1 do BUG-05, PASS trên Baseline 2 sau GP5)", "command": "waitForElementVisible", "target": "id=form-message", "targets": [], "value": "2000"},
+        {"id": "f19", "comment": "Điều kiện 4: Nội dung thông báo trường bắt buộc khớp đặc tả", "command": "assertElementPresent", "target": "css=#form-message:not(.d-none)", "targets": [], "value": ""}
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "s1050001-0000-4000-8000-000000000001",
+      "name": "So sanh Partial vs Full Assertion TC-M1-05",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "a1050001-0000-4000-8000-000000000001",
+        "a1050002-0000-4000-8000-000000000002"
+      ]
+    }
+  ],
+  "urls": ["http://localhost:8888/"],
+  "plugins": []
+}

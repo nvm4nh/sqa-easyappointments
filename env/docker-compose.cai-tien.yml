@@ -1,0 +1,36 @@
+# Baseline 2 (BL-2.0): Môi trường kiểm chứng cải tiến chất lượng (GP1–GP6)
+# Chạy đối chứng sau cải tiến:
+#   docker compose -f docker-compose.yml -f docker-compose.cai-tien.yml up -d
+services:
+  app:
+    volumes:
+      - ./seed:/seed:ro
+      - ./cai-tien/overlay/config.php:/var/www/html/config.php:ro
+      - ./cai-tien/overlay/application/config/config.php:/var/www/html/application/config/config.php:ro
+      - ./cai-tien/overlay/application/core/EA_Input.php:/var/www/html/application/core/EA_Input.php:ro
+      - ./cai-tien/overlay/application/helpers/http_helper.php:/var/www/html/application/helpers/http_helper.php:ro
+      - ./cai-tien/overlay/application/libraries/Accounts.php:/var/www/html/application/libraries/Accounts.php:ro
+      - ./cai-tien/overlay/application/libraries/Api.php:/var/www/html/application/libraries/Api.php:ro
+      - ./cai-tien/overlay/application/libraries/Timezones.php:/var/www/html/application/libraries/Timezones.php:ro
+      - ./cai-tien/overlay/application/models/Customers_model.php:/var/www/html/application/models/Customers_model.php:ro
+      - ./cai-tien/overlay/application/models/Appointments_model.php:/var/www/html/application/models/Appointments_model.php:ro
+      - ./cai-tien/overlay/application/models/Admins_model.php:/var/www/html/application/models/Admins_model.php:ro
+      - ./cai-tien/overlay/application/models/Providers_model.php:/var/www/html/application/models/Providers_model.php:ro
+      - ./cai-tien/overlay/application/models/Secretaries_model.php:/var/www/html/application/models/Secretaries_model.php:ro
+      - ./cai-tien/overlay/application/controllers/Booking.php:/var/www/html/application/controllers/Booking.php:ro
+      - ./cai-tien/overlay/application/controllers/Booking_cancellation.php:/var/www/html/application/controllers/Booking_cancellation.php:ro
+      - ./cai-tien/overlay/application/controllers/Calendar.php:/var/www/html/application/controllers/Calendar.php:ro
+      - ./cai-tien/overlay/application/controllers/Login.php:/var/www/html/application/controllers/Login.php:ro
+      - ./cai-tien/overlay/application/controllers/Logout.php:/var/www/html/application/controllers/Logout.php:ro
+      - ./cai-tien/overlay/application/controllers/Providers.php:/var/www/html/application/controllers/Providers.php:ro
+      - ./cai-tien/overlay/application/controllers/api/v1/Availabilities_api_v1.php:/var/www/html/application/controllers/api/v1/Availabilities_api_v1.php:ro
+      - ./cai-tien/overlay/application/views/components/booking_info_step.php:/var/www/html/application/views/components/booking_info_step.php:ro
+      - ./cai-tien/overlay/application/views/layouts/booking_layout.php:/var/www/html/application/views/layouts/booking_layout.php:ro
+      - ./cai-tien/overlay/application/views/pages/providers.php:/var/www/html/application/views/pages/providers.php:ro
+      - ./cai-tien/overlay/application/language/vietnamese:/var/www/html/application/language/vietnamese:ro
+      - ./cai-tien/overlay/assets/js/pages/booking.js:/var/www/html/assets/js/pages/booking.js:ro
+      - ./cai-tien/overlay/assets/js/pages/booking.min.js:/var/www/html/assets/js/pages/booking.min.js:ro
+      - ./cai-tien/overlay/assets/js/pages/login.js:/var/www/html/assets/js/pages/login.js:ro
+      - ./cai-tien/overlay/assets/js/pages/login.min.js:/var/www/html/assets/js/pages/login.min.js:ro
+      - ./cai-tien/overlay/assets/js/pages/providers.js:/var/www/html/assets/js/pages/providers.js:ro
+      - ./cai-tien/overlay/assets/js/pages/providers.min.js:/var/www/html/assets/js/pages/providers.min.js:ro

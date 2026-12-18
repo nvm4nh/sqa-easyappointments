@@ -1,0 +1,801 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1797423954830,382,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-1,text,true,,1369,236,3,3,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,377,0,50
+1797423954950,326,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-2,text,true,,1369,236,3,3,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,326,0,2
+1797423955197,320,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-3,text,true,,1369,236,4,4,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,317,0,2
+1797423955214,332,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-1,text,true,,1368,236,4,4,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,331,0,0
+1797423955278,336,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-2,text,true,,1368,236,4,4,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,336,0,0
+1797423955450,342,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-4,text,true,,1369,236,5,5,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,342,0,3
+1797423955518,325,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-3,text,true,,1368,236,5,5,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,325,0,0
+1797423955546,345,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-1,text,true,,1368,236,5,5,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,345,0,0
+1797423955698,424,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-5,text,true,,1369,236,6,6,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,424,0,2
+1797423955615,544,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-2,text,true,,1368,236,6,6,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,544,0,0
+1797423955844,391,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-3,text,true,,1368,236,7,7,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,391,0,0
+1797423955946,342,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-6,text,true,,1369,236,7,7,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,341,0,2
+1797423955794,584,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-4,text,true,,1368,236,7,7,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,584,0,0
+1797423955892,550,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-1,text,true,,1368,236,7,7,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,550,0,0
+1797423956161,505,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-2,text,true,,1368,236,8,8,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,505,0,0
+1797423956130,659,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-5,text,true,,1368,236,9,9,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,659,0,0
+1797423956196,661,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-7,text,true,,1369,236,9,9,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,661,0,1
+1797423956236,657,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-3,text,true,,1368,236,9,9,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,657,0,0
+1797423956288,638,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-6,text,true,,1368,236,9,9,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,638,0,0
+1797423956443,616,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-1,text,true,,1368,236,10,10,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,616,0,0
+1797423956379,786,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-4,text,true,,1368,236,10,10,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,786,0,0
+1797423956667,522,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-2,text,true,,1368,236,10,10,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,522,0,0
+1797423956445,764,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-8,text,true,,1369,236,11,11,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,764,0,1
+1797423956697,901,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-9,text,true,,1369,236,12,12,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,901,0,1
+1797423956793,864,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-5,text,true,,1368,236,12,12,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,864,0,0
+1797423956927,857,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-6,text,true,,1368,236,13,13,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,857,0,0
+1797423956946,846,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-10,text,true,,1369,236,13,13,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,846,0,7
+1797423956858,942,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-7,text,true,,1368,236,13,13,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,942,0,0
+1797423956894,1005,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-3,text,true,,1368,236,13,13,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1005,0,0
+1797423957060,929,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-1,text,true,,1368,236,14,14,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,929,0,0
+1797423957196,839,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-11,text,true,,1369,236,14,14,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,839,0,2
+1797423957209,989,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-8,text,true,,1368,236,15,15,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,989,0,0
+1797423957190,1037,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-2,text,true,,1368,236,15,15,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1036,0,0
+1797423957166,1129,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-4,text,true,,1368,236,15,15,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1129,0,0
+1797423957599,851,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-9,text,true,,1368,236,16,16,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,851,0,0
+1797423957698,893,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-13,text,true,,1369,236,16,16,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,893,0,2
+1797423957658,951,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-5,text,true,,1368,236,16,16,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,951,0,0
+1797423957445,1270,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-12,text,true,,1369,236,17,17,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1270,0,2
+1797423957785,1123,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-6,text,true,,1368,236,17,17,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1123,0,0
+1797423957793,1200,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-10,text,true,,1368,236,18,18,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1200,0,0
+1797423957801,1241,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-7,text,true,,1368,236,18,18,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1241,0,0
+1797423957905,1139,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-3,text,true,,1368,236,18,18,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1139,0,0
+1797423957991,1090,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-1,text,true,,1368,236,18,18,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1090,0,0
+1797423958035,1191,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-11,text,true,,1368,236,19,19,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1191,0,0
+1797423958198,1249,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-8,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1249,0,0
+1797423958228,1317,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-2,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1317,0,0
+1797423958296,1413,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-4,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1413,0,0
+1797423958451,1260,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-9,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1260,0,0
+1797423958195,1655,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-15,text,true,,1369,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1654,0,1
+1797423958446,1494,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-16,text,true,,1369,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1494,0,1
+1797423958591,1363,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-13,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1363,0,0
+1797423957952,2045,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-14,text,true,,1369,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,2045,0,5
+1797423958610,1431,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-5,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1431,0,0
+1797423958716,1569,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-12,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1569,0,0
+1797423958909,1492,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-6,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1492,0,0
+1797423958697,1718,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-17,text,true,,1369,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1717,0,2
+1797423959082,1415,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-1,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1415,0,0
+1797423959044,1469,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-3,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1469,0,0
+1797423959043,1550,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-7,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1550,0,0
+1797423958993,1604,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-10,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1604,0,0
+1797423959546,1308,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-2,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1308,0,0
+1797423959226,1762,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-11,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1762,0,0
+1797423959446,1561,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-20,text,true,,1369,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1561,0,2
+1797423959447,1802,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-8,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1802,0,0
+1797423958945,2311,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-18,text,true,,1369,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,2311,0,2
+1797423960046,1239,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-5,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1239,0,0
+1797423959712,1589,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-9,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1589,0,0
+1797423959195,2174,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-19,text,true,,1369,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,2174,0,1
+1797423959941,1695,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-16,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1695,0,0
+1797423959710,1943,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-4,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1943,0,0
+1797423959850,1891,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-15,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1891,0,0
+1797423959954,1804,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-13,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1804,0,0
+1797423960005,1761,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-14,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1761,0,0
+1797423960415,1371,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-17,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1370,0,0
+1797423960286,1572,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-12,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1572,0,0
+1797423960594,1526,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-7,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1526,0,0
+1797423960597,1549,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-10,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1549,0,0
+1797423960402,1746,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-6,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1746,0,0
+1797423960515,1652,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-3,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1652,0,0
+1797423960498,1701,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-1,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1701,0,0
+1797423961369,990,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-19,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,990,0,0
+1797423962362,31,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-19,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,31,0,0
+1797423961257,1167,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-18,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1167,0,0
+1797423962424,15,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-18,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,15,0,0
+1797423962440,22,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-18,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,22,0,2
+1797423962395,70,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-19,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,70,0,1
+1797423962466,27,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-19,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,27,0,1
+1797423962462,47,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-18,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,47,0,6
+1797423962494,20,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-19,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,20,0,1
+1797423962510,19,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-18,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,19,0,1
+1797423962514,24,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-19,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,24,0,1
+1797423962530,20,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-18,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,20,0,1
+1797423960854,1725,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-2,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1725,0,0
+1797423962551,43,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-18,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,43,0,1
+1797423962539,60,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-19,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,60,0,2
+1797423962595,15,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-18,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,15,0,1
+1797423961250,1363,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-8,text,true,,1368,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1363,0,0
+1797423962600,21,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-19,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,21,0,1
+1797423962580,43,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-2,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,20,20,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,43,0,0
+1797423962614,12,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-8,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,19,19,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,12,0,0
+1797423962627,13,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-8,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,19,19,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,13,0,1
+1797423961302,1341,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-9,text,true,,1368,236,19,19,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1340,0,0
+1797423962611,41,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-18,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,19,19,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,41,0,1
+1797423962643,11,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-9,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,18,18,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,11,0,0
+1797423962640,26,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-8,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,18,18,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,26,0,3
+1797423962622,47,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-19,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,18,18,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,47,0,1
+1797423962655,26,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-9,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,17,17,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,26,0,1
+1797423962669,23,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-8,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,17,17,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,23,0,3
+1797423962682,19,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-9,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,17,17,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,19,0,3
+1797423962694,19,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-8,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,17,17,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,19,0,3
+1797423962702,20,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-9,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,16,16,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,20,0,1
+1797423961008,1737,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-20,text,true,,1368,236,16,16,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1737,0,0
+1797423962722,37,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-9,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,16,16,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,37,0,2
+1797423960989,1802,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-11,text,true,,1368,236,15,15,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1802,0,0
+1797423962751,39,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-20,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,15,15,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,39,0,0
+1797423962791,26,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-11,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,15,15,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,26,0,0
+1797423962794,28,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-20,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,15,15,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,28,0,1
+1797423962822,11,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-20,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,15,15,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,11,0,1
+1797423962818,40,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-11,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,15,15,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,40,0,1
+1797423962834,30,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-20,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,15,15,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,30,0,1
+1797423962865,21,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-20,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,15,15,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,21,0,1
+1797423962858,31,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-11,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,15,15,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,31,0,3
+1797423962886,26,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-20,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,15,15,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,26,0,2
+1797423962889,26,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-11,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,15,15,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,26,0,2
+1797423962917,24,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-11,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,15,15,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,24,0,2
+1797423962916,26,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-20,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,15,15,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,26,0,1
+1797423962943,29,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-11,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,15,15,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,29,0,6
+1797423962944,39,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-20,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,14,14,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,39,0,6
+1797423961286,1713,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-5,text,true,,1368,236,13,13,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1713,0,0
+1797423963001,20,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-5,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,13,13,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,20,0,0
+1797423963021,21,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-5,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,13,13,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,21,0,2
+1797423963043,11,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-5,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,13,13,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,11,0,1
+1797423961637,1488,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-16,text,true,,1368,236,12,12,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1488,0,0
+1797423963126,17,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-16,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,12,12,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,17,0,0
+1797423961654,1497,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-4,text,true,,1368,236,12,12,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1497,0,0
+1797423963143,22,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-16,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,12,12,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,22,0,1
+1797423963152,21,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-4,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,12,12,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,21,0,0
+1797423963165,16,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-16,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,12,12,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,16,0,1
+1797423963174,23,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-4,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,12,12,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,23,0,1
+1797423963181,24,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-16,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,12,12,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,24,0,1
+1797423962200,1022,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-1,text,true,,1368,236,12,12,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1022,0,0
+1797423961742,1483,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-15,text,true,,1368,236,11,11,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1483,0,0
+1797423963199,30,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-4,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,11,11,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,30,0,2
+1797423963206,29,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-16,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,10,10,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,29,0,1
+1797423961786,1455,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-17,text,true,,1368,236,10,10,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1455,0,0
+1797423963241,10,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-17,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,10,10,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,10,0,0
+1797423963226,32,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-15,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,10,10,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,32,0,0
+1797423963236,29,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-16,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,10,10,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,29,0,2
+1797423963259,14,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-15,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,10,10,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,14,0,0
+1797423963251,25,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-17,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,10,10,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,25,0,6
+1797423963265,16,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-16,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,10,10,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,16,0,1
+1797423961858,1430,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-12,text,true,,1368,236,9,9,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1430,0,0
+1797423963273,16,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-15,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,9,9,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,16,0,1
+1797423963277,14,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-17,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,9,9,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,14,0,1
+1797423963292,8,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-17,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,9,9,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,8,0,0
+1797423963288,17,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-12,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,9,9,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,17,0,0
+1797423963290,20,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-15,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,9,9,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,20,0,0
+1797423963301,16,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-17,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,9,9,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,16,0,2
+1797423963307,14,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-12,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,9,9,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,14,0,1
+1797423963310,13,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-15,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,9,9,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,13,0,1
+1797423963321,13,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-12,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,9,9,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,13,0,3
+1797423963318,22,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-17,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,9,9,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,22,0,1
+1797423963323,21,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-15,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,9,9,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,21,0,2
+1797423963334,14,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-12,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,9,9,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,14,0,1
+1797423963345,12,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-15,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,9,9,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,12,0,2
+1797423961759,1599,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-13,text,true,,1368,236,8,8,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1599,0,0
+1797423963349,17,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-12,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,8,8,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,17,0,2
+1797423963340,31,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-17,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,8,8,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,31,0,4
+1797423963366,11,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-12,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,7,7,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,11,0,2
+1797423963358,24,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-13,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,6,6,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,24,0,0
+1797423961766,1617,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-14,text,true,,1368,236,6,6,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1617,0,0
+1797423962167,1222,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-3,text,true,,1368,236,6,6,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1222,0,0
+1797423963382,21,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-13,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,6,6,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,21,0,1
+1797423963384,20,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-14,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,6,6,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,20,0,0
+1797423963389,24,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-3,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,6,6,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,24,0,0
+1797423963405,10,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-14,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,5,5,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,10,0,1
+1797423963416,10,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-14,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,5,5,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,10,0,1
+1797423963404,24,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-13,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,5,5,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,24,0,4
+1797423962125,1314,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-7,text,true,,1368,236,5,5,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1314,0,0
+1797423963428,13,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-13,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,5,5,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,13,0,1
+1797423963427,17,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-14,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,5,5,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,17,0,2
+1797423962148,1300,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-6,text,true,,1368,236,5,5,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1300,0,0
+1797423963441,12,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-13,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,5,5,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,12,0,1
+1797423963439,16,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-7,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,5,5,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,16,0,0
+1797423963449,9,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-6,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,5,5,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,9,0,0
+1797423963453,14,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-13,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,5,5,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,14,0,1
+1797423963445,24,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-14,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,4,4,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,24,0,1
+1797423963459,15,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-6,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,4,4,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,15,0,0
+1797423963470,11,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-14,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,4,4,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,11,0,1
+1797423962146,1342,GET /availabilities,200,OK,20 nguoi dung x 10 vong 1-10,text,true,,1368,236,4,4,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,1342,0,0
+1797423963456,34,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-7,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,4,4,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,34,0,1
+1797423963475,18,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-6,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,4,4,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,18,0,1
+1797423963482,17,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-14,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,3,3,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,17,0,3
+1797423963491,16,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-7,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,2,2,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,16,0,1
+1797423963489,18,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-10,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,2,2,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,18,0,0
+1797423963507,9,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-7,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,2,2,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,9,0,1
+1797423963507,11,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-10,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,1,1,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,11,0,2
+1797423963518,9,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-10,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,1,1,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,9,0,1
+1797423963527,9,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-10,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,1,1,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,9,0,1
+1797423963537,9,GET /availabilities,429,Too Many Requests,20 nguoi dung x 10 vong 1-10,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[429]]]
+
+****** comparison: [[[200]]]
+
+/",612,236,1,1,http://localhost:8888/index.php/api/v1/availabilities?providerId=4&serviceId=2&date=2026-12-18,9,0,1

@@ -1,0 +1,124 @@
+{
+  "mode": "baseline1",
+  "timestamp": "2026-12-16T16:43:04.733413",
+  "checks": {
+    "TC-M6-02_BUG-10": {
+      "gp": "GP1",
+      "target": "BUG-10",
+      "passed": false,
+      "detail": "HTTP 201; hồ sơ bn2 trước='Hai|Bệnh nhân|0900000002', sau='Nam|Hoàng|0933333333'"
+    },
+    "TC-M1-05_BUG-05": {
+      "gp": "GP5",
+      "target": "BUG-05 / U3",
+      "passed": false,
+      "detail": "Chặn bước 4=True, viền đỏ=True, thông báo hiển thị=[]"
+    },
+    "TC-M6-03_BUG-11": {
+      "gp": "GP1",
+      "target": "BUG-11 (Critical) / F2",
+      "passed": false,
+      "detail": "Hồ sơ bn1 trước='Một|Bệnh nhân|0900000001', sau='Danh|Kẻ Mạo|0999999999'"
+    },
+    "GP6_U4_Localization": {
+      "gp": "GP6",
+      "target": "U4 / Timezone / Họ Tên",
+      "passed": false,
+      "detail": "lang='en', default_tz='UTC', tên bác sĩ='An Nguyễn Văn'"
+    },
+    "TC-M8-05_BUG-13": {
+      "gp": "GP2",
+      "target": "BUG-13 / R3",
+      "passed": false,
+      "detail": "POST /appointments trùng giờ BS. An -> HTTP 201 ({\"id\":43,\"book\":\"2026-12-16 23:43:17\",\"start\":\"2026-12-22 10:30:00\",\"end\":\"2026-12-22 11:00:00\",\"hash\":\"bImcaUwE6syn\",\"c)"
+    },
+    "TC-M1-07_BUG-06": {
+      "gp": "GP2",
+      "target": "BUG-06",
+      "passed": false,
+      "detail": "Số lịch của bn3 sau đặt chồng giờ 10:45-11:05 = 2; HTTP 200 body={\"appointment_id\":44,\"appointment_hash\":\"YRo9sMN65UEt\"}"
+    },
+    "R3_BUG-15_Concurrency": {
+      "gp": "GP2",
+      "target": "BUG-15 / R3",
+      "passed": false,
+      "detail": "Số cặp trùng lịch=6; chi tiết 3 đợt=[{'slot': '09:00:00', 'db_count': 3, 'responses': [(200, True), (200, True), (200, True)]}, {'slot': '09:30:00', 'db_count': 3, 'responses': [(200, True), (200, True), (200, True)]}, {'slot': '10:00:00', 'db_count': 3, 'responses': [(200, True), (200, True), (200, True)]}]"
+    },
+    "TC-M7-17_BUG-04": {
+      "gp": "GP3",
+      "target": "BUG-04",
+      "passed": false,
+      "detail": "Tạo tài khoản username='le tan' -> HTTP 201 ({\"id\":24,\"firstName\":\"L\\u1ec5\",\"lastName\":\"T\\u00e2n Th\\u1eed\",\"email\":\"letan.space@test.local\",\"mobi)"
+    },
+    "TC-M7-18_BUG-09": {
+      "gp": "GP3",
+      "target": "BUG-09 / F3",
+      "passed": false,
+      "detail": "6 lần sai Basic Auth API -> mã HTTP=[401, 401, 401, 401, 401, 401]"
+    },
+    "TC-M7-10_BUG-01": {
+      "gp": "GP5",
+      "target": "BUG-01 / U3",
+      "passed": false,
+      "detail": "Username sai định dạng 'admin!' -> HTTP 400 body={\"success\":false,\"message\":\"Invalid credentials provided, please try again.\"}"
+    },
+    "TC-M7-13_BUG-02": {
+      "gp": "GP5",
+      "target": "BUG-02 / U3",
+      "passed": false,
+      "detail": "Lần 6 bị khóa -> HTTP 429 có nêu thời gian chờ=False: Too many login attempts. Please try again in a few minutes."
+    },
+    "TC-M7-14_BUG-08": {
+      "gp": "GP3",
+      "target": "BUG-08 / F3",
+      "passed": false,
+      "detail": "Đăng nhập đúng bs.an từ IP thứ hai khi đang bị khóa -> 200|{\"success\":true}"
+    },
+    "TC-M7-16_BUG-03": {
+      "gp": "GP3",
+      "target": "BUG-03 / F3",
+      "passed": false,
+      "detail": "Cột is_active=False, nút UI=False, chặn đăng nhập khi khóa=False"
+    },
+    "TC-M8-04_BUG-12": {
+      "gp": "GP4",
+      "target": "BUG-12",
+      "passed": false,
+      "detail": "POST /customers với phone='abc' -> HTTP 201 ({\"id\":25,\"firstName\":\"Test\",\"lastName\":\"Phone\",\"email\":\"badphone@test.local\",\"phone\":\"abc\",\"address\")"
+    },
+    "TC-M2-03_BUG-07": {
+      "gp": "GP4",
+      "target": "BUG-07",
+      "passed": false,
+      "detail": "Hủy lịch với lý do 3 dấu cách '   ' -> lịch còn trong CSDL=False"
+    },
+    "TC-M2-04_BUG-14": {
+      "gp": "GP4",
+      "target": "BUG-14",
+      "passed": false,
+      "detail": "Gửi POST hủy lịch khi chỉ còn 20 phút (<30 phút) -> lịch được bảo vệ không bị xóa=False"
+    },
+    "R2_BUG-16_API_5xx": {
+      "gp": "GP5",
+      "target": "BUG-16 / R2",
+      "passed": false,
+      "detail": "Số phản hồi 5xx=3/12 ([('R2-03', 500), ('R2-11', 500), ('R2-12', 500)]), lộ lỗi SQL=['R2-12']; mã từng case={'R2-01': 400, 'R2-02': 400, 'R2-03': 500, 'R2-04': 400, 'R2-05': 400, 'R2-06': 400, 'R2-07': 404, 'R2-08': 404, 'R2-09': 404, 'R2-10': 400, 'R2-11': 500, 'R2-12': 500}"
+    },
+    "GP6_U2_Lighthouse_Accessibility": {
+      "gp": "GP6",
+      "target": "U2 / E1",
+      "passed": false,
+      "detail": "Accessibility U2=81/100, 3 lỗi cũ còn lại=['color-contrast', 'meta-viewport', 'landmark-one-main'], Desktop Performance=99/100 (LCP=1.04s)"
+    },
+    "GP7_Regression_TC-M1-01": {
+      "gp": "GP7",
+      "target": "Hồi quy luồng chính",
+      "passed": true,
+      "detail": "Đặt lịch hợp lệ đi hết 4 bước thành công=True"
+    }
+  },
+  "summary": {
+    "passed": 1,
+    "total": 19
+  }
+}
