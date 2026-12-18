@@ -1,6 +1,6 @@
 # PHỤ LỤC
 
-Các phụ lục dưới đây trích xuất trực tiếp từ hồ sơ cấu hình và bằng chứng thực nghiệm gốc trong kho lưu trữ `nvm4nh/sqa-easyappointments` (bản nén dữ liệu đầy đủ tại `https://drive.google.com/drive/folders/1nvb1W78yPEKBtDJo_dozFwkWvpsp4TF5`).
+Các phụ lục dưới đây trích xuất trực tiếp từ hồ sơ cấu hình và bằng chứng thực nghiệm gốc trong [Kho lưu trữ GitHub (nvm4nh/sqa-easyappointments)](https://github.com/nvm4nh/sqa-easyappointments) (bản nén dữ liệu đầy đủ tại [Thư mục Google Drive dữ liệu đồ án Nhóm 1](https://drive.google.com/drive/folders/1nvb1W78yPEKBtDJo_dozFwkWvpsp4TF5)).
 
 ## Phụ lục A. Bộ 59 test case và trạng thái thực thi (Baseline 1 & Baseline 2)
 
@@ -277,7 +277,7 @@ Bảng F.3. Trạng thái xác nhận thực nghiệm đồng bộ của 12 phá
 
 ## Phụ lục G. Kết quả kiểm tra đạo văn (Turnitin)
 
-Báo cáo phiên bản chỉnh sửa `v2.0` đã được kiểm tra mức độ tương đồng qua cổng Turnitin trên LMS của giảng viên tại liên kết: https://ev.turnitin.com/app/carta/en_us/?student_user=1&o=3118469502&u=1188248217&lang=en_us&ro=103.
+Báo cáo phiên bản chỉnh sửa `v2.0` đã được kiểm tra mức độ tương đồng qua cổng Turnitin trên LMS của giảng viên tại [Báo cáo kiểm tra đạo văn Turnitin – Mã bài nộp 3118469502](https://ev.turnitin.com/app/carta/en_us/?student_user=1&o=3118469502&u=1188248217&lang=en_us&ro=103).
 
 Kết quả kiểm tra ngày `18/12/2026` (mã bài nộp `3118469502`, `99 trang`, `34.491 từ`): **tổng tỉ lệ tương đồng đạt `7%`** (đạt tốt dưới ngưỡng `< 20%`); nguồn đơn lẻ cao nhất là `tailieu.vn` chiếm `3%` (`< 5%`), tất cả các nguồn còn lại (`Phenikaa University`, `www.timtailieu.vn`, `123docz.net`, `dulieu.tailieuhoctap.vn`, `www.slideshare.net`, `github.com`, `docplayer.net`) đều `< 1%` (Hình G.1).
 
