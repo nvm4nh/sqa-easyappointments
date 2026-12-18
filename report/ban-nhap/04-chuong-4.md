@@ -221,11 +221,11 @@ Bảng 4.9. Thời gian thực thi 3 lần liên tiếp bộ `smoke.side` ngày 
 | Lần 2 | `20:21:31 – 20:21:48` | 5.363 | 4.085 | 1.866 | `3/3` đạt | `17,0 giây` |
 | Lần 3 | `20:21:48 – 20:22:03` | 4.353 | 4.028 | 1.686 | `3/3` đạt | `14,6 giây` |
 
-![](../../testing/evidence/selenium/SEL-log-lan1.png){width=13.0cm}
+![](../../testing/evidence/selenium/SEL-log-lan1.png){width=11.8cm}
 
 Hình 4.6. Log thực thi lần 1 của selenium-side-runner trên bộ smoke.side (testing/evidence/selenium/SEL-log-lan1.png)
 
-![](../../testing/evidence/selenium/SEL-calendar.png){width=13.0cm}
+![](../../testing/evidence/selenium/SEL-calendar.png){width=11.8cm}
 
 Hình 4.7. Đối chiếu Calendar quản trị sau 3 lần chạy smoke.side: tạo chính xác 3 lịch hẹn nối tiếp 08:00, 08:30, 09:00 ngày 11/12 (testing/evidence/selenium/SEL-calendar.png)
 
@@ -237,7 +237,7 @@ Bảng 4.10. Thời gian thực thi 3 lần liên tiếp bộ `quan-tri.side` (M
 | `TC-M4-02 Thoi luong loai kham 4 phut` | `TC-M4-02` | 1.406 | 1.380 | 1.392 | Đạt 3/3 (`0` loại khám rác) |
 | `TC-M5-03 Ten dang nhap trung` | `TC-M5-03` | 3.842 | 3.878 | 3.869 | Đạt 3/3 (tổng mỗi đợt `11,8 giây`) |
 
-![](../../testing/evidence/selenium/SEL-quan-tri-log-lan1.png){width=13.0cm}
+![](../../testing/evidence/selenium/SEL-quan-tri-log-lan1.png){width=11.8cm}
 
 Hình 4.8. Log thực thi lần 1 của bộ kịch bản quản trị quan-tri.side: 3/3 kịch bản đạt (testing/evidence/selenium/SEL-quan-tri-log-lan1.png)
 

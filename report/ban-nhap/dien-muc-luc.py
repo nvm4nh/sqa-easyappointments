@@ -64,7 +64,8 @@ def make_rpr(size_pt: float, bold: bool = False):
 
 
 def make_toc_entry_p(text: str, page_str: str, bm_name: str, level: int, bold_lvl1: bool,
-                     first_instr: str = None, is_last: bool = False):
+                     first_instr: str = None, is_last: bool = False,
+                     size_pt: float = 12.0, line_dxa: str = '264', after_dxa: str = '30'):
     p = OxmlElement('w:p')
     ppr = OxmlElement('w:pPr')
     ps = OxmlElement('w:pStyle')
@@ -80,14 +81,14 @@ def make_toc_entry_p(text: str, page_str: str, bm_name: str, level: int, bold_lv
     ppr.append(tabs)
 
     sp = OxmlElement('w:spacing')
-    sp.set(qn('w:before'), '20' if (level == 1 and bold_lvl1) else '0')
-    sp.set(qn('w:after'), '20')
-    sp.set(qn('w:line'), '240')
+    sp.set(qn('w:before'), '40' if (level == 1 and bold_lvl1) else '0')
+    sp.set(qn('w:after'), after_dxa)
+    sp.set(qn('w:line'), line_dxa)
     sp.set(qn('w:lineRule'), 'auto')
     ppr.append(sp)
 
     ind = OxmlElement('w:ind')
-    ind_left = {1: 0, 2: 260, 3: 520}.get(level, 0)
+    ind_left = {1: 0, 2: 280, 3: 560}.get(level, 0)
     ind.set(qn('w:left'), str(ind_left))
     ind.set(qn('w:right'), '360')
     ind.set(qn('w:hanging'), '0')
@@ -112,7 +113,6 @@ def make_toc_entry_p(text: str, page_str: str, bm_name: str, level: int, bold_lv
         add_fld_run('separate')
 
     is_bold = (level == 1 and bold_lvl1)
-    size_pt = 11.5 if bold_lvl1 else 11.0
 
     # Hyperlink bọc cả tên mục + tab + số trang
     hl = OxmlElement('w:hyperlink')
@@ -216,13 +216,14 @@ def replace_toc_blocks(doc, headings, figures, tables):
                             item['text'], str(item['page']), item['bm'],
                             item['level'], bold_lvl1=True,
                             first_instr=(' TOC \\o "1-3" \\h \\z \\u ' if i == 0 else None),
-                            is_last=(i == len(headings) - 1)
+                            is_last=(i == len(headings) - 1),
+                            size_pt=12.0, line_dxa='258', after_dxa='26'
                         )
                         sdt_content.append(p)
             break
 
     # 2. Điền DANH MỤC HÌNH ẢNH và DANH MỤC BẢNG BIỂU
-    def fill_section(heading_title, items, instr_str):
+    def fill_section(heading_title, items, instr_str, size_pt, line_dxa, after_dxa):
         kids = list(b.iterchildren())
         start_idx = end_idx = None
         for idx, el in enumerate(kids):
@@ -244,13 +245,14 @@ def replace_toc_blocks(doc, headings, figures, tables):
                 item['text'], str(item['page']), item['bm'],
                 1, bold_lvl1=False,
                 first_instr=(instr_str if i == 0 else None),
-                is_last=(i == len(items) - 1)
+                is_last=(i == len(items) - 1),
+                size_pt=size_pt, line_dxa=line_dxa, after_dxa=after_dxa
             )
             anchor.addnext(p)
             anchor = p
 
-    fill_section('DANH MỤC HÌNH ẢNH', figures, f' TOC \\h \\z \\t "{STYLE_FIG},1" ')
-    fill_section('DANH MỤC BẢNG BIỂU', tables, f' TOC \\h \\z \\t "{STYLE_TAB},1" ')
+    fill_section('DANH MỤC HÌNH ẢNH', figures, f' TOC \\h \\z \\t "{STYLE_FIG},1" ', size_pt=12.0, line_dxa='300', after_dxa='75')
+    fill_section('DANH MỤC BẢNG BIỂU', tables, f' TOC \\h \\z \\t "{STYLE_TAB},1" ', size_pt=12.0, line_dxa='276', after_dxa='50')
 
     # Tắt cờ updateFields để Word hiển thị trực tiếp số trang đã tính sẵn mà không hỏi hộp thoại
     uf = doc.settings.element.find(qn('w:updateFields'))
@@ -365,9 +367,14 @@ def tighten_body_if_needed(doc, line_val: str):
         if sname.upper().startswith('TOC'):
             continue
         sp = ppr.find(qn('w:spacing'))
-        if sp is not None and sp.get(qn('w:line')) not in (None, '240'):
-            sp.set(qn('w:line'), line_val)
-            sp.set(qn('w:after'), '45')
+        if sp is not None and sp.get(qn('w:line')) is not None:
+            try:
+                cur_line = int(sp.get(qn('w:line')))
+            except ValueError:
+                continue
+            if cur_line > int(line_val):
+                sp.set(qn('w:line'), line_val)
+                sp.set(qn('w:after'), '45')
 
 
 def main():

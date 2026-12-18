@@ -223,6 +223,8 @@ for t in bd.tables:
     if grid is not None:
         for g, wv in zip(grid, widths):
             g.set(qn('w:w'), str(wv))
+    nrows = len(t.rows)
+    total_chars = sum(len(c.text) for r in t.rows for c in r.cells)
     for r_idx, r in enumerate(t.rows):
         if r_idx == 0:
             trPr = r._tr.get_or_add_trPr()
@@ -231,6 +233,8 @@ for t in bd.tables:
         trPr = r._tr.get_or_add_trPr()
         if trPr.find(qn('w:cantSplit')) is None:
             trPr.append(OxmlElement('w:cantSplit'))
+        # Bảng nhỏ gọn (<= 8 dòng và < 1600 ký tự): giữ trọn bảng trên 1 trang; bảng dài/cao: giữ tiêu đề + dòng 1 đi liền nhau
+        keep_row = (r_idx < nrows - 1) if (nrows <= 8 and total_chars < 1600) else (r_idx == 0 and nrows > 1)
         for j, c in enumerate(r.cells[:ncol]):
             tcPr = c._tc.get_or_add_tcPr()
             e = OxmlElement('w:tcW')
@@ -246,6 +250,8 @@ for t in bd.tables:
             for p in c.paragraphs:
                 p.paragraph_format.space_before = Pt(0.5)
                 p.paragraph_format.space_after = Pt(0.5)
+                if keep_row:
+                    p.paragraph_format.keep_with_next = True
                 for run in p.runs:
                     if r_idx == 0:
                         run.bold = True
@@ -254,6 +260,10 @@ for t in bd.tables:
 for p in bd.paragraphs:
     if p.style.name == 'Heading 1':
         p.paragraph_format.page_break_before = True
+        p.paragraph_format.keep_with_next = True
+    elif p.style.name.startswith('Heading'):
+        p.paragraph_format.keep_with_next = True
+    p.paragraph_format.widow_control = True
 
 c = Composer(d)
 c.append(bd)
@@ -382,6 +392,24 @@ for p in body_el.iter(qn('w:p')):
     sp.set(qn('w:lineRule'), 'auto')
     if not in_tc:
         sp.set(qn('w:after'), '60')
+
+# Tinh chỉnh riêng Kết luận (gọn trong 2 trang) và Tài liệu tham khảo (gọn trong 1 trang, treo lề APA)
+cur_h1 = ''
+for p in d.paragraphs:
+    txt = p.text.strip()
+    if p.style.name == 'Heading 1':
+        cur_h1 = txt
+        continue
+    if cur_h1 == 'TÀI LIỆU THAM KHẢO' and txt:
+        p.paragraph_format.line_spacing = 1.12
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_after = Pt(2)
+        p.paragraph_format.left_indent = docx.shared.Cm(0.75)
+        p.paragraph_format.first_line_indent = docx.shared.Cm(-0.75)
+    elif cur_h1 == 'KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN' and txt and not p.style.name.startswith('Heading'):
+        p.paragraph_format.line_spacing = 1.10
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_after = Pt(1.5)
 
 c.save(out)
 print(f'SAVED: {out} | Chu thich hinh: {n_fig} | Chu thich bang: {n_tab}')
