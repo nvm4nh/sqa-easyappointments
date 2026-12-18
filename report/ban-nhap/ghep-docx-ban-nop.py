@@ -338,7 +338,28 @@ for r in body_el.iter(qn('w:rPr')):
     if r.find(qn('w:rFonts')) is not None:
         set_font(r)
 
+# Giữ trang bìa giãn dòng đơn và space_after = 0 để toàn bộ khung bìa xanh UEH vừa khít 1 trang
+cover_ps = set()
+for el in body_el.iterchildren():
+    if el.tag == qn('w:sdt'):
+        break
+    if el.tag == qn('w:p'):
+        cover_ps.add(el)
+
 for p in body_el.iter(qn('w:p')):
+    if p in cover_ps:
+        ppr = p.find(qn('w:pPr'))
+        if ppr is None:
+            ppr = OxmlElement('w:pPr')
+            p.insert(0, ppr)
+        sp = ppr.find(qn('w:spacing'))
+        if sp is None:
+            sp = OxmlElement('w:spacing')
+            ppr.append(sp)
+        sp.set(qn('w:line'), '240')
+        sp.set(qn('w:lineRule'), 'auto')
+        sp.set(qn('w:after'), '0')
+        continue
     ppr = p.find(qn('w:pPr'))
     if ppr is None:
         ppr = OxmlElement('w:pPr')
@@ -361,12 +382,6 @@ for p in body_el.iter(qn('w:p')):
     sp.set(qn('w:lineRule'), 'auto')
     if not in_tc:
         sp.set(qn('w:after'), '60')
-
-# Giữ trang bìa giãn dòng đơn để vừa khít 1 trang
-for p in d.paragraphs:
-    if p.style.name == 'Heading 1' or p.style.name.lower().startswith('toc'):
-        break
-    p.paragraph_format.line_spacing = 1.0
 
 c.save(out)
 print(f'SAVED: {out} | Chu thich hinh: {n_fig} | Chu thich bang: {n_tab}')
