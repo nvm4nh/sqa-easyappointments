@@ -277,8 +277,10 @@ Bảng F.3. Trạng thái xác nhận thực nghiệm đồng bộ của 12 phá
 
 ## Phụ lục G. Kết quả kiểm tra đạo văn (Turnitin)
 
-Báo cáo đã được kiểm tra mức độ tương đồng qua cổng Turnitin trên LMS của giảng viên (mã bài nộp `3115869080`, đối chiếu ngày `14/12/2026`): **tổng tỉ lệ tương đồng đạt `8%`** (thấp hơn nhiều so với ngưỡng tối đa `< 20%`), nguồn đơn lẻ cao nhất là kho GitHub của dự án `4%` (`< 5%`), tất cả các nguồn còn lại đều `< 1%` (Hình G.1).
+Báo cáo phiên bản chỉnh sửa `v2.0` đã được kiểm tra mức độ tương đồng qua cổng Turnitin trên LMS của giảng viên tại liên kết: https://ev.turnitin.com/app/carta/en_us/?student_user=1&o=3118469502&u=1188248217&lang=en_us&ro=103.
 
-![](../../testing/evidence/turnitin-2026-12-14.png){width=12.5cm}
+Kết quả kiểm tra ngày `18/12/2026` (mã bài nộp `3118469502`, `99 trang`, `34.491 từ`): **tổng tỉ lệ tương đồng đạt `7%`** (đạt tốt dưới ngưỡng `< 20%`); nguồn đơn lẻ cao nhất là `tailieu.vn` chiếm `3%` (`< 5%`), tất cả các nguồn còn lại (`Phenikaa University`, `www.timtailieu.vn`, `123docz.net`, `dulieu.tailieuhoctap.vn`, `www.slideshare.net`, `github.com`, `docplayer.net`) đều `< 1%` (Hình G.1).
 
-Hình G.1. Kết quả kiểm tra đạo văn trên cổng Turnitin của giảng viên: tổng tỉ lệ tương đồng Match Overview đạt 8% (testing/evidence/turnitin-2026-12-14.png)
+![](../../testing/evidence/turnitin-2026-12-18.png){width=12.5cm}
+
+Hình G.1. Kết quả kiểm tra đạo văn bản chỉnh sửa v2.0 trên cổng Turnitin của giảng viên ngày 18/12/2026: tổng tỉ lệ tương đồng Match Overview đạt 7% (testing/evidence/turnitin-2026-12-18.png)
